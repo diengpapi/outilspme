@@ -21,7 +21,8 @@ export type CategoryKey =
   | 'formations'
   | 'marketing'
   | 'securite'
-  | 'centres-contact';
+  | 'centres-contact'
+  | 'telecoms';
 
 export const CATEGORIES: Record<
   CategoryKey,
@@ -69,6 +70,12 @@ export const CATEGORIES: Record<
     description:
       'Solutions de centre de contact (ACD, SVI, omnicanal, numerotation sortante) pour gerer les interactions clients a plus grande echelle.',
   },
+  telecoms: {
+    label: 'Telecoms & infrastructure',
+    short: 'Telecoms',
+    description:
+      'Trunks SIP, operateurs et connectivite, telephones IP et materiel VoIP : l\'infrastructure telecom qui fait tourner votre PME.',
+  },
 };
 
 export const NAV = [
@@ -79,6 +86,7 @@ export const NAV = [
   { href: '/marketing/', label: 'Marketing' },
   { href: '/securite/', label: 'Securite' },
   { href: '/centres-contact/', label: 'Centres de contact' },
+  { href: '/telecoms/', label: 'Telecoms' },
   { href: '/a-propos/', label: 'A propos' },
 ];
 

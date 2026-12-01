@@ -156,3 +156,15 @@ Silo oriente interactions clients a grande echelle, avec **Aheeva** mis en avant
 - **CC1. Meilleur logiciel de centre de contact** — `/centres-contact/meilleur-logiciel-centre-de-contact/` — *meilleur logiciel de centre de contact* — comparatif (Aheeva en tete, puis 3CX, Zoho Desk, LiveAgent)
 - **CC2. Aheeva : la solution de centre de contact** — `/centres-contact/aheeva-solution-centre-de-contact/` — *Aheeva centre de contact* — presentation detaillee (caracteristiques publiques)
 - **CC3. Centre d'appel ou centre de contact : quelle difference** — `/centres-contact/centre-appel-vs-centre-de-contact/` — *difference centre d'appel et centre de contact* — guide
+
+## 6. Rubrique ajoutee : Telecoms & infrastructure
+
+Silo oriente trafic/autorite (monetisation affiliation faible, cf. docs/programmes.md).
+
+- **T1. Fournisseur de trunk SIP : comment choisir** — `/telecoms/fournisseur-trunk-sip/` — *fournisseur de trunk SIP pour entreprise* — comparatif (Telnyx, Twilio, acteurs locaux)
+- **T2. Choisir son operateur et sa connectivite telecom** — `/telecoms/choisir-operateur-connectivite-pme/` — *choisir son operateur telecom pour une PME* — guide
+- **T3. Telephones IP et materiel VoIP : bien choisir** — `/telecoms/telephones-ip-materiel-voip/` — *meilleur telephone IP pour entreprise* — comparatif (Yealink, Grandstream, Fanvil ; casques Jabra/Poly)
+
+## 7. Feuille de route panafricaine (a venir)
+
+Cibler les grands marches : Senegal, Nigeria, Maroc, Algerie, Afrique du Sud, Egypte, RDC, Ethiopie, Kenya, Rwanda, Tanzanie, etc. Contenus a decliner : comparatifs, formations/certifications IT, normes, materiels, par pays/region. Les marches anglophones (Nigeria, SA, Kenya...) renforcent l'interet d'activer la **version EN**.

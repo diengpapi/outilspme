@@ -74,6 +74,15 @@ Legende difficulte estimee : **Faible** (longue traine, peu de concurrence FR ci
 | 36 | difference entre centre d'appel et centre de contact | Informationnelle | Faible | Guide |
 | 37 | Aheeva centre de contact (presentation) | Commerciale | Faible | Presentation |
 
+## Extension : mots-cles Telecoms & infrastructure
+
+| # | Mot-cle cible | Intention | Difficulte estimee | Type de page |
+|---|---------------|-----------|--------------------|--------------|
+| 38 | fournisseur de trunk SIP pour entreprise | Commerciale | Moyenne | Comparatif |
+| 39 | qu'est-ce qu'un trunk SIP | Informationnelle | Faible | (dans le comparatif) |
+| 40 | choisir son operateur telecom pour une PME | Informationnelle | Moyenne | Guide |
+| 41 | meilleur telephone IP pour entreprise | Commerciale | Moyenne | Comparatif |
+
 ## Regroupement en silos (clusters)
 
 - **Telephonie / VoIP** : 4, 5, 6, 7, 18, 22

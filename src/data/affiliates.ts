@@ -139,6 +139,30 @@ export const AFFILIATES: Record<string, AffiliateLinkData> = {
     url: 'https://www.aheeva.com/',
     status: 'a-confirmer',
   },
+
+  // --- Telecoms & infrastructure ---
+  // La plupart fonctionnent en compte direct / partenaire (peu d'affiliation PayPal).
+  // Liens vers sites officiels ; voir docs/programmes.md.
+  telnyx: {
+    name: 'Telnyx',
+    url: 'https://telnyx.com/',
+    status: 'a-confirmer',
+  },
+  twilio: {
+    name: 'Twilio',
+    url: 'https://www.twilio.com/',
+    status: 'a-confirmer',
+  },
+  yealink: {
+    name: 'Yealink',
+    url: 'https://www.yealink.com/',
+    status: 'a-confirmer',
+  },
+  grandstream: {
+    name: 'Grandstream',
+    url: 'https://www.grandstream.com/',
+    status: 'a-confirmer',
+  },
 };
 
 /** Renvoie la data d'un slug, ou undefined si inconnu. */

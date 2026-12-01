@@ -150,6 +150,27 @@ Meme regle : **aucune page officielle consultee ne confirme explicitement l'elig
 - Les grands acteurs du cloud (Genesys, Five9, Talkdesk...) proposent surtout des **programmes partenaires**, rarement une affiliation payee en PayPal : hors modele PayPal pour l'instant.
 - Pistes deja presentes sur le site et reutilisables : 3CX (telephonie/centre d'appel), Zoho Desk et LiveAgent (support avec fonctions d'appel).
 
+## Rubrique Telecoms & infrastructure (ajout verifie le 2026-12-01)
+
+Ce silo vise surtout le **trafic et l'autorite** (sujets tres recherches) : la monetisation par affiliation PayPal y est faible, car la plupart de ces acteurs fonctionnent en **compte direct, partenaire ou revendeur**. Pistes de revenus : programmes partenaires, generation de leads, ou produits avec affiliation reelle a verifier.
+
+| Acteur | Categorie | Affiliation PayPal | Statut |
+|--------|-----------|--------------------|--------|
+| Telnyx | Trunk SIP / voix API | Non verifie (compte direct) | **A CONFIRMER** |
+| Twilio | Trunk SIP / communications API | Pas d'affiliation classique (compte direct) | **A CONFIRMER** |
+| Yealink | Materiel (telephones IP) | Vente via distributeurs (pas d'affiliation directe connue) | **A CONFIRMER** |
+| Grandstream | Materiel (telephones IP, passerelles) | Vente via distributeurs | **A CONFIRMER** |
+
+- Sources (2026-12-01) : <https://telnyx.com/products/sip-trunking> · <https://www.twilio.com/sip-trunking> · <https://www.yealink.com/> · <https://www.grandstream.com/> · annuaire trunks 3CX <https://www.3cx.com/sip-trunk/>
+- **Operateurs locaux** (Orange/Sonatel, MTN, Maroc Telecom, Vodacom, Safaricom, etc.) : pas d'affiliation ; cites a titre informatif uniquement.
+
+## Rubrique ExahTech (Aheeva + BullTech) — A TRAITER AVEC TRANSPARENCE
+
+> **Conflit d'interet declare :** l'editeur du site (Papi / SENIT Services) est lie a **ExahTech**. Toute mise en avant d'ExahTech/Aheeva/BullTech sur le site DOIT s'accompagner d'une **mention de transparence** (« l'editeur de ce site est lie a ExahTech »), sous peine de tromper le lecteur et de nuire a la credibilite du site. Presentation **mesuree** et fondee **uniquement sur des informations publiques** (pas d'info interne, regle n°6).
+
+- **Public et verifiable (2026-12-01) :** registre federal canadien — « ExahTech Inc. », ancien nom « Aheeva Technologie Inc. » (<https://opengovca.com/corporation/4516125>) ; annonces LinkedIn officielles « Aheeva and BullTech are now one company: ExAhTech ». Pas de communique de presse formel trouve : rester prudent et attribuer aux sources.
+- **A faire :** ajouter une page/section ExahTech avec mention de transparence, apres validation de la formulation par Papi. Ne rien publier qui ne soit pas public.
+
 ## Prochaines actions pour Papi (resume)
 1. **PayPal Senegal** : confirmer reception + retrait reel (point bloquant ci-dessus). Prevoir Payoneer/Wise en secours.
 2. Creer les comptes affilies **toi-meme** (le brief l'exige) : commencer par **Namecheap/Impact** (seuil 10 USD, le plus accessible) et **Hostinger**.
