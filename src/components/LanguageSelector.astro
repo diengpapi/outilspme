@@ -3,8 +3,8 @@ import { LOCALES, LOCALE_LABELS, isEnabled, type Locale } from '../i18n/config';
 import { localizePath, unlocalizePath } from '../i18n/utils';
 import { t } from '../i18n/ui';
 
-interface Props { lang: Locale; }
-const { lang } = Astro.props;
+interface Props { lang: Locale; alternates?: Locale[]; }
+const { lang, alternates = [lang] } = Astro.props;
 
 const appPath = unlocalizePath(Astro.url.pathname, lang);
 ---
@@ -16,7 +16,9 @@ const appPath = unlocalizePath(Astro.url.pathname, lang);
       return <span class="lang-current" aria-current="true">{loc.toUpperCase()}</span>;
     }
     if (enabled) {
-      return <a href={localizePath(appPath, loc)} hreflang={loc}>{loc.toUpperCase()}</a>;
+      // Si la page existe dans l'autre langue, on y renvoie ; sinon vers l'accueil de cette langue.
+      const href = alternates.includes(loc) ? localizePath(appPath, loc) : localizePath('/', loc);
+      return <a href={href} hreflang={loc}>{loc.toUpperCase()}</a>;
     }
     return (
       <span class="lang-soon" title={`${LOCALE_LABELS[loc]} — ${t(lang, 'lang.soon')}`}>

@@ -3,57 +3,65 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
 import { localizePath } from '../../i18n/utils';
+import { t } from '../../i18n/ui';
 
 export function getStaticPaths() {
   return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
 }
 const { lang } = Astro.props as { lang: Locale };
+const meta = {
+  fr: { title: 'Mentions legales', crumb: 'Mentions legales', desc: 'Mentions legales du site OutilsPME : editeur, hebergeur et conditions d\'utilisation.' },
+  en: { title: 'Legal notice', crumb: 'Legal notice', desc: 'Legal notice for OutilsPME: publisher, host and terms of use.' },
+}[lang];
+const disc = localizePath('/divulgation-affiliation/', lang);
 ---
-<BaseLayout
-  title="Mentions legales"
-  lang={lang}
-  description="Mentions legales du site OutilsPME : editeur, hebergeur et conditions d'utilisation."
-  noindex={true}
->
-  <Breadcrumb lang={lang} items={[{ label: 'Accueil', href: '/' }, { label: 'Mentions legales' }]} />
+<BaseLayout title={meta.title} lang={lang} description={meta.desc} noindex={true} alternateLocales={ENABLED_LOCALES}>
+  <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: meta.crumb }]} />
   <div class="container prose">
-    <h1>Mentions legales</h1>
-
-    <h2>Editeur du site</h2>
-    <ul>
-      <li>Raison sociale : SENIT Services</li>
-      <li>Statut : entreprise individuelle</li>
-      <li>Adresse : Almadies, Dakar, Senegal</li>
-      <li>Courriel : <a href="mailto:senitservicesn@gmail.com">senitservicesn@gmail.com</a></li>
-      <li>Responsable de la publication : Papa Manoumbe Dieng</li>
-    </ul>
-
-    <h2>Hebergement</h2>
-    <p>
-      Le site est heberge par Cloudflare, Inc. (service Cloudflare Pages),
-      101 Townsend Street, San Francisco, CA 94107, Etats-Unis.
-    </p>
-
-    <h2>Propriete intellectuelle</h2>
-    <p>
-      Les contenus de ce site (textes, structure) sont originaux et proteges par le droit
-      d'auteur. Toute reproduction sans autorisation est interdite. Les marques et logos cites
-      appartiennent a leurs proprietaires respectifs.
-    </p>
-
-    <h2>Liens d'affiliation</h2>
-    <p>
-      Ce site contient des liens d'affiliation. Voir la
-      <a href={localizePath('/divulgation-affiliation/', lang)}>page de divulgation d'affiliation</a>.
-    </p>
-
-    <h2>Responsabilite</h2>
-    <p>
-      Les informations sont fournies a titre indicatif et peuvent evoluer. Verifiez toujours
-      les conditions a jour sur le site officiel de chaque editeur avant toute decision.
-    </p>
-
-    <h2>Contact</h2>
-    <p>Pour toute question : <a href="mailto:senitservicesn@gmail.com">senitservicesn@gmail.com</a>.</p>
+    {lang === 'fr' ? (
+      <>
+        <h1>Mentions legales</h1>
+        <h2>Editeur du site</h2>
+        <ul>
+          <li>Raison sociale : SENIT Services</li>
+          <li>Statut : entreprise individuelle</li>
+          <li>Adresse : Almadies, Dakar, Senegal</li>
+          <li>Courriel : <a href="mailto:senitservicesn@gmail.com">senitservicesn@gmail.com</a></li>
+          <li>Responsable de la publication : Papa Manoumbe Dieng</li>
+        </ul>
+        <h2>Hebergement</h2>
+        <p>Le site est heberge par Cloudflare, Inc. (service Cloudflare Pages), 101 Townsend Street, San Francisco, CA 94107, Etats-Unis.</p>
+        <h2>Propriete intellectuelle</h2>
+        <p>Les contenus de ce site (textes, structure) sont originaux et proteges par le droit d'auteur. Toute reproduction sans autorisation est interdite. Les marques et logos cites appartiennent a leurs proprietaires respectifs.</p>
+        <h2>Liens d'affiliation</h2>
+        <p>Ce site contient des liens d'affiliation. Voir la <a href={disc}>page de divulgation d'affiliation</a>.</p>
+        <h2>Responsabilite</h2>
+        <p>Les informations sont fournies a titre indicatif et peuvent evoluer. Verifiez toujours les conditions a jour sur le site officiel de chaque editeur avant toute decision.</p>
+        <h2>Contact</h2>
+        <p>Pour toute question : <a href="mailto:senitservicesn@gmail.com">senitservicesn@gmail.com</a>.</p>
+      </>
+    ) : (
+      <>
+        <h1>Legal notice</h1>
+        <h2>Publisher</h2>
+        <ul>
+          <li>Company: SENIT Services</li>
+          <li>Status: sole proprietorship</li>
+          <li>Address: Almadies, Dakar, Senegal</li>
+          <li>Email: <a href="mailto:senitservicesn@gmail.com">senitservicesn@gmail.com</a></li>
+          <li>Publication director: Papa Manoumbe Dieng</li>
+        </ul>
+        <h2>Hosting</h2>
+        <p>The site is hosted by Cloudflare, Inc. (Cloudflare Pages), 101 Townsend Street, San Francisco, CA 94107, USA.</p>
+        <h2>Intellectual property</h2>
+        <p>The content of this site (text, structure) is original and protected by copyright. Any reproduction without permission is prohibited. Brands and logos mentioned belong to their respective owners.</p>
+        <h2>Affiliate links</h2>
+        <p>This site contains affiliate links. See the <a href={disc}>affiliate disclosure page</a>.</p>
+        <h2>Liability</h2>
+        <p>Information is provided for guidance and may change. Always check the current terms on each vendor's official site before deciding.</p>
+        <h2>Contact</h2>
+        <p>For any question: <a href="mailto:senitservicesn@gmail.com">senitservicesn@gmail.com</a>.</p>
+      </>
+    )}
   </div>
 </BaseLayout>

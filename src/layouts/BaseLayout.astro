@@ -17,6 +17,8 @@ interface Props {
   schemas?: Record<string, unknown>[];
   publishedTime?: string;
   modifiedTime?: string;
+  // Langues ou CETTE page existe (pour hreflang + selecteur). Defaut : la langue courante seule.
+  alternateLocales?: Locale[];
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   schemas = [],
   publishedTime,
   modifiedTime,
+  alternateLocales = [lang],
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -37,11 +40,16 @@ const ogImage = new URL('/og.jpg', SITE.url).href;
 
 // Chemin applicatif (sans prefixe de langue) pour generer les alternates.
 const appPath = unlocalizePath(Astro.url.pathname, lang);
-const alternates = enabledLocales().map((loc) => ({
+// On n'emet un hreflang que pour les langues ou la page existe reellement.
+const altLocales = alternateLocales.filter((l) => enabledLocales().includes(l));
+const alternates = altLocales.map((loc) => ({
   hreflang: LOCALE_HREFLANG[loc],
   href: new URL(localizePath(appPath, loc), SITE.url).href,
 }));
-const xDefault = new URL(localizePath(appPath, DEFAULT_LOCALE), SITE.url).href;
+const xDefault = altLocales.includes(DEFAULT_LOCALE)
+  ? new URL(localizePath(appPath, DEFAULT_LOCALE), SITE.url).href
+  : canonical;
+const skipText = lang === 'en' ? 'Skip to content' : 'Aller au contenu';
 ---
 
 <!doctype html>
@@ -60,7 +68,7 @@ const xDefault = new URL(localizePath(appPath, DEFAULT_LOCALE), SITE.url).href;
     {alternates.map((a) => (
       <link rel="alternate" hreflang={a.hreflang} href={a.href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {altLocales.length > 1 && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />
@@ -97,8 +105,8 @@ const xDefault = new URL(localizePath(appPath, DEFAULT_LOCALE), SITE.url).href;
     ))}
   </head>
   <body>
-    <a href="#main" class="skip-link">Aller au contenu</a>
-    <Header lang={lang} />
+    <a href="#main" class="skip-link">{skipText}</a>
+    <Header lang={lang} alternates={altLocales} />
     <main id="main">
       {affiliate && (
         <div class="container">

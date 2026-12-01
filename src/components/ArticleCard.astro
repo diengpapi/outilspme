@@ -15,5 +15,5 @@ const typeLabel = data.type === 'comparatif' ? t(lang, 'type.comparatif') : t(la
   <span class={`badge ${data.type}`}>{typeLabel}</span>
   <h3><a href={href}>{data.title}</a></h3>
   <p>{data.description}</p>
-  <span class="meta">{CATEGORIES[data.category].short}</span>
+  <span class="meta">{CATEGORIES[data.category].short[lang]}</span>
 </article>

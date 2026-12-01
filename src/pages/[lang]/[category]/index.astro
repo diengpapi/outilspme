@@ -23,6 +23,11 @@ export async function getStaticPaths() {
 
 const { lang, category } = Astro.props as { lang: Locale; category: CategoryKey };
 const info = CATEGORIES[category];
+const label = info.label[lang];
+const short = info.short[lang];
+const desc = info.description[lang];
+const heroTitle = lang === 'fr' ? `${label} pour les PME d'Afrique` : `${label} for African SMEs`;
+const metaTitle = lang === 'fr' ? `${label} pour PME` : `${label} for SMEs`;
 
 const all = await getCollection(
   'articles',
@@ -37,25 +42,26 @@ const schemas = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: t(lang, 'breadcrumb.home'), item: new URL(localizePath('/', lang), SITE.url).href },
-      { '@type': 'ListItem', position: 2, name: info.short, item: new URL(localizePath(`/${category}/`, lang), SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: short, item: new URL(localizePath(`/${category}/`, lang), SITE.url).href },
     ],
   },
 ];
 ---
 <BaseLayout
-  title={`${info.label} pour PME`}
-  description={info.description}
+  title={metaTitle}
+  description={desc}
   lang={lang}
   schemas={schemas}
+  alternateLocales={ENABLED_LOCALES}
 >
-  <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: info.short }]} />
+  <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: short }]} />
   <div class="container">
     <section class="page-hero">
       <div class="hero-head">
         <span class="cat-icon lg"><CategoryIcon category={category} /></span>
-        <h1>{info.label} pour les PME d'Afrique</h1>
+        <h1>{heroTitle}</h1>
       </div>
-      <p class="lead">{info.description}</p>
+      <p class="lead">{desc}</p>
     </section>
 
     {comparatifs.length > 0 && (

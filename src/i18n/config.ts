@@ -16,8 +16,8 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'fr';
 
-// Langues reellement generees aujourd'hui (phase 1 : FR seulement).
-export const ENABLED_LOCALES: Locale[] = ['fr'];
+// Langues reellement generees. FR + EN actives.
+export const ENABLED_LOCALES: Locale[] = ['fr', 'en'];
 
 export const LOCALE_LABELS: Record<Locale, string> = {
   fr: 'Français',

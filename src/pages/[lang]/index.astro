@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import CategoryIcon from '../../components/CategoryIcon.astro';
-import { CATEGORIES, SITE } from '../../consts';
+import { CATEGORIES, SITE, SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
 import type { CategoryKey } from '../../consts';
 import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
 import { localizePath } from '../../i18n/utils';
@@ -19,6 +19,47 @@ const sorted = all.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valu
 const featured = sorted.filter((a) => a.data.type === 'comparatif').slice(0, 3);
 const latest = sorted.slice(0, 6);
 
+const T = {
+  fr: {
+    eyebrow: 'Comparatifs independants pour PME',
+    h1: 'Choisir les bons outils IT pour votre PME',
+    lead: "Comparatifs et guides independants sur la telephonie, le helpdesk, l'hebergement, le marketing et la securite — penses pour les petites et moyennes entreprises d'Afrique.",
+    ctaCompare: 'Voir un comparatif',
+    ctaHref: '/helpdesk/meilleur-logiciel-helpdesk-pme/',
+    ctaMethod: 'Notre methode',
+    vp: [
+      ['Independant', 'Des comparatifs fondes sur les caracteristiques publiques des produits. Aucune note ni avis invente.'],
+      ['Contexte local', "Pense pour l'Afrique : qualite du reseau, moyens de paiement, support en francais."],
+      ['Sources datees', 'Chaque affirmation chiffree renvoie a sa source, avec la date de verification.'],
+    ],
+    explore: 'Explorer par theme',
+    featured: 'Comparatifs a la une',
+    latest: 'Derniers articles',
+    recoStrong: 'Independance.',
+    recoText: "Nos comparatifs reposent sur les caracteristiques publiques des produits. Nous n'inventons ni note, ni temoignage, ni test.",
+    recoLink: "Comment nous gagnons de l'argent",
+  },
+  en: {
+    eyebrow: 'Independent comparisons for SMEs',
+    h1: 'Choose the right IT tools for your SME',
+    lead: 'Independent comparisons and guides on telephony, helpdesk, hosting, marketing and security — built for small and medium businesses in Africa.',
+    ctaCompare: 'See a comparison',
+    ctaHref: '/helpdesk/best-helpdesk-software-sme/',
+    ctaMethod: 'Our method',
+    vp: [
+      ['Independent', "Comparisons based on products' public features. No invented ratings or reviews."],
+      ['Local context', 'Built for Africa: network quality, payment methods and support.'],
+      ['Dated sources', 'Every figure links to its source, with the verification date.'],
+    ],
+    explore: 'Explore by topic',
+    featured: 'Featured comparisons',
+    latest: 'Latest articles',
+    recoStrong: 'Independence.',
+    recoText: "Our comparisons rely on products' public features. We never invent ratings, testimonials or tests.",
+    recoLink: 'How we make money',
+  },
+}[lang];
+
 const schemas = [
   {
     '@context': 'https://schema.org',
@@ -26,7 +67,7 @@ const schemas = [
     name: SITE.name,
     url: new URL(localizePath('/', lang), SITE.url).href,
     inLanguage: lang,
-    description: SITE.description,
+    description: SITE_DESCRIPTION[lang],
   },
   {
     '@context': 'https://schema.org',
@@ -36,20 +77,22 @@ const schemas = [
   },
 ];
 ---
-<BaseLayout title={SITE.title} description={SITE.description} lang={lang} schemas={schemas}>
+<BaseLayout
+  title={SITE_TITLE[lang]}
+  description={SITE_DESCRIPTION[lang]}
+  lang={lang}
+  schemas={schemas}
+  alternateLocales={ENABLED_LOCALES}
+>
   <section class="hero-band">
     <div class="container">
       <div class="hero">
-        <span class="eyebrow">Comparatifs independants pour PME</span>
-        <h1>Choisir les bons outils IT pour votre PME</h1>
-        <p class="lead">
-          Comparatifs et guides independants sur la telephonie, le helpdesk, l'hebergement,
-          le marketing et la securite — penses pour les petites et moyennes entreprises
-          d'Afrique.
-        </p>
+        <span class="eyebrow">{T.eyebrow}</span>
+        <h1>{T.h1}</h1>
+        <p class="lead">{T.lead}</p>
         <div class="hero-actions">
-          <a class="btn" href={localizePath('/helpdesk/meilleur-logiciel-helpdesk-pme/', lang)}>Voir un comparatif &rarr;</a>
-          <a class="btn btn-ghost" href={localizePath('/a-propos/', lang)}>Notre methode</a>
+          <a class="btn" href={localizePath(T.ctaHref, lang)}>{T.ctaCompare} &rarr;</a>
+          <a class="btn btn-ghost" href={localizePath('/a-propos/', lang)}>{T.ctaMethod}</a>
         </div>
       </div>
 
@@ -58,48 +101,39 @@ const schemas = [
           <span class="vp-icon">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3z"/><path d="m9.5 12 1.8 1.8L15 10"/></svg>
           </span>
-          <div>
-            <h3>Independant</h3>
-            <p>Des comparatifs fondes sur les caracteristiques publiques des produits. Aucune note ni avis invente.</p>
-          </div>
+          <div><h3>{T.vp[0][0]}</h3><p>{T.vp[0][1]}</p></div>
         </div>
         <div class="valueprop">
           <span class="vp-icon">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>
           </span>
-          <div>
-            <h3>Contexte local</h3>
-            <p>Pense pour l'Afrique : qualite du reseau, moyens de paiement, support en francais.</p>
-          </div>
+          <div><h3>{T.vp[1][0]}</h3><p>{T.vp[1][1]}</p></div>
         </div>
         <div class="valueprop">
           <span class="vp-icon">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
           </span>
-          <div>
-            <h3>Sources datees</h3>
-            <p>Chaque affirmation chiffree renvoie a sa source, avec la date de verification.</p>
-          </div>
+          <div><h3>{T.vp[2][0]}</h3><p>{T.vp[2][1]}</p></div>
         </div>
       </div>
     </div>
   </section>
 
   <div class="container">
-    <div class="section-head"><h2>Explorer par theme</h2></div>
+    <div class="section-head"><h2>{T.explore}</h2></div>
     <div class="card-grid">
       {(Object.keys(CATEGORIES) as CategoryKey[]).map((key) => (
         <article class="card card-theme">
           <span class="cat-icon"><CategoryIcon category={key} /></span>
-          <h3><a href={localizePath(`/${key}/`, lang)}>{CATEGORIES[key].label}</a></h3>
-          <p>{CATEGORIES[key].description}</p>
+          <h3><a href={localizePath(`/${key}/`, lang)}>{CATEGORIES[key].label[lang]}</a></h3>
+          <p>{CATEGORIES[key].description[lang]}</p>
         </article>
       ))}
     </div>
 
     {featured.length > 0 && (
       <>
-        <div class="section-head"><h2>Comparatifs a la une</h2></div>
+        <div class="section-head"><h2>{T.featured}</h2></div>
         <div class="card-grid">
           {featured.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
         </div>
@@ -108,7 +142,7 @@ const schemas = [
 
     {latest.length > 0 && (
       <>
-        <div class="section-head"><h2>Derniers articles</h2></div>
+        <div class="section-head"><h2>{T.latest}</h2></div>
         <div class="card-grid">
           {latest.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
         </div>
@@ -116,9 +150,8 @@ const schemas = [
     )}
 
     <div class="reco mt-2">
-      <strong>Independance.</strong> Nos comparatifs reposent sur les caracteristiques
-      publiques des produits. Nous n'inventons ni note, ni temoignage, ni test.
-      <a href={localizePath('/divulgation-affiliation/', lang)}>Comment nous gagnons de l'argent</a>.
+      <strong>{T.recoStrong}</strong> {T.recoText}
+      <a href={localizePath('/divulgation-affiliation/', lang)}>{T.recoLink}</a>.
     </div>
   </div>
 </BaseLayout>

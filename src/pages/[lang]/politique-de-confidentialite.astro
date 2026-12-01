@@ -3,60 +3,50 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
 import { localizePath } from '../../i18n/utils';
+import { t } from '../../i18n/ui';
 
 export function getStaticPaths() {
   return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
 }
 const { lang } = Astro.props as { lang: Locale };
+const meta = {
+  fr: { title: 'Politique de confidentialite', crumb: 'Politique de confidentialite', desc: 'Comment OutilsPME traite vos donnees : un site statique, sans compte utilisateur ni collecte intrusive.' },
+  en: { title: 'Privacy policy', crumb: 'Privacy policy', desc: 'How OutilsPME handles your data: a static site with no user accounts and no intrusive tracking.' },
+}[lang];
+const disc = localizePath('/divulgation-affiliation/', lang);
+const legal = localizePath('/mentions-legales/', lang);
 ---
-<BaseLayout
-  title="Politique de confidentialite"
-  lang={lang}
-  description="Comment OutilsPME traite vos donnees : un site statique, sans compte utilisateur ni collecte intrusive."
-  noindex={true}
->
-  <Breadcrumb lang={lang} items={[{ label: 'Accueil', href: '/' }, { label: 'Politique de confidentialite' }]} />
+<BaseLayout title={meta.title} lang={lang} description={meta.desc} noindex={true} alternateLocales={ENABLED_LOCALES}>
+  <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: meta.crumb }]} />
   <div class="container prose">
-    <h1>Politique de confidentialite</h1>
-
-    <p class="note">
-      <strong>A adapter.</strong> Ce texte decrit un site statique sans collecte directe.
-      Si vous ajoutez un outil de mesure d'audience, un formulaire ou des publicites,
-      mettez cette page a jour en consequence.
-    </p>
-
-    <h2>Qui sommes-nous</h2>
-    <p>
-      OutilsPME est un site editorial statique. Il ne propose ni compte utilisateur,
-      ni espace membre.
-    </p>
-
-    <h2>Donnees collectees</h2>
-    <p>
-      En l'etat, le site <strong>ne collecte pas</strong> directement de donnees personnelles :
-      pas de formulaire, pas de compte. Votre navigateur communique neanmoins certaines
-      informations techniques (adresse IP, type de navigateur) a l'hebergeur, comme pour tout
-      site web, a des fins de fonctionnement et de securite.
-    </p>
-
-    <h2>Cookies</h2>
-    <p>
-      Le site n'installe pas de cookie de suivi par defaut. Si une solution de mesure
-      d'audience respectueuse de la vie privee est ajoutee plus tard, cette page precisera
-      sa finalite et, le cas echeant, le moyen de s'y opposer.
-    </p>
-
-    <h2>Liens externes et affiliation</h2>
-    <p>
-      Les liens vers des sites tiers (dont les liens d'affiliation) vous redirigent vers des
-      services qui ont leurs propres politiques de confidentialite. Nous vous invitons a les
-      consulter. Voir aussi notre <a href={localizePath('/divulgation-affiliation/', lang)}>divulgation d'affiliation</a>.
-    </p>
-
-    <h2>Vos droits</h2>
-    <p>
-      Pour toute question relative a vos donnees, contactez l'editeur via les
-      <a href={localizePath('/mentions-legales/', lang)}>mentions legales</a>.
-    </p>
+    {lang === 'fr' ? (
+      <>
+        <h1>Politique de confidentialite</h1>
+        <h2>Qui sommes-nous</h2>
+        <p>OutilsPME est un site editorial statique. Il ne propose ni compte utilisateur, ni espace membre.</p>
+        <h2>Donnees collectees</h2>
+        <p>En l'etat, le site ne collecte pas directement de donnees personnelles : pas de formulaire, pas de compte. Votre navigateur communique certaines informations techniques (adresse IP, type de navigateur) a l'hebergeur, comme pour tout site web.</p>
+        <h2>Mesure d'audience</h2>
+        <p>Nous utilisons une mesure d'audience respectueuse de la vie privee (Cloudflare Web Analytics), sans cookie de suivi ni collecte de donnees personnelles identifiables.</p>
+        <h2>Liens externes et affiliation</h2>
+        <p>Les liens vers des sites tiers (dont les liens d'affiliation) vous redirigent vers des services ayant leurs propres politiques. Voir aussi notre <a href={disc}>divulgation d'affiliation</a>.</p>
+        <h2>Vos droits</h2>
+        <p>Pour toute question relative a vos donnees, contactez l'editeur via les <a href={legal}>mentions legales</a>.</p>
+      </>
+    ) : (
+      <>
+        <h1>Privacy policy</h1>
+        <h2>Who we are</h2>
+        <p>OutilsPME is a static editorial site. It has no user accounts and no member area.</p>
+        <h2>Data collected</h2>
+        <p>As it stands, the site does not directly collect personal data: no forms, no accounts. Your browser sends some technical information (IP address, browser type) to the host, as with any website.</p>
+        <h2>Audience measurement</h2>
+        <p>We use privacy-friendly audience measurement (Cloudflare Web Analytics), with no tracking cookies and no collection of identifiable personal data.</p>
+        <h2>External links and affiliation</h2>
+        <p>Links to third-party sites (including affiliate links) redirect you to services with their own policies. See also our <a href={disc}>affiliate disclosure</a>.</p>
+        <h2>Your rights</h2>
+        <p>For any question about your data, contact the publisher via the <a href={legal}>legal notice</a>.</p>
+      </>
+    )}
   </div>
 </BaseLayout>

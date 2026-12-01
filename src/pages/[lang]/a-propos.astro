@@ -3,85 +3,79 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
 import { localizePath } from '../../i18n/utils';
+import { t } from '../../i18n/ui';
 
 export function getStaticPaths() {
   return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
 }
 const { lang } = Astro.props as { lang: Locale };
+const meta = {
+  fr: { title: 'A propos', crumb: 'A propos', desc: "La methode d'OutilsPME : des comparatifs independants fondes sur les caracteristiques publiques des produits, pour les PME d'Afrique." },
+  en: { title: 'About', crumb: 'About', desc: "OutilsPME's method: independent comparisons based on products' public features, for African SMEs." },
+}[lang];
+const disc = localizePath('/divulgation-affiliation/', lang);
+const legal = localizePath('/mentions-legales/', lang);
+const compare = localizePath('/helpdesk/' + (lang === 'fr' ? 'meilleur-logiciel-helpdesk-pme' : 'best-helpdesk-software-sme') + '/', lang);
 ---
-<BaseLayout
-  title="A propos"
-  lang={lang}
-  description="La methode d'OutilsPME : des comparatifs independants fondes sur les caracteristiques publiques des produits, pour les PME d'Afrique."
->
-  <Breadcrumb lang={lang} items={[{ label: 'Accueil', href: '/' }, { label: 'A propos' }]} />
+<BaseLayout title={meta.title} lang={lang} description={meta.desc} alternateLocales={ENABLED_LOCALES}>
+  <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: meta.crumb }]} />
   <div class="container prose">
-    <h1>A propos d'OutilsPME</h1>
-    <p>
-      OutilsPME aide les dirigeants et responsables informatiques de petites et moyennes
-      entreprises d'Afrique a choisir leurs outils numeriques :
-      telephonie et VoIP, helpdesk et ticketing, hebergement web et noms de domaine,
-      supervision et formations IT.
-    </p>
+    {lang === 'fr' ? (
+      <>
+        <h1>A propos d'OutilsPME</h1>
+        <p>OutilsPME aide les dirigeants et responsables informatiques de petites et moyennes entreprises d'Afrique a choisir leurs outils numeriques : telephonie et VoIP, helpdesk et ticketing, hebergement web et noms de domaine, supervision et formations IT.</p>
 
-    <h2>Notre methode</h2>
-    <ul>
-      <li>
-        <strong>Des faits, pas des impressions.</strong> Nos comparatifs reposent sur les
-        caracteristiques publiques des produits (fonctionnalites, langues prises en charge,
-        modeles de deploiement). Nous ne publions aucune note chiffree, aucun temoignage et
-        aucun test que nous n'aurions pas realise.
-      </li>
-      <li>
-        <strong>Des sources datees.</strong> Chaque affirmation chiffree renvoie a sa source,
-        avec la date de consultation. Les tarifs et offres evoluant vite, nous invitons
-        toujours a verifier sur le site officiel de l'editeur.
-      </li>
-      <li>
-        <strong>Un contexte local.</strong> Nous tenons compte des realites de la region :
-        qualite du reseau, moyens de paiement, support en francais, latence vers les
-        centres de donnees.
-      </li>
-      <li>
-        <strong>De la transparence.</strong> Certains liens sont des liens d'affiliation.
-        Voir notre <a href={localizePath('/divulgation-affiliation/', lang)}>page de divulgation</a>.
-      </li>
-    </ul>
+        <h2>Comment nous evaluons un produit</h2>
+        <ol>
+          <li><strong>Definir les criteres</strong> qui comptent pour une PME (fonctions utiles, langue, modele de deploiement, integrations, cout d'entree).</li>
+          <li><strong>Collecter l'information publique</strong> sur les sites officiels des editeurs.</li>
+          <li><strong>Comparer a besoin egal</strong>, sans survendre : nous indiquons pour quel profil chaque solution convient le mieux.</li>
+          <li><strong>Dater et sourcer</strong> toute donnee chiffree, et renvoyer au site officiel pour les tarifs, qui evoluent vite.</li>
+        </ol>
 
-    <h2>Comment nous evaluons un produit</h2>
-    <p>Pour chaque comparatif, nous suivons la meme demarche :</p>
-    <ol>
-      <li><strong>Definir les criteres</strong> qui comptent pour une PME (fonctions utiles, langue, modele de deploiement, integrations, cout d'entree).</li>
-      <li><strong>Collecter l'information publique</strong> sur les sites officiels des editeurs.</li>
-      <li><strong>Comparer a besoin egal</strong>, sans survendre : nous indiquons pour quel profil chaque solution convient le mieux.</li>
-      <li><strong>Dater et sourcer</strong> toute donnee chiffree, et renvoyer au site officiel pour les tarifs, qui evoluent vite.</li>
-    </ol>
+        <h2>Notre engagement de transparence</h2>
+        <ul>
+          <li>Nous signalons clairement les <a href={disc}>liens d'affiliation</a> et affichons une mention sur chaque page concernee.</li>
+          <li>Une commission ne change <strong>jamais</strong> notre analyse.</li>
+          <li>Nous n'inventons ni note, ni avis client, ni test. Si nous realisons un test reel, nous le precisons.</li>
+        </ul>
 
-    <h2>Notre engagement de transparence</h2>
-    <ul>
-      <li>Nous signalons clairement les <a href={localizePath('/divulgation-affiliation/', lang)}>liens d'affiliation</a> et affichons une mention sur chaque page concernee.</li>
-      <li>Une commission ne change <strong>jamais</strong> notre analyse : un produit sans programme d'affiliation peut etre recommande, et un produit remunerateur deconseille pour un besoin donne.</li>
-      <li>Nous n'inventons ni note, ni avis client, ni test. Si nous realisons un test reel, nous le precisons.</li>
-    </ul>
+        <h2>Qui edite le site ?</h2>
+        <p>OutilsPME est edite depuis Dakar (Senegal) par <strong>SENIT Services</strong>. Les contenus sont rediges de maniere originale. Coordonnees dans les <a href={legal}>mentions legales</a>.</p>
 
-    <h2>Corrections et mises a jour</h2>
-    <p>
-      Une information vous semble datee ou inexacte ? Ecrivez-nous : nous corrigeons et
-      mettons a jour la date de l'article. Les offres et tarifs changeant souvent, nous
-      revisons regulierement les comparatifs.
-    </p>
+        <div class="cta-row">
+          <a class="btn" href={compare}>Voir un comparatif &rarr;</a>
+          <a class="btn btn-ghost" href={disc}>Notre transparence</a>
+        </div>
+      </>
+    ) : (
+      <>
+        <h1>About OutilsPME</h1>
+        <p>OutilsPME helps owners and IT managers of small and medium businesses in Africa choose their digital tools: telephony and VoIP, helpdesk and ticketing, web hosting and domain names, monitoring and IT training.</p>
 
-    <h2>Qui edite le site ?</h2>
-    <p>
-      OutilsPME est edite depuis Dakar (Senegal) par <strong>SENIT Services</strong>. Les
-      contenus sont rediges de maniere originale. Pour une question, une correction ou une
-      suggestion, les coordonnees figurent dans les
-      <a href={localizePath('/mentions-legales/', lang)}>mentions legales</a>.
-    </p>
+        <h2>How we evaluate a product</h2>
+        <ol>
+          <li><strong>Define the criteria</strong> that matter for an SME (useful features, language, deployment model, integrations, entry cost).</li>
+          <li><strong>Gather public information</strong> from the vendors' official websites.</li>
+          <li><strong>Compare like for like</strong>, without overselling: we say which profile each solution suits best.</li>
+          <li><strong>Date and source</strong> any figure, and point to the official site for pricing, which changes fast.</li>
+        </ol>
 
-    <div class="cta-row">
-      <a class="btn" href={localizePath('/helpdesk/meilleur-logiciel-helpdesk-pme/', lang)}>Voir un comparatif &rarr;</a>
-      <a class="btn btn-ghost" href={localizePath('/divulgation-affiliation/', lang)}>Notre transparence</a>
-    </div>
+        <h2>Our transparency commitment</h2>
+        <ul>
+          <li>We clearly flag <a href={disc}>affiliate links</a> and show a notice on every page that contains them.</li>
+          <li>A commission <strong>never</strong> changes our analysis.</li>
+          <li>We never invent ratings, customer reviews or tests. If we run a real test, we say so.</li>
+        </ul>
+
+        <h2>Who publishes the site?</h2>
+        <p>OutilsPME is published from Dakar (Senegal) by <strong>SENIT Services</strong>. Content is written originally. Contact details are in the <a href={legal}>legal notice</a>.</p>
+
+        <div class="cta-row">
+          <a class="btn" href={compare}>See a comparison &rarr;</a>
+          <a class="btn btn-ghost" href={disc}>Our transparency</a>
+        </div>
+      </>
+    )}
   </div>
 </BaseLayout>

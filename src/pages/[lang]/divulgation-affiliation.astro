@@ -4,55 +4,49 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
 import { localizePath } from '../../i18n/utils';
+import { t } from '../../i18n/ui';
 
 export function getStaticPaths() {
   return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
 }
 const { lang } = Astro.props as { lang: Locale };
+const meta = {
+  fr: { title: "Divulgation d'affiliation", crumb: "Divulgation d'affiliation", desc: "Comment OutilsPME se finance : liens d'affiliation, sans surcout pour vous, et sans influence sur nos comparatifs." },
+  en: { title: 'Affiliate disclosure', crumb: 'Affiliate disclosure', desc: 'How OutilsPME is funded: affiliate links, at no extra cost to you, with no influence on our comparisons.' },
+}[lang];
+const legal = localizePath('/mentions-legales/', lang);
 ---
-<BaseLayout
-  title="Divulgation d'affiliation"
-  lang={lang}
-  description="Comment OutilsPME se finance : liens d'affiliation, sans surcout pour vous, et sans influence sur nos comparatifs."
->
-  <Breadcrumb lang={lang} items={[{ label: 'Accueil', href: '/' }, { label: "Divulgation d'affiliation" }]} />
+<BaseLayout title={meta.title} lang={lang} description={meta.desc} alternateLocales={ENABLED_LOCALES}>
+  <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: meta.crumb }]} />
   <div class="container prose">
-    <h1>Divulgation d'affiliation</h1>
-
-    <Disclosure lang={lang} />
-
-    <p>
-      Pour rester gratuit, OutilsPME utilise des <strong>liens d'affiliation</strong>. Lorsque
-      vous cliquez sur certains liens vers un produit ou un service et que vous souscrivez,
-      nous pouvons percevoir une commission de la part de l'editeur.
-    </p>
-
-    <h2>Sans surcout pour vous</h2>
-    <p>
-      Cette commission est versee par l'editeur : elle ne change <strong>rien</strong> au prix
-      que vous payez. Vous ne payez ni plus, ni moins en passant par nos liens.
-    </p>
-
-    <h2>Sans influence sur nos avis</h2>
-    <p>
-      La presence ou l'absence d'un programme d'affiliation n'influence pas notre analyse.
-      Nos comparatifs reposent sur les caracteristiques publiques des produits. Un produit
-      sans programme d'affiliation peut tout a fait etre recommande, et un produit remunerateur
-      peut etre deconseille pour un besoin donne.
-    </p>
-
-    <h2>Comment reconnaitre un lien affilie</h2>
-    <p>
-      Les liens d'affiliation passent par une adresse de redirection de type
-      <code>/go/...</code> et portent l'attribut technique
-      <code>rel="sponsored nofollow noopener"</code>. Une mention de transparence est affichee
-      sur chaque page qui en contient.
-    </p>
-
-    <h2>Questions ?</h2>
-    <p>
-      Pour toute question sur cette politique, contactez-nous via les
-      <a href={localizePath('/mentions-legales/', lang)}>mentions legales</a>.
-    </p>
+    {lang === 'fr' ? (
+      <>
+        <h1>Divulgation d'affiliation</h1>
+        <Disclosure lang={lang} />
+        <p>Pour rester gratuit, OutilsPME utilise des <strong>liens d'affiliation</strong>. Lorsque vous cliquez sur certains liens vers un produit ou un service et que vous souscrivez, nous pouvons percevoir une commission de la part de l'editeur.</p>
+        <h2>Sans surcout pour vous</h2>
+        <p>Cette commission est versee par l'editeur : elle ne change <strong>rien</strong> au prix que vous payez.</p>
+        <h2>Sans influence sur nos avis</h2>
+        <p>La presence ou l'absence d'un programme d'affiliation n'influence pas notre analyse. Un produit sans programme peut etre recommande, et un produit remunerateur deconseille pour un besoin donne.</p>
+        <h2>Comment reconnaitre un lien affilie</h2>
+        <p>Les liens d'affiliation passent par une adresse de redirection de type <code>/go/...</code> et portent l'attribut <code>rel="sponsored nofollow noopener"</code>. Une mention de transparence est affichee sur chaque page qui en contient.</p>
+        <h2>Questions ?</h2>
+        <p>Contactez-nous via les <a href={legal}>mentions legales</a>.</p>
+      </>
+    ) : (
+      <>
+        <h1>Affiliate disclosure</h1>
+        <Disclosure lang={lang} />
+        <p>To stay free, OutilsPME uses <strong>affiliate links</strong>. When you click some links to a product or service and sign up, we may earn a commission from the vendor.</p>
+        <h2>At no extra cost to you</h2>
+        <p>The commission is paid by the vendor: it changes <strong>nothing</strong> about the price you pay.</p>
+        <h2>No influence on our reviews</h2>
+        <p>Whether or not a product has an affiliate program does not influence our analysis. A product without a program can be recommended, and a paying product advised against for a given need.</p>
+        <h2>How to spot an affiliate link</h2>
+        <p>Affiliate links go through a redirect address of the form <code>/go/...</code> and carry the <code>rel="sponsored nofollow noopener"</code> attribute. A transparency notice is shown on every page that contains them.</p>
+        <h2>Questions?</h2>
+        <p>Contact us via the <a href={legal}>legal notice</a>.</p>
+      </>
+    )}
   </div>
 </BaseLayout>

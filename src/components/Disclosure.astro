@@ -8,6 +8,6 @@ interface Props { lang?: Locale; }
 const { lang = DEFAULT_LOCALE } = Astro.props;
 ---
 <p class="disclosure">
-  <strong>{t(lang, 'disclosure.prefix')}</strong> {DISCLOSURE_TEXT}
+  <strong>{t(lang, 'disclosure.prefix')}</strong> {DISCLOSURE_TEXT[lang]}
   <a href={localizePath('/divulgation-affiliation/', lang)}>{t(lang, 'disclosure.more')}</a>.
 </p>

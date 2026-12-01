@@ -55,7 +55,7 @@ const schemas: Record<string, unknown>[] = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: t(lang, 'breadcrumb.home'), item: new URL(localizePath('/', lang), SITE.url).href },
-      { '@type': 'ListItem', position: 2, name: info.short, item: new URL(localizePath(`/${data.category}/`, lang), SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: info.short[lang], item: new URL(localizePath(`/${data.category}/`, lang), SITE.url).href },
       { '@type': 'ListItem', position: 3, name: data.title, item: url },
     ],
   },
@@ -87,7 +87,7 @@ if (data.faq.length > 0) {
     lang={lang}
     items={[
       { label: t(lang, 'breadcrumb.home'), href: '/' },
-      { label: info.short, href: `/${data.category}/` },
+      { label: info.short[lang], href: `/${data.category}/` },
       { label: data.title },
     ]}
   />

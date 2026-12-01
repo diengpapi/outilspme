@@ -1,12 +1,13 @@
 ---
-import { NAV } from '../consts';
+import { NAV_KEYS, CATEGORIES } from '../consts';
 import { type Locale } from '../i18n/config';
 import { localizePath } from '../i18n/utils';
+import { t } from '../i18n/ui';
 import LanguageSelector from './LanguageSelector.astro';
 import BrandMark from './BrandMark.astro';
 
-interface Props { lang: Locale; }
-const { lang } = Astro.props;
+interface Props { lang: Locale; alternates?: Locale[]; }
+const { lang, alternates = [lang] } = Astro.props;
 ---
 <header class="site-header">
   <div class="container">
@@ -16,11 +17,12 @@ const { lang } = Astro.props;
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
       <ul>
-        {NAV.map((item) => (
-          <li><a href={localizePath(item.href, lang)}>{item.label}</a></li>
+        {NAV_KEYS.map((key) => (
+          <li><a href={localizePath(`/${key}/`, lang)}>{CATEGORIES[key].short[lang]}</a></li>
         ))}
+        <li><a href={localizePath('/a-propos/', lang)}>{t(lang, 'nav.about')}</a></li>
       </ul>
     </nav>
-    <LanguageSelector lang={lang} />
+    <LanguageSelector lang={lang} alternates={alternates} />
   </div>
 </header>

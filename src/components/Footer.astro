@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
         <h4>{t(lang, 'footer.categories')}</h4>
         <ul>
           {Object.entries(CATEGORIES).map(([key, c]) => (
-            <li><a href={localizePath(`/${key}/`, lang)}>{c.short}</a></li>
+            <li><a href={localizePath(`/${key}/`, lang)}>{c.short[lang]}</a></li>
           ))}
         </ul>
       </div>
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div class="footer-legal">
-      <p>{DISCLOSURE_TEXT}</p>
+      <p>{DISCLOSURE_TEXT[lang]}</p>
       <p>&copy; {year} {SITE.name}. {t(lang, 'footer.rights')}</p>
     </div>
   </div>

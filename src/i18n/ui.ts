@@ -34,8 +34,33 @@ const fr: Dict = {
   'lang.soon': 'bientot',
 };
 
-// A completer lors de la mise en place de l'anglais.
-const en: Dict = {};
+const en: Dict = {
+  'nav.about': 'About',
+  'footer.tagline':
+    'Independent comparisons and guides to IT tools, telephony and software for African SMEs.',
+  'footer.categories': 'Categories',
+  'footer.site': 'The site',
+  'footer.about': 'About',
+  'footer.disclosure': 'Affiliate disclosure',
+  'footer.legal': 'Legal notice',
+  'footer.privacy': 'Privacy policy',
+  'footer.rights': 'All rights reserved.',
+  'disclosure.prefix': 'Transparency:',
+  'disclosure.more': 'Learn more',
+  'breadcrumb.home': 'Home',
+  'article.published': 'Published on',
+  'article.updated': 'Updated on',
+  'article.faq': 'Frequently asked questions',
+  'article.sources': 'Sources',
+  'article.related': 'See also',
+  'type.comparatif': 'Comparison',
+  'type.guide': 'Guide',
+  'category.comparatifs': 'Comparisons',
+  'category.guides': 'Guides',
+  'category.empty': 'New articles are coming soon in this section.',
+  'lang.label': 'Language',
+  'lang.soon': 'soon',
+};
 
 const DICTS: Record<Locale, Dict> = { fr, en };
 
