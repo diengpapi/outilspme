@@ -106,7 +106,7 @@ const xDefault = new URL(localizePath(appPath, DEFAULT_LOCALE), SITE.url).href;
 
     {CLOUDFLARE_ANALYTICS_TOKEN && (
       <script
-        defer
+        type="module"
         is:inline
         src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon={`{"token": "${CLOUDFLARE_ANALYTICS_TOKEN}"}`}
