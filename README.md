@@ -177,7 +177,7 @@ Le site est statique : il se deploie en continu depuis un depot Git.
 
 ### Pre-requis
 - Mettre le code sur un depot **GitHub / GitLab**.
-- Adapter l'URL de production dans **deux endroits** : `astro.config.mjs` (`SITE_URL`) et `src/consts.ts` (`SITE.url`). Elles doivent etre identiques.
+- URL de production actuelle : `https://outilspme.pages.dev`. Pour passer au vrai domaine, la changer dans **trois endroits** (identiques) : `astro.config.mjs` (`SITE_URL`), `src/consts.ts` (`SITE.url`) et `public/robots.txt` (ligne `Sitemap:`).
 
 ### Option A — Cloudflare Pages
 1. Allez sur le tableau de bord Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /go/
 
-Sitemap: https://www.outilspme.net/sitemap-index.xml
+Sitemap: https://outilspme.pages.dev/sitemap-index.xml

@@ -2,7 +2,9 @@
 export const SITE = {
   name: 'OutilsPME',
   // IMPORTANT : doit correspondre a `site` dans astro.config.mjs.
-  url: 'https://www.outilspme.net',
+  // Adresse actuelle (Cloudflare Pages). A remplacer par le vrai domaine le jour de l'achat
+  // (ici + astro.config.mjs + public/robots.txt).
+  url: 'https://outilspme.pages.dev',
   title: 'OutilsPME — Comparatifs IT, telephonie et logiciels pour PME',
   description:
     "Comparatifs et guides d'outils IT, telephonie (VoIP, PBX), helpdesk, hebergement web et formations pour les PME d'Afrique.",

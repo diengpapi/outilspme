@@ -2,8 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// L'URL de production. A modifier apres l'achat du domaine (voir README + src/consts.ts).
-const SITE_URL = 'https://www.outilspme.net';
+// L'URL de production (Cloudflare Pages pour l'instant).
+// A remplacer par le vrai domaine apres l'achat (ici + src/consts.ts + public/robots.txt).
+const SITE_URL = 'https://outilspme.pages.dev';
 
 // https://astro.build/config
 export default defineConfig({

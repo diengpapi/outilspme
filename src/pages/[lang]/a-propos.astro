@@ -48,11 +48,40 @@ const { lang } = Astro.props as { lang: Locale };
       </li>
     </ul>
 
-    <h2>Qui ecrit ?</h2>
+    <h2>Comment nous evaluons un produit</h2>
+    <p>Pour chaque comparatif, nous suivons la meme demarche :</p>
+    <ol>
+      <li><strong>Definir les criteres</strong> qui comptent pour une PME (fonctions utiles, langue, modele de deploiement, integrations, cout d'entree).</li>
+      <li><strong>Collecter l'information publique</strong> sur les sites officiels des editeurs.</li>
+      <li><strong>Comparer a besoin egal</strong>, sans survendre : nous indiquons pour quel profil chaque solution convient le mieux.</li>
+      <li><strong>Dater et sourcer</strong> toute donnee chiffree, et renvoyer au site officiel pour les tarifs, qui evoluent vite.</li>
+    </ol>
+
+    <h2>Notre engagement de transparence</h2>
+    <ul>
+      <li>Nous signalons clairement les <a href={localizePath('/divulgation-affiliation/', lang)}>liens d'affiliation</a> et affichons une mention sur chaque page concernee.</li>
+      <li>Une commission ne change <strong>jamais</strong> notre analyse : un produit sans programme d'affiliation peut etre recommande, et un produit remunerateur deconseille pour un besoin donne.</li>
+      <li>Nous n'inventons ni note, ni avis client, ni test. Si nous realisons un test reel, nous le precisons.</li>
+    </ul>
+
+    <h2>Corrections et mises a jour</h2>
     <p>
-      Le site est edite a Dakar (Senegal). Les contenus sont rediges de maniere originale.
-      Pour une correction ou une suggestion, ecrivez-nous (voir les
-      <a href={localizePath('/mentions-legales/', lang)}>mentions legales</a>).
+      Une information vous semble datee ou inexacte ? Ecrivez-nous : nous corrigeons et
+      mettons a jour la date de l'article. Les offres et tarifs changeant souvent, nous
+      revisons regulierement les comparatifs.
     </p>
+
+    <h2>Qui edite le site ?</h2>
+    <p>
+      OutilsPME est edite depuis Dakar (Senegal) par <strong>SENIT Services</strong>. Les
+      contenus sont rediges de maniere originale. Pour une question, une correction ou une
+      suggestion, les coordonnees figurent dans les
+      <a href={localizePath('/mentions-legales/', lang)}>mentions legales</a>.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn" href={localizePath('/helpdesk/meilleur-logiciel-helpdesk-pme/', lang)}>Voir un comparatif &rarr;</a>
+      <a class="btn btn-ghost" href={localizePath('/divulgation-affiliation/', lang)}>Notre transparence</a>
+    </div>
   </div>
 </BaseLayout>
