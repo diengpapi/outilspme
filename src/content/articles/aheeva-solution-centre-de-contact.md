@@ -11,7 +11,7 @@ faq:
   - q: "Aheeva est-il un centre d'appel ou un centre de contact ?"
     a: "Aheeva se positionne comme une solution de centre de contact : au-dela des appels, la plateforme vise la gestion des interactions clients de maniere structuree (distribution, SVI, omnicanal, appels sortants, reporting). Les fonctions exactes disponibles dependent de l'offre : a confirmer sur le site officiel."
   - q: "Aheeva fonctionne-t-il en francais ?"
-    a: "Les annuaires d'editeurs indiquent une interface multilingue incluant le francais. C'est un atout pour une equipe francophone, mais nous vous invitons a le confirmer directement aupres d'Aheeva, de meme que la langue du support."
+    a: "Oui. Aheeva est disponible en plusieurs langues, dont le francais (ainsi que l'anglais, l'espagnol et le portugais). Le site officiel est d'ailleurs propose en francais, anglais et espagnol. C'est un atout pour une equipe francophone."
   - q: "Peut-on l'heberger dans le cloud ou sur site ?"
     a: "Aheeva est propose en cloud, et certaines sources mentionnent une approche hybride (cloud et sur site). Le choix depend de votre taille, de vos contraintes de donnees et de votre reseau. Demandez a Aheeva les modalites exactes pour votre cas."
 sources:
@@ -34,8 +34,8 @@ Parmi les solutions de centre de contact, **Aheeva** se distingue comme un edite
 
 - **Qui :** editeur specialise dans les solutions de **centre de contact**, present sur le marche depuis de nombreuses annees (base au Canada).
 - **Pour quoi :** gerer des interactions clients a plus grande echelle qu'un simple standard : files, pilotage, appels sortants, omnicanal.
-- **Langues :** interface annoncee multilingue, **dont le francais** (a confirmer).
-- **Deploiement :** **cloud**, et approche hybride cloud/sur site selon certaines sources.
+- **Langues :** solution **multilingue** â€” notamment **francais, anglais, espagnol et portugais** (le site officiel est en FR/EN/ES).
+- **Deploiement :** **cloud (SaaS)** ; pour un deploiement sur site ou hybride, a voir selon votre cas avec Aheeva.
 
 ## Les fonctionnalites cles
 
@@ -52,7 +52,7 @@ Ces briques sont celles attendues d'une vraie plateforme de centre de contact â€
 
 - Les **centres de contact** et equipes qui gerent des **volumes** d'appels entrants et/ou sortants.
 - Les organisations qui veulent un **pilotage** serieux (supervision, statistiques) plutot qu'un simple telephone.
-- Les equipes **francophones** cherchant une interface dans leur langue (a confirmer).
+- Les equipes **francophones** cherchant une interface dans leur langue (le francais est pris en charge).
 - Celles qui veulent une solution **specialisee**, evolutive, plutot qu'un helpdesk auquel on greffe la telephonie.
 
 ## Points a verifier avant de choisir

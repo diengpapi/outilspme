@@ -60,7 +60,7 @@ Quand le volume d'interactions clients grandit, un simple standard ou une boite 
 
 ### Aheeva — la solution specialisee (notre mise en avant)
 
-<a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> est un editeur **specialise dans le centre de contact**. Sa plateforme couvre les briques attendues d'un vrai centre de contact : **distribution automatique des appels (ACD)**, **serveur vocal interactif (SVI)**, **couplage telephonie-informatique (CTI)**, prise en charge **omnicanal**, **numerotation sortante** et **reporting**. Le deploiement se fait en **cloud** (et en hybride cloud/sur site selon les sources), et l'interface est annoncee **multilingue, dont le francais** (a confirmer sur le site officiel).
+<a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> est un editeur **specialise dans le centre de contact**. Sa plateforme couvre les briques attendues d'un vrai centre de contact : **distribution automatique des appels (ACD)**, **serveur vocal interactif (SVI)**, **couplage telephonie-informatique (CTI)**, prise en charge **omnicanal**, **numerotation sortante** et **reporting**. Le deploiement se fait en **cloud (SaaS)**, et l'interface est **multilingue** — notamment **francais, anglais, espagnol et portugais**.
 
 Pour une PME ou un centre qui veut une **solution dediee** — et non un outil generaliste auquel on ajoute la voix — c'est un candidat serieux a etudier en premier. Nous presentons ses caracteristiques en detail dans notre page dediee : <a href="/fr/centres-contact/aheeva-solution-centre-de-contact/">Aheeva, la solution de centre de contact</a>.
 
