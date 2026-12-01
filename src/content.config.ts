@@ -8,7 +8,14 @@ const articles = defineCollection({
     description: z.string(),
     // Langue du contenu. Phase 1 : tous les articles sont en 'fr'.
     lang: z.enum(['fr', 'en']).default('fr'),
-    category: z.enum(['telephonie', 'helpdesk', 'hebergement', 'formations']),
+    category: z.enum([
+      'telephonie',
+      'helpdesk',
+      'hebergement',
+      'formations',
+      'marketing',
+      'securite',
+    ]),
     type: z.enum(['comparatif', 'guide']),
     keyword: z.string(),
     intent: z.string().optional(),

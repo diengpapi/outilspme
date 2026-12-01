@@ -12,7 +12,13 @@ export const SITE = {
   email: 'contact@outilspme.net', // a adapter
 };
 
-export type CategoryKey = 'telephonie' | 'helpdesk' | 'hebergement' | 'formations';
+export type CategoryKey =
+  | 'telephonie'
+  | 'helpdesk'
+  | 'hebergement'
+  | 'formations'
+  | 'marketing'
+  | 'securite';
 
 export const CATEGORIES: Record<
   CategoryKey,
@@ -42,6 +48,18 @@ export const CATEGORIES: Record<
     description:
       'Plateformes de formation IT en ligne en francais pour monter en competence (reseau, systeme, support).',
   },
+  marketing: {
+    label: 'Marketing & e-mailing',
+    short: 'Marketing',
+    description:
+      "Outils d'e-mailing, newsletters et CRM pour trouver et fideliser des clients : les choix adaptes aux PME d'Afrique de l'Ouest.",
+  },
+  securite: {
+    label: 'Securite & VPN',
+    short: 'Securite',
+    description:
+      'VPN professionnels et gestionnaires de mots de passe pour proteger les donnees, les acces et la connexion de votre PME.',
+  },
 };
 
 export const NAV = [
@@ -49,6 +67,8 @@ export const NAV = [
   { href: '/helpdesk/', label: 'Helpdesk' },
   { href: '/hebergement/', label: 'Hebergement' },
   { href: '/formations/', label: 'Formations' },
+  { href: '/marketing/', label: 'Marketing' },
+  { href: '/securite/', label: 'Securite' },
   { href: '/a-propos/', label: 'A propos' },
 ];
 

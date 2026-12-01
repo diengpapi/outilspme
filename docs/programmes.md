@@ -101,6 +101,42 @@ Conformement a la contrainte 2 : **aucun** programme de **paris sportifs, casino
 
 ---
 
+## Rubriques Marketing et Securite (ajout verifie le 2026-12-01)
+
+Meme regle : **aucune page officielle consultee ne confirme explicitement l'eligibilite d'un editeur residant au Senegal** → tous **A CONFIRMER**. PayPal et seuils ci-dessous proviennent des pages officielles ou, a defaut, de sources tierces (signale).
+
+### Marketing & e-mailing
+
+| Programme | Paiement PayPal | Seuil mini | Remarque | Statut |
+|-----------|-----------------|-----------|----------|--------|
+| Systeme.io | Oui (PayPal, Wise) | 30 USD (officiel) | Editeur francais, orientation affiliation forte | **A CONFIRMER** |
+| GetResponse | Oui | 50 USD (200 USD virement) | Possible passage par PartnerStack | **A CONFIRMER** |
+| Brevo (ex-Sendinblue) | Oui (via PartnerStack) + Stripe | ~100 EUR (tiers) | « alternative methods for non-PayPal regions » | **A CONFIRMER** |
+| MailerLite | Oui (via Tipalti : PayPal/virement) | 100 USD + 2 ventes | Delai jusqu'a 45 j | **A CONFIRMER** |
+| Zoho CRM | Oui (prog. affilie Zoho) | voir programme Zoho (cf. plus haut) | Pour le silo CRM | **A CONFIRMER** |
+
+- **Systeme.io** — Sources (2026-12-01) : <https://systeme.io/fr/affiliate-management> · <https://systeme.io/fr/affiliate-agreement> · <https://help.systeme.io/article/1527-how-to-automate-affiliate-payouts-with-paypal>
+- **GetResponse** — <https://www.getresponse.com/help/when-will-i-get-paid.html> · <https://www.getresponse.com/legal/affiliate-terms-of-service>
+- **Brevo** — <https://help.brevo.com/hc/en-us/articles/16487784994322-The-Brevo-Affiliate-program> · <https://help.brevo.com/hc/en-us/articles/360021519779-Payouts>
+- **MailerLite** — <https://www.mailerlite.com/affiliate> · <https://www.mailerlite.com/legal/affiliate-program-terms>
+
+### Securite : VPN & gestionnaires de mots de passe
+
+| Programme | Paiement PayPal | Seuil mini | Remarque | Statut |
+|-----------|-----------------|-----------|----------|--------|
+| NordVPN | PayPal + virement (selon reseau) | ~100 USD (tiers) | Via Awin / CJ / Impact : methode selon reseau | **A CONFIRMER** |
+| Surfshark | Selon reseau (PayPal non garanti) | 100 USD | Programme sur plusieurs reseaux | **A CONFIRMER** |
+| Proton VPN | Oui, mais **seuil PayPal 1 000 USD** (virement 100 USD) | 1 000 USD (PayPal) | Seuil PayPal tres eleve (officiel) | **A CONFIRMER** |
+| NordPass | Comme NordVPN (meme groupe) | non verifie | Gestionnaire de mots de passe | **A CONFIRMER** |
+| Bitwarden | non verifie | non verifie | Open source ; programme a verifier | **A CONFIRMER** |
+| 1Password | non verifie | non verifie | A verifier | **A CONFIRMER** |
+
+- **NordVPN** — Sources (2026-12-01) : <https://nordvpn.com/affiliate-guide/> · reseau Awin <https://ui.awin.com/merchant-profile-terms/15132>
+- **Surfshark** — <https://surfshark.com/affiliate>
+- **Proton VPN** — <https://proton.me/partners/faq> · <https://proton.me/partners>
+
+> ⚠️ Pour les VPN, verifier aussi que le reseau d'affiliation (Awin, CJ, Impact...) accepte un editeur au Senegal ET propose PayPal : cela conditionne tout. Le seuil PayPal de Proton (1 000 USD) le rend peu interessant via PayPal au demarrage.
+
 ## Prochaines actions pour Papi (resume)
 1. **PayPal Senegal** : confirmer reception + retrait reel (point bloquant ci-dessus). Prevoir Payoneer/Wise en secours.
 2. Creer les comptes affilies **toi-meme** (le brief l'exige) : commencer par **Namecheap/Impact** (seuil 10 USD, le plus accessible) et **Hostinger**.

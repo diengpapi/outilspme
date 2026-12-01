@@ -71,6 +71,65 @@ export const AFFILIATES: Record<string, AffiliateLinkData> = {
 
   // --- Formations IT ---
   // (A ajouter une fois une plateforme confirmee : Coursera, Udemy, etc.)
+
+  // --- Marketing & e-mailing ---
+  'systeme-io': {
+    name: 'Systeme.io',
+    url: 'https://systeme.io/fr/',
+    status: 'a-confirmer',
+  },
+  brevo: {
+    name: 'Brevo',
+    url: 'https://www.brevo.com/fr/',
+    status: 'a-confirmer',
+  },
+  getresponse: {
+    name: 'GetResponse',
+    url: 'https://www.getresponse.com/fr',
+    status: 'a-confirmer',
+  },
+  mailerlite: {
+    name: 'MailerLite',
+    url: 'https://www.mailerlite.com/',
+    status: 'a-confirmer',
+  },
+  'zoho-crm': {
+    name: 'Zoho CRM',
+    url: 'https://www.zoho.com/fr/crm/',
+    status: 'a-confirmer',
+  },
+
+  // --- Securite : VPN & gestionnaires de mots de passe ---
+  nordvpn: {
+    name: 'NordVPN',
+    url: 'https://nordvpn.com/fr/',
+    status: 'a-confirmer',
+  },
+  surfshark: {
+    name: 'Surfshark',
+    url: 'https://surfshark.com/fr/',
+    status: 'a-confirmer',
+  },
+  'proton-vpn': {
+    name: 'Proton VPN',
+    url: 'https://protonvpn.com/',
+    status: 'a-confirmer',
+  },
+  nordpass: {
+    name: 'NordPass',
+    url: 'https://nordpass.com/fr/',
+    status: 'a-confirmer',
+  },
+  bitwarden: {
+    name: 'Bitwarden',
+    url: 'https://bitwarden.com/',
+    status: 'a-confirmer',
+  },
+  '1password': {
+    name: '1Password',
+    url: 'https://1password.com/',
+    status: 'a-confirmer',
+  },
 };
 
 /** Renvoie la data d'un slug, ou undefined si inconnu. */

@@ -132,3 +132,19 @@ Priorite aux comparatifs longue traine. **Les 20 articles sont desormais rediges
 - Aucune note, aucun temoignage, aucun test invente (contrainte 3). Les comparatifs reposent sur des **caracteristiques publiques** ; chaque chiffre cite indique sa source et sa date.
 - Les prix/plans evoluent : ne pas figer de tarif precis sans lien vers la page officielle ; preferer « a verifier sur le site officiel ».
 - Textes 100 % originaux (contrainte 7).
+
+## 4. Rubriques ajoutees (extension) : Marketing et Securite
+
+Deux silos supplementaires, coherents avec « outils numeriques pour PME » et a fort potentiel d'affiliation. **Rediges et en ligne** (francais, sous `/fr/marketing/` et `/fr/securite/`).
+
+### Silo Marketing & e-mailing
+- **M1. Meilleur logiciel d'e-mailing pour PME** — `/marketing/meilleur-logiciel-emailing-pme/` — mot-cle : *meilleur logiciel d'emailing pour PME* — comparatif (Brevo, MailerLite, GetResponse, Systeme.io)
+- **M2. Creer une newsletter professionnelle** — `/marketing/creer-newsletter-professionnelle/` — *creer une newsletter professionnelle* — guide
+- **M3. L'e-mail marketing pour une PME d'Afrique de l'Ouest** — `/marketing/email-marketing-pme-afrique/` — *email marketing pour PME* — guide
+- **M4. Meilleur CRM pour PME** — `/marketing/meilleur-crm-pme/` — *meilleur CRM pour PME* — comparatif (Zoho CRM, Brevo, option gratuite)
+
+### Silo Securite : VPN & mots de passe
+- **S1. Meilleur VPN pour une entreprise** — `/securite/meilleur-vpn-entreprise/` — *meilleur VPN pour entreprise* — comparatif (NordVPN, Surfshark, Proton VPN)
+- **S2. Gestionnaire de mots de passe pour PME** — `/securite/gestionnaire-mots-de-passe-pme/` — *gestionnaire de mots de passe pour PME* — comparatif (Bitwarden, NordPass, 1Password)
+- **S3. Pourquoi un VPN pour une PME ?** — `/securite/pourquoi-vpn-pme/` — *pourquoi un VPN pour une PME* — guide
+- **S4. Securiser les mots de passe en entreprise** — `/securite/securiser-mots-de-passe-entreprise/` — *securiser les mots de passe en entreprise* — guide

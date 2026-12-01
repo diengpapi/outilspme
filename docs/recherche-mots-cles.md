@@ -50,6 +50,21 @@ Legende difficulte estimee : **Faible** (longue traine, peu de concurrence FR ci
 | 24 | meilleur CRM gratuit pour TPE | Commerciale | Elevee | Comparatif |
 | 25 | logiciel de sauvegarde pour petite entreprise | Commerciale | Moyenne | Comparatif |
 
+## Extension : mots-cles Marketing et Securite
+
+| # | Mot-cle cible | Intention | Difficulte estimee | Type de page |
+|---|---------------|-----------|--------------------|--------------|
+| 26 | meilleur logiciel d'emailing pour PME | Commerciale | Moyenne | Comparatif |
+| 27 | creer une newsletter professionnelle | Informationnelle | Faible | Guide |
+| 28 | email marketing pour PME | Informationnelle | Moyenne | Guide |
+| 29 | meilleur CRM pour PME | Commerciale | Elevee | Comparatif |
+| 30 | meilleur VPN pour entreprise | Commerciale | Elevee | Comparatif |
+| 31 | gestionnaire de mots de passe pour PME | Commerciale | Moyenne | Comparatif |
+| 32 | pourquoi un VPN pour une PME | Informationnelle | Faible | Guide |
+| 33 | securiser les mots de passe en entreprise | Informationnelle | Faible | Guide |
+
+> Memes reserves que ci-dessus : difficultes estimees, non mesurees sans outil SEO payant.
+
 ## Regroupement en silos (clusters)
 
 - **Telephonie / VoIP** : 4, 5, 6, 7, 18, 22
