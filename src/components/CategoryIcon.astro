@@ -21,6 +21,8 @@ const paths: Record<CategoryKey, string> = {
     '<circle cx="11" cy="8" r="3.2"/><path d="M4.5 21a6.5 6.5 0 0 1 13 0"/><path d="M18.5 4.5a5 5 0 0 1 0 7M16.7 6.3a2.3 2.3 0 0 1 0 3.4"/>',
   telecoms:
     '<circle cx="12" cy="7" r="1.8"/><path d="M12 9v11"/><path d="M8.6 5.4a4.8 4.8 0 0 1 6.8 0"/><path d="M6.2 3a8.2 8.2 0 0 1 11.6 0"/><path d="M8.5 20h7"/>',
+  pays:
+    '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
 };
 ---
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[category]} />

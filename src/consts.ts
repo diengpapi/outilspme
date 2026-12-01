@@ -22,7 +22,8 @@ export type CategoryKey =
   | 'marketing'
   | 'securite'
   | 'centres-contact'
-  | 'telecoms';
+  | 'telecoms'
+  | 'pays';
 
 export const CATEGORIES: Record<
   CategoryKey,
@@ -75,6 +76,12 @@ export const CATEGORIES: Record<
     short: 'Telecoms',
     description:
       'Trunks SIP, operateurs et connectivite, telephones IP et materiel VoIP : l\'infrastructure telecom qui fait tourner votre PME.',
+  },
+  pays: {
+    label: 'Guides par pays',
+    short: 'Par pays',
+    description:
+      'Domaine, hebergement, connectivite et outils, marche par marche : des guides pratiques pour lancer la presence numerique de votre PME selon votre pays.',
   },
 };
 

@@ -17,6 +17,7 @@ const articles = defineCollection({
       'securite',
       'centres-contact',
       'telecoms',
+      'pays',
     ]),
     type: z.enum(['comparatif', 'guide']),
     keyword: z.string(),
