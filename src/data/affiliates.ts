@@ -139,6 +139,11 @@ export const AFFILIATES: Record<string, AffiliateLinkData> = {
     url: 'https://www.aheeva.com/',
     status: 'a-confirmer',
   },
+  bulltech: {
+    name: 'BullTech',
+    url: 'https://bulltechgroup.co.za/',
+    status: 'a-confirmer',
+  },
 
   // --- Telecoms & infrastructure ---
   // La plupart fonctionnent en compte direct / partenaire (peu d'affiliation PayPal).

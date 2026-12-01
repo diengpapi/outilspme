@@ -17,6 +17,8 @@ faq:
 sources:
   - label: "Aheeva — site officiel"
     url: "https://www.aheeva.com/"
+  - label: "BullTech Group — site officiel"
+    url: "https://bulltechgroup.co.za/"
   - label: "3CX — site officiel"
     url: "https://www.3cx.com/"
   - label: "Zoho Desk — site officiel"
@@ -49,6 +51,7 @@ Quand le volume d'interactions clients grandit, un simple standard ou une boite 
 | Solution | Type | Idee forte |
 |---|---|---|
 | **Aheeva** | Suite specialisee centre de contact | ACD, SVI, omnicanal et appels sortants dans une plateforme dediee |
+| **BullTech** | Prestataire / integrateur (Afrique du Sud) | Concoit, deploie et gere pour vous une solution telecom et centre de contact |
 | 3CX | Standard (PBX) avec fonctions de centre d'appel | Bon pour une petite equipe voix, choix cloud/sur site |
 | Zoho Desk | Helpdesk avec canal voix | Pertinent si deja dans l'ecosysteme Zoho |
 | LiveAgent | Support multicanal avec centre d'appel | Reunir e-mail, chat et telephone cote support |
@@ -60,6 +63,10 @@ Quand le volume d'interactions clients grandit, un simple standard ou une boite 
 <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> est un editeur **specialise dans le centre de contact**. Sa plateforme couvre les briques attendues d'un vrai centre de contact : **distribution automatique des appels (ACD)**, **serveur vocal interactif (SVI)**, **couplage telephonie-informatique (CTI)**, prise en charge **omnicanal**, **numerotation sortante** et **reporting**. Le deploiement se fait en **cloud** (et en hybride cloud/sur site selon les sources), et l'interface est annoncee **multilingue, dont le francais** (a confirmer sur le site officiel).
 
 Pour une PME ou un centre qui veut une **solution dediee** — et non un outil generaliste auquel on ajoute la voix — c'est un candidat serieux a etudier en premier. Nous presentons ses caracteristiques en detail dans notre page dediee : <a href="/fr/centres-contact/aheeva-solution-centre-de-contact/">Aheeva, la solution de centre de contact</a>.
+
+### BullTech — un prestataire qui deploie pour vous
+
+Toutes les organisations ne souhaitent pas gerer elles-memes leur plateforme : certaines preferent un **prestataire** qui concoit, installe et maintient le systeme. <a href="/go/bulltech/" rel="sponsored nofollow noopener" target="_blank">BullTech</a> est un integrateur base en **Afrique du Sud**, specialise dans les **solutions telecom et de centre de contact** (il est notamment partenaire de la solution de telephonie VitalPBX). L'interet : externaliser l'integration et l'exploitation plutot que de tout piloter en interne. Une bonne piste si vous cherchez un **accompagnement** de bout en bout. (Presentation sur informations publiques ; verifiez l'offre et la couverture geographique directement aupres de BullTech.)
 
 ### 3CX — pour une petite equipe voix
 
@@ -78,6 +85,7 @@ Pour une PME ou un centre qui veut une **solution dediee** — et non un outil g
 - **Vrai centre de contact (volumes, omnicanal, sortant, pilotage)** : regardez en priorite une solution specialisee comme <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a>.
 - **Petite equipe voix** : 3CX.
 - **Support client avant tout** : Zoho Desk (si deja Zoho) ou LiveAgent.
+- **Vous preferez externaliser** l'integration et l'exploitation : un prestataire comme <a href="/go/bulltech/" rel="sponsored nofollow noopener" target="_blank">BullTech</a>.
 
 <div class="reco">
 <strong>Notre mise en avant.</strong> Pour une solution <strong>dediee</strong> au centre de contact (ACD, SVI, omnicanal, appels sortants) avec interface en francais, <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> est le premier nom a etudier. Demandez une demonstration et verifiez l'offre adaptee a votre taille.
