@@ -2,7 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import CategoryIcon from '../../components/CategoryIcon.astro';
 import { CATEGORIES, SITE } from '../../consts';
+import type { CategoryKey } from '../../consts';
 import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
 import { localizePath } from '../../i18n/utils';
 
@@ -35,54 +37,88 @@ const schemas = [
 ];
 ---
 <BaseLayout title={SITE.title} description={SITE.description} lang={lang} schemas={schemas}>
-  <div class="container">
-    <section class="hero">
-      <h1>Choisir les bons outils IT pour votre PME</h1>
-      <p class="lead">
-        Comparatifs et guides independants sur la telephonie, le helpdesk, l'hebergement web
-        et les formations IT — penses pour les petites et moyennes entreprises
-        d'Afrique de l'Ouest francophone.
-      </p>
-      <p class="mt-2">
-        <a class="btn" href={localizePath('/helpdesk/meilleur-logiciel-helpdesk-pme/', lang)}>Voir un comparatif</a>
-        <a class="btn btn-ghost" href={localizePath('/a-propos/', lang)}>Notre methode</a>
-      </p>
-    </section>
-
-    <section>
-      <h2>Explorer par theme</h2>
-      <div class="card-grid">
-        {Object.entries(CATEGORIES).map(([key, c]) => (
-          <article class="card">
-            <h3><a href={localizePath(`/${key}/`, lang)}>{c.label}</a></h3>
-            <p>{c.description}</p>
-          </article>
-        ))}
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero">
+        <span class="eyebrow">Comparatifs independants pour PME</span>
+        <h1>Choisir les bons outils IT pour votre PME</h1>
+        <p class="lead">
+          Comparatifs et guides independants sur la telephonie, le helpdesk, l'hebergement,
+          le marketing et la securite — penses pour les petites et moyennes entreprises
+          d'Afrique de l'Ouest francophone.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href={localizePath('/helpdesk/meilleur-logiciel-helpdesk-pme/', lang)}>Voir un comparatif &rarr;</a>
+          <a class="btn btn-ghost" href={localizePath('/a-propos/', lang)}>Notre methode</a>
+        </div>
       </div>
-    </section>
+
+      <div class="valueprops">
+        <div class="valueprop">
+          <span class="vp-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3z"/><path d="m9.5 12 1.8 1.8L15 10"/></svg>
+          </span>
+          <div>
+            <h3>Independant</h3>
+            <p>Des comparatifs fondes sur les caracteristiques publiques des produits. Aucune note ni avis invente.</p>
+          </div>
+        </div>
+        <div class="valueprop">
+          <span class="vp-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>
+          </span>
+          <div>
+            <h3>Contexte local</h3>
+            <p>Pense pour l'Afrique de l'Ouest : qualite du reseau, moyens de paiement, support en francais.</p>
+          </div>
+        </div>
+        <div class="valueprop">
+          <span class="vp-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          </span>
+          <div>
+            <h3>Sources datees</h3>
+            <p>Chaque affirmation chiffree renvoie a sa source, avec la date de verification.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="section-head"><h2>Explorer par theme</h2></div>
+    <div class="card-grid">
+      {(Object.keys(CATEGORIES) as CategoryKey[]).map((key) => (
+        <article class="card card-theme">
+          <span class="cat-icon"><CategoryIcon category={key} /></span>
+          <h3><a href={localizePath(`/${key}/`, lang)}>{CATEGORIES[key].label}</a></h3>
+          <p>{CATEGORIES[key].description}</p>
+        </article>
+      ))}
+    </div>
 
     {featured.length > 0 && (
-      <section>
-        <h2>Comparatifs a la une</h2>
+      <>
+        <div class="section-head"><h2>Comparatifs a la une</h2></div>
         <div class="card-grid">
           {featured.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
         </div>
-      </section>
+      </>
     )}
 
     {latest.length > 0 && (
-      <section>
-        <h2>Derniers articles</h2>
+      <>
+        <div class="section-head"><h2>Derniers articles</h2></div>
         <div class="card-grid">
           {latest.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
         </div>
-      </section>
+      </>
     )}
 
-    <section class="note mt-2">
+    <div class="reco mt-2">
       <strong>Independance.</strong> Nos comparatifs reposent sur les caracteristiques
       publiques des produits. Nous n'inventons ni note, ni temoignage, ni test.
       <a href={localizePath('/divulgation-affiliation/', lang)}>Comment nous gagnons de l'argent</a>.
-    </section>
+    </div>
   </div>
 </BaseLayout>

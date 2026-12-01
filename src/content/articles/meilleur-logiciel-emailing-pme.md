@@ -79,3 +79,8 @@ L'e-mail reste l'un des canaux les plus rentables pour une PME : il vous apparti
 - **Vous vendez en ligne (tunnels, cours) ?** Systeme.io.
 
 Quel que soit l'outil, commencez par une petite liste **consentante**, soignez vos objets d'e-mail, et mesurez ouvertures et clics. Pour la mise en place, voir <a href="/fr/marketing/creer-newsletter-professionnelle/">creer une newsletter professionnelle</a>.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Pour une PME francophone qui veut e-mail (et SMS) au meme endroit, <a href="/go/brevo/" rel="sponsored nofollow noopener" target="_blank">Brevo</a> est polyvalent ; pour la simplicite pure, <a href="/go/mailerlite/" rel="sponsored nofollow noopener" target="_blank">MailerLite</a>. Si vous vendez en ligne (tunnels, cours), regardez <a href="/go/systeme-io/" rel="sponsored nofollow noopener" target="_blank">Systeme.io</a>.
+<div class="cta-row"><a class="btn" href="/go/brevo/" rel="sponsored nofollow noopener" target="_blank">Essayer Brevo &rarr;</a></div>
+</div>

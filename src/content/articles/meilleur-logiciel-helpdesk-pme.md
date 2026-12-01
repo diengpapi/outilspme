@@ -81,3 +81,8 @@ Cet article explique **comment choisir**, puis compare trois solutions connues â
 - **Vous voulez un ecosysteme large et une prise en main douce ?** Freshdesk est un bon point de depart.
 
 Quel que soit votre choix, commencez petit, mesurez le temps de reponse, puis faites evoluer la formule quand le volume le justifie.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Si vous gerez plusieurs canaux (e-mail, chat, telephone), <a href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">LiveAgent</a> les reunit au meme endroit ; si vous utilisez deja Zoho, partez sur Zoho Desk. Dans tous les cas, testez une offre d'essai sur un cas reel avant de vous engager.
+<div class="cta-row"><a class="btn" href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">Essayer LiveAgent &rarr;</a></div>
+</div>

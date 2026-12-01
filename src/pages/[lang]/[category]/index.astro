@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
+import CategoryIcon from '../../../components/CategoryIcon.astro';
 import { CATEGORIES, SITE } from '../../../consts';
 import type { CategoryKey } from '../../../consts';
 import { ENABLED_LOCALES, type Locale } from '../../../i18n/config';
@@ -49,8 +50,11 @@ const schemas = [
 >
   <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: info.short }]} />
   <div class="container">
-    <section class="hero">
-      <h1>{info.label} pour les PME d'Afrique de l'Ouest</h1>
+    <section class="page-hero">
+      <div class="hero-head">
+        <span class="cat-icon lg"><CategoryIcon category={category} /></span>
+        <h1>{info.label} pour les PME d'Afrique de l'Ouest</h1>
+      </div>
       <p class="lead">{info.description}</p>
     </section>
 

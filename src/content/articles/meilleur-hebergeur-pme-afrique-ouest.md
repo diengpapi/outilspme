@@ -77,3 +77,8 @@ Historiquement centre sur les **noms de domaine**, <a href="/go/namecheap/" rel=
 - **Trafic qui grimpe, e-commerce :** envisagez le cloud infogere.
 
 Dans tous les cas, testez la vitesse depuis votre pays (outil de mesure de performance web) une fois le site en ligne, et activez les sauvegardes automatiques des le depart.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Pour un site vitrine ou un petit site d'entreprise, <a href="/go/hostinger/" rel="sponsored nofollow noopener" target="_blank">Hostinger</a> est un point de depart simple et abordable ; choisissez le datacenter le plus proche de vos visiteurs. Pour un e-commerce ou un trafic eleve, regardez <a href="/go/cloudways/" rel="sponsored nofollow noopener" target="_blank">Cloudways</a>.
+<div class="cta-row"><a class="btn" href="/go/hostinger/" rel="sponsored nofollow noopener" target="_blank">Voir Hostinger &rarr;</a></div>
+</div>

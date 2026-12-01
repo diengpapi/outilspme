@@ -80,3 +80,8 @@ Un **VPN** (reseau prive virtuel) chiffre la connexion internet de vos collabora
 - **La vie privee avant tout (ou tester gratuitement) ?** Proton VPN.
 
 Pour comprendre l'interet d'un VPN dans votre contexte, lisez <a href="/fr/securite/pourquoi-vpn-pme/">pourquoi un VPN pour une PME</a>.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Pour une valeur sure polyvalente, <a href="/go/nordvpn/" rel="sponsored nofollow noopener" target="_blank">NordVPN</a> ; si vous equipez de nombreux appareils, regardez <a href="/go/surfshark/" rel="sponsored nofollow noopener" target="_blank">Surfshark</a> ; si la vie privee prime (ou pour tester gratuitement), <a href="/go/proton-vpn/" rel="sponsored nofollow noopener" target="_blank">Proton VPN</a>.
+<div class="cta-row"><a class="btn" href="/go/nordvpn/" rel="sponsored nofollow noopener" target="_blank">Voir NordVPN &rarr;</a></div>
+</div>
