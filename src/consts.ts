@@ -20,7 +20,8 @@ export type CategoryKey =
   | 'hebergement'
   | 'formations'
   | 'marketing'
-  | 'securite';
+  | 'securite'
+  | 'centres-contact';
 
 export const CATEGORIES: Record<
   CategoryKey,
@@ -62,6 +63,12 @@ export const CATEGORIES: Record<
     description:
       'VPN professionnels et gestionnaires de mots de passe pour proteger les donnees, les acces et la connexion de votre PME.',
   },
+  'centres-contact': {
+    label: 'Centres de contact',
+    short: 'Centres de contact',
+    description:
+      'Solutions de centre de contact (ACD, SVI, omnicanal, numerotation sortante) pour gerer les interactions clients a plus grande echelle.',
+  },
 };
 
 export const NAV = [
@@ -71,6 +78,7 @@ export const NAV = [
   { href: '/formations/', label: 'Formations' },
   { href: '/marketing/', label: 'Marketing' },
   { href: '/securite/', label: 'Securite' },
+  { href: '/centres-contact/', label: 'Centres de contact' },
   { href: '/a-propos/', label: 'A propos' },
 ];
 

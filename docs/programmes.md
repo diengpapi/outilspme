@@ -137,6 +137,19 @@ Meme regle : **aucune page officielle consultee ne confirme explicitement l'elig
 
 > ⚠️ Pour les VPN, verifier aussi que le reseau d'affiliation (Awin, CJ, Impact...) accepte un editeur au Senegal ET propose PayPal : cela conditionne tout. Le seuil PayPal de Proton (1 000 USD) le rend peu interessant via PayPal au demarrage.
 
+## Rubrique Centres de contact (ajout verifie le 2026-12-01)
+
+### Aheeva
+- **Nature :** editeur specialise de solutions de **centre de contact** (ACD, SVI/IVR, CTI, omnicanal, numerotation sortante, reporting). Base au Canada. Interface multilingue dont le **francais** (selon annuaires editeurs, a confirmer). Deploiement **cloud** (et hybride cloud/sur site selon certaines sources).
+- **Affiliation / monetisation :** **aucun programme d'affiliation public** trouve. Aheeva fonctionne en **modele partenaire / revendeur** (un brouillon d'accord de revente circule, non officiel). Donc : pas de lien affilie classique PayPal possible en l'etat. Pour gagner de l'argent avec Aheeva, la voie est de **devenir partenaire/revendeur** (a etudier directement avec Aheeva), pas l'affiliation.
+- **Sur le site :** Aheeva est presente editorialement (comparatif + page dediee) et le lien pointe vers le **site officiel** (sans tracking). Aucune note inventee.
+- **Sources (2026-12-01) :** <https://www.aheeva.com/> · annuaires : <https://www.capterra.com/p/125969/AheevaCCS/> · <https://www.g2.com/products/aheevaccs/reviews>
+- **Statut : A CONFIRMER** (verifier offre, langues, deploiement et modalites partenaire directement aupres d'Aheeva).
+
+### Autres solutions de centre de contact
+- Les grands acteurs du cloud (Genesys, Five9, Talkdesk...) proposent surtout des **programmes partenaires**, rarement une affiliation payee en PayPal : hors modele PayPal pour l'instant.
+- Pistes deja presentes sur le site et reutilisables : 3CX (telephonie/centre d'appel), Zoho Desk et LiveAgent (support avec fonctions d'appel).
+
 ## Prochaines actions pour Papi (resume)
 1. **PayPal Senegal** : confirmer reception + retrait reel (point bloquant ci-dessus). Prevoir Payoneer/Wise en secours.
 2. Creer les comptes affilies **toi-meme** (le brief l'exige) : commencer par **Namecheap/Impact** (seuil 10 USD, le plus accessible) et **Hostinger**.

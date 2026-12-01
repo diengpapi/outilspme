@@ -15,6 +15,7 @@ const articles = defineCollection({
       'formations',
       'marketing',
       'securite',
+      'centres-contact',
     ]),
     type: z.enum(['comparatif', 'guide']),
     keyword: z.string(),

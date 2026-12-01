@@ -65,6 +65,15 @@ Legende difficulte estimee : **Faible** (longue traine, peu de concurrence FR ci
 
 > Memes reserves que ci-dessus : difficultes estimees, non mesurees sans outil SEO payant.
 
+## Extension : mots-cles Centres de contact
+
+| # | Mot-cle cible | Intention | Difficulte estimee | Type de page |
+|---|---------------|-----------|--------------------|--------------|
+| 34 | meilleur logiciel de centre de contact | Commerciale | Moyenne | Comparatif |
+| 35 | logiciel de centre de contact pour entreprise | Commerciale | Moyenne | Comparatif |
+| 36 | difference entre centre d'appel et centre de contact | Informationnelle | Faible | Guide |
+| 37 | Aheeva centre de contact (presentation) | Commerciale | Faible | Presentation |
+
 ## Regroupement en silos (clusters)
 
 - **Telephonie / VoIP** : 4, 5, 6, 7, 18, 22

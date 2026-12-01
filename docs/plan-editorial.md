@@ -148,3 +148,11 @@ Deux silos supplementaires, coherents avec « outils numeriques pour PME » et a
 - **S2. Gestionnaire de mots de passe pour PME** — `/securite/gestionnaire-mots-de-passe-pme/` — *gestionnaire de mots de passe pour PME* — comparatif (Bitwarden, NordPass, 1Password)
 - **S3. Pourquoi un VPN pour une PME ?** — `/securite/pourquoi-vpn-pme/` — *pourquoi un VPN pour une PME* — guide
 - **S4. Securiser les mots de passe en entreprise** — `/securite/securiser-mots-de-passe-entreprise/` — *securiser les mots de passe en entreprise* — guide
+
+## 5. Rubrique ajoutee : Centres de contact
+
+Silo oriente interactions clients a grande echelle, avec **Aheeva** mis en avant (presentation dediee).
+
+- **CC1. Meilleur logiciel de centre de contact** — `/centres-contact/meilleur-logiciel-centre-de-contact/` — *meilleur logiciel de centre de contact* — comparatif (Aheeva en tete, puis 3CX, Zoho Desk, LiveAgent)
+- **CC2. Aheeva : la solution de centre de contact** — `/centres-contact/aheeva-solution-centre-de-contact/` — *Aheeva centre de contact* — presentation detaillee (caracteristiques publiques)
+- **CC3. Centre d'appel ou centre de contact : quelle difference** — `/centres-contact/centre-appel-vs-centre-de-contact/` — *difference centre d'appel et centre de contact* — guide

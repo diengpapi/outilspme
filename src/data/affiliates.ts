@@ -130,6 +130,15 @@ export const AFFILIATES: Record<string, AffiliateLinkData> = {
     url: 'https://1password.com/',
     status: 'a-confirmer',
   },
+
+  // --- Centres de contact ---
+  // Aheeva : pas de programme d'affiliation public (modele partenaire/revendeur).
+  // Lien vers le site officiel ; monetisation via partenariat a etudier (voir docs/programmes.md).
+  aheeva: {
+    name: 'Aheeva',
+    url: 'https://www.aheeva.com/',
+    status: 'a-confirmer',
+  },
 };
 
 /** Renvoie la data d'un slug, ou undefined si inconnu. */
