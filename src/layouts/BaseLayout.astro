@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../consts';
+import { SITE, CLOUDFLARE_ANALYTICS_TOKEN } from '../consts';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Disclosure from '../components/Disclosure.astro';
@@ -103,5 +103,14 @@ const xDefault = new URL(localizePath(appPath, DEFAULT_LOCALE), SITE.url).href;
       <slot />
     </main>
     <Footer lang={lang} />
+
+    {CLOUDFLARE_ANALYTICS_TOKEN && (
+      <script
+        defer
+        is:inline
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token": "${CLOUDFLARE_ANALYTICS_TOKEN}"}`}
+      ></script>
+    )}
   </body>
 </html>

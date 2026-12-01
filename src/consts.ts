@@ -75,3 +75,9 @@ export const NAV = [
 // Texte de divulgation impose (contrainte 5). Ne pas modifier le fond.
 export const DISCLOSURE_TEXT =
   'Ce site percoit des commissions sur certains liens, sans surcout pour vous.';
+
+// Jeton Cloudflare Web Analytics (mesure d'audience respectueuse de la vie privee).
+// Laisser VIDE si tu actives l'analytics directement depuis le tableau de bord
+// Cloudflare (methode recommandee, sans code). Sinon, colle ici le jeton fourni
+// par Cloudflare (Web Analytics > Add a site > methode manuelle). Voir le README.
+export const CLOUDFLARE_ANALYTICS_TOKEN = '';

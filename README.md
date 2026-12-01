@@ -200,6 +200,25 @@ Le site est statique : il se deploie en continu depuis un depot Git.
 
 ---
 
+## Statistiques d'audience (Cloudflare Web Analytics)
+
+Mesure gratuite, sans cookie (donc sans bandeau de consentement a afficher).
+
+**Methode recommandee (sans code) :** dans le tableau de bord Cloudflare, ouvrir
+**Analytics & Logs > Web Analytics > Add a site**, choisir le site/projet `outilspme`
+et suivre l'activation. Cloudflare mesure alors les visites automatiquement.
+
+**Methode par jeton (si Cloudflare fournit un token) :** copier le jeton donne par
+Cloudflare (Web Analytics > Add a site > installation manuelle) et le coller dans
+`src/consts.ts` :
+
+```ts
+export const CLOUDFLARE_ANALYTICS_TOKEN = 'colle_ton_jeton_ici';
+```
+
+Puis `git push`. Le script de mesure ne se charge que si ce jeton est renseigne.
+Ne pas activer les deux methodes en meme temps (double comptage).
+
 ## Controles qualite (resume)
 - `npm run build` : build sans erreur.
 - Tous les liens affilies passent par `/go/` et portent `rel="sponsored nofollow noopener"`.
