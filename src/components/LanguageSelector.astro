@@ -18,7 +18,7 @@ const appPath = unlocalizePath(Astro.url.pathname, lang);
     if (enabled) {
       // Si la page existe dans l'autre langue, on y renvoie ; sinon vers l'accueil de cette langue.
       const href = alternates.includes(loc) ? localizePath(appPath, loc) : localizePath('/', loc);
-      return <a href={href} hreflang={loc}>{loc.toUpperCase()}</a>;
+      return <a href={href} hreflang={loc} data-setlang={loc}>{loc.toUpperCase()}</a>;
     }
     return (
       <span class="lang-soon" title={`${LOCALE_LABELS[loc]} — ${t(lang, 'lang.soon')}`}>
@@ -27,3 +27,10 @@ const appPath = unlocalizePath(Astro.url.pathname, lang);
     );
   })}
 </div>
+<script is:inline>
+  document.querySelectorAll('.lang-switch a[data-setlang]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      try { localStorage.setItem('opme-lang', el.getAttribute('data-setlang')); } catch (e) {}
+    });
+  });
+</script>
