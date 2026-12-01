@@ -9,7 +9,7 @@ type Dict = Record<string, string>;
 const fr: Dict = {
   'nav.about': 'À propos',
   'footer.tagline':
-    "Comparatifs et guides d'outils IT, telephonie et logiciels pour les PME d'Afrique de l'Ouest francophone.",
+    "Comparatifs et guides d'outils IT, telephonie et logiciels pour les PME d'Afrique.",
   'footer.categories': 'Categories',
   'footer.site': 'Le site',
   'footer.about': 'À propos',

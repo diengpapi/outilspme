@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://www.outilspme.net',
   title: 'OutilsPME — Comparatifs IT, telephonie et logiciels pour PME',
   description:
-    "Comparatifs et guides d'outils IT, telephonie (VoIP, PBX), helpdesk, hebergement web et formations pour les PME d'Afrique de l'Ouest francophone.",
+    "Comparatifs et guides d'outils IT, telephonie (VoIP, PBX), helpdesk, hebergement web et formations pour les PME d'Afrique.",
   lang: 'fr',
   locale: 'fr_FR',
   author: 'Papi',
@@ -28,7 +28,7 @@ export const CATEGORIES: Record<
     label: 'Telephonie & VoIP',
     short: 'Telephonie',
     description:
-      "Standards virtuels, VoIP, PBX heberge : choisir et deployer une telephonie professionnelle adaptee aux PME d'Afrique de l'Ouest.",
+      "Standards virtuels, VoIP, PBX heberge : choisir et deployer une telephonie professionnelle adaptee aux PME d'Afrique.",
   },
   helpdesk: {
     label: 'Helpdesk & support',
@@ -52,7 +52,7 @@ export const CATEGORIES: Record<
     label: 'Marketing & e-mailing',
     short: 'Marketing',
     description:
-      "Outils d'e-mailing, newsletters et CRM pour trouver et fideliser des clients : les choix adaptes aux PME d'Afrique de l'Ouest.",
+      "Outils d'e-mailing, newsletters et CRM pour trouver et fideliser des clients : les choix adaptes aux PME d'Afrique.",
   },
   securite: {
     label: 'Securite & VPN',
