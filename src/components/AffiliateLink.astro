@@ -1,0 +1,27 @@
+---
+import { AFFILIATES } from '../data/affiliates';
+
+interface Props {
+  /** Clef definie dans src/data/affiliates.ts */
+  slug: string;
+  label?: string;
+  button?: boolean;
+  class?: string;
+}
+
+const { slug, label, button = false, class: className = '' } = Astro.props;
+
+// Garde-fou au build : signale un slug inconnu sans casser la generation.
+if (!AFFILIATES[slug]) {
+  console.warn(`[AffiliateLink] slug inconnu : "${slug}" (voir src/data/affiliates.ts)`);
+}
+
+const text = label ?? AFFILIATES[slug]?.name ?? slug;
+const classes = [button ? 'btn' : '', className].filter(Boolean).join(' ');
+---
+<a
+  href={`/go/${slug}/`}
+  rel="sponsored nofollow noopener"
+  target="_blank"
+  class={classes || undefined}
+>{text}</a>

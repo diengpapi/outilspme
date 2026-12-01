@@ -1,0 +1,22 @@
+---
+import { NAV } from '../consts';
+import { type Locale } from '../i18n/config';
+import { localizePath } from '../i18n/utils';
+import LanguageSelector from './LanguageSelector.astro';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+---
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={localizePath('/', lang)}>Outils<span>PME</span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul>
+        {NAV.map((item) => (
+          <li><a href={localizePath(item.href, lang)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <LanguageSelector lang={lang} />
+  </div>
+</header>

@@ -1,0 +1,31 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    // Langue du contenu. Phase 1 : tous les articles sont en 'fr'.
+    lang: z.enum(['fr', 'en']).default('fr'),
+    category: z.enum(['telephonie', 'helpdesk', 'hebergement', 'formations']),
+    type: z.enum(['comparatif', 'guide']),
+    keyword: z.string(),
+    intent: z.string().optional(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    // Affiche la mention de divulgation d'affiliation sur la page.
+    hasAffiliate: z.boolean().default(true),
+    faq: z
+      .array(z.object({ q: z.string(), a: z.string() }))
+      .default([]),
+    sources: z
+      .array(z.object({ label: z.string(), url: z.string() }))
+      .default([]),
+    // Slugs d'articles lies (maillage interne).
+    related: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articles };

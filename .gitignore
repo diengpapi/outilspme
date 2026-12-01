@@ -1,0 +1,22 @@
+# build
+dist/
+.output/
+
+# dependencies
+node_modules/
+
+# astro
+.astro/
+
+# logs
+npm-debug.log*
+*.log
+
+# environnement
+.env
+.env.production
+.DS_Store
+
+# editeurs
+.vscode/
+.idea/

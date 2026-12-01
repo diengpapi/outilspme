@@ -1,0 +1,132 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Faq from '../../../components/Faq.astro';
+import { CATEGORIES, SITE } from '../../../consts';
+import { ENABLED_LOCALES, type Locale } from '../../../i18n/config';
+import { localizePath } from '../../../i18n/utils';
+import { t } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  const paths = [];
+  for (const lang of ENABLED_LOCALES) {
+    const langArticles = articles.filter((a) => a.data.lang === lang);
+    const byId = new Map(langArticles.map((a) => [a.id, a]));
+    for (const entry of langArticles) {
+      paths.push({
+        params: { lang, category: entry.data.category, slug: entry.id },
+        props: { lang, entry, byId },
+      });
+    }
+  }
+  return paths;
+}
+
+const { lang, entry, byId } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const info = CATEGORIES[data.category];
+const url = new URL(localizePath(`/${data.category}/${entry.id}/`, lang), SITE.url).href;
+
+const related = data.related
+  .map((id: string) => byId.get(id))
+  .filter((e: unknown): e is NonNullable<typeof e> => Boolean(e));
+
+const dateFmt = (d: Date) =>
+  d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.description,
+    inLanguage: lang,
+    datePublished: data.pubDate.toISOString(),
+    dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t(lang, 'breadcrumb.home'), item: new URL(localizePath('/', lang), SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: info.short, item: new URL(localizePath(`/${data.category}/`, lang), SITE.url).href },
+      { '@type': 'ListItem', position: 3, name: data.title, item: url },
+    ],
+  },
+];
+
+if (data.faq.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: data.faq.map((f: { q: string; a: string }) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  lang={lang}
+  type="article"
+  affiliate={data.hasAffiliate}
+  schemas={schemas}
+  publishedTime={data.pubDate.toISOString()}
+  modifiedTime={(data.updatedDate ?? data.pubDate).toISOString()}
+>
+  <Breadcrumb
+    lang={lang}
+    items={[
+      { label: t(lang, 'breadcrumb.home'), href: '/' },
+      { label: info.short, href: `/${data.category}/` },
+      { label: data.title },
+    ]}
+  />
+  <div class="container prose">
+    <article>
+      <span class={`badge ${data.type}`}>{data.type === 'comparatif' ? t(lang, 'type.comparatif') : t(lang, 'type.guide')}</span>
+      <h1>{data.title}</h1>
+      <p class="article-meta">
+        {t(lang, 'article.published')} {dateFmt(data.pubDate)}
+        {data.updatedDate && <> · {t(lang, 'article.updated')} {dateFmt(data.updatedDate)}</>}
+      </p>
+
+      <div class="article-body">
+        <Content />
+      </div>
+
+      <Faq items={data.faq} lang={lang} />
+
+      {data.sources.length > 0 && (
+        <section class="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">{t(lang, 'article.sources')}</h2>
+          <ol>
+            {data.sources.map((s: { label: string; url: string }) => (
+              <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title">{t(lang, 'article.related')}</h2>
+          <ul>
+            {related.map((e: any) => (
+              <li><a href={localizePath(`/${e.data.category}/${e.id}/`, lang)}>{e.data.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  </div>
+</BaseLayout>

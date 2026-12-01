@@ -1,0 +1,17 @@
+{
+  "name": "outilspme",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Site de comparatifs et guides d'outils IT, telephonie et logiciels pour les PME d'Afrique de l'Ouest francophone.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.5.0",
+    "@astrojs/sitemap": "^3.3.0"
+  }
+}

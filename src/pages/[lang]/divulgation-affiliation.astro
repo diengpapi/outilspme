@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
+import { localizePath } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Locale };
+---
+<BaseLayout
+  title="Divulgation d'affiliation"
+  lang={lang}
+  description="Comment OutilsPME se finance : liens d'affiliation, sans surcout pour vous, et sans influence sur nos comparatifs."
+>
+  <Breadcrumb lang={lang} items={[{ label: 'Accueil', href: '/' }, { label: "Divulgation d'affiliation" }]} />
+  <div class="container prose">
+    <h1>Divulgation d'affiliation</h1>
+
+    <Disclosure lang={lang} />
+
+    <p>
+      Pour rester gratuit, OutilsPME utilise des <strong>liens d'affiliation</strong>. Lorsque
+      vous cliquez sur certains liens vers un produit ou un service et que vous souscrivez,
+      nous pouvons percevoir une commission de la part de l'editeur.
+    </p>
+
+    <h2>Sans surcout pour vous</h2>
+    <p>
+      Cette commission est versee par l'editeur : elle ne change <strong>rien</strong> au prix
+      que vous payez. Vous ne payez ni plus, ni moins en passant par nos liens.
+    </p>
+
+    <h2>Sans influence sur nos avis</h2>
+    <p>
+      La presence ou l'absence d'un programme d'affiliation n'influence pas notre analyse.
+      Nos comparatifs reposent sur les caracteristiques publiques des produits. Un produit
+      sans programme d'affiliation peut tout a fait etre recommande, et un produit remunerateur
+      peut etre deconseille pour un besoin donne.
+    </p>
+
+    <h2>Comment reconnaitre un lien affilie</h2>
+    <p>
+      Les liens d'affiliation passent par une adresse de redirection de type
+      <code>/go/...</code> et portent l'attribut technique
+      <code>rel="sponsored nofollow noopener"</code>. Une mention de transparence est affichee
+      sur chaque page qui en contient.
+    </p>
+
+    <h2>Questions ?</h2>
+    <p>
+      Pour toute question sur cette politique, contactez-nous via les
+      <a href={localizePath('/mentions-legales/', lang)}>mentions legales</a>.
+    </p>
+  </div>
+</BaseLayout>

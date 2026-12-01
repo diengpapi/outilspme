@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
+import { localizePath } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Locale };
+---
+<BaseLayout
+  title="Mentions legales"
+  lang={lang}
+  description="Mentions legales du site OutilsPME : editeur, hebergeur et conditions d'utilisation."
+  noindex={true}
+>
+  <Breadcrumb lang={lang} items={[{ label: 'Accueil', href: '/' }, { label: 'Mentions legales' }]} />
+  <div class="container prose">
+    <h1>Mentions legales</h1>
+
+    <p class="note">
+      <strong>A completer par l'editeur.</strong> Les champs entre crochets
+      <code>[...]</code> doivent etre remplis par Papi avant la mise en ligne.
+    </p>
+
+    <h2>Editeur du site</h2>
+    <ul>
+      <li>Nom / raison sociale : <code>[Nom de l'editeur]</code></li>
+      <li>Statut : <code>[entrepreneur individuel / societe]</code></li>
+      <li>Adresse : <code>[adresse a Dakar, Senegal]</code></li>
+      <li>Courriel : <code>[contact@votredomaine]</code></li>
+      <li>Responsable de la publication : <code>[Nom]</code></li>
+    </ul>
+
+    <h2>Hebergement</h2>
+    <p>
+      Le site est heberge par <code>[nom de l'hebergeur, ex. Cloudflare Pages ou Netlify]</code>,
+      <code>[adresse de l'hebergeur]</code>.
+    </p>
+
+    <h2>Propriete intellectuelle</h2>
+    <p>
+      Les contenus de ce site (textes, structure) sont originaux et proteges par le droit
+      d'auteur. Toute reproduction sans autorisation est interdite. Les marques et logos cites
+      appartiennent a leurs proprietaires respectifs.
+    </p>
+
+    <h2>Liens d'affiliation</h2>
+    <p>
+      Ce site contient des liens d'affiliation. Voir la
+      <a href={localizePath('/divulgation-affiliation/', lang)}>page de divulgation d'affiliation</a>.
+    </p>
+
+    <h2>Responsabilite</h2>
+    <p>
+      Les informations sont fournies a titre indicatif et peuvent evoluer. Verifiez toujours
+      les conditions a jour sur le site officiel de chaque editeur avant toute decision.
+    </p>
+
+    <h2>Contact</h2>
+    <p>Pour toute question : <code>[contact@votredomaine]</code>.</p>
+  </div>
+</BaseLayout>

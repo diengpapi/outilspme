@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
+import { localizePath } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Locale };
+---
+<BaseLayout
+  title="A propos"
+  lang={lang}
+  description="La methode d'OutilsPME : des comparatifs independants fondes sur les caracteristiques publiques des produits, pour les PME d'Afrique de l'Ouest."
+>
+  <Breadcrumb lang={lang} items={[{ label: 'Accueil', href: '/' }, { label: 'A propos' }]} />
+  <div class="container prose">
+    <h1>A propos d'OutilsPME</h1>
+    <p>
+      OutilsPME aide les dirigeants et responsables informatiques de petites et moyennes
+      entreprises d'Afrique de l'Ouest francophone a choisir leurs outils numeriques :
+      telephonie et VoIP, helpdesk et ticketing, hebergement web et noms de domaine,
+      supervision et formations IT.
+    </p>
+
+    <h2>Notre methode</h2>
+    <ul>
+      <li>
+        <strong>Des faits, pas des impressions.</strong> Nos comparatifs reposent sur les
+        caracteristiques publiques des produits (fonctionnalites, langues prises en charge,
+        modeles de deploiement). Nous ne publions aucune note chiffree, aucun temoignage et
+        aucun test que nous n'aurions pas realise.
+      </li>
+      <li>
+        <strong>Des sources datees.</strong> Chaque affirmation chiffree renvoie a sa source,
+        avec la date de consultation. Les tarifs et offres evoluant vite, nous invitons
+        toujours a verifier sur le site officiel de l'editeur.
+      </li>
+      <li>
+        <strong>Un contexte local.</strong> Nous tenons compte des realites de la region :
+        qualite du reseau, moyens de paiement, support en francais, latence vers les
+        centres de donnees.
+      </li>
+      <li>
+        <strong>De la transparence.</strong> Certains liens sont des liens d'affiliation.
+        Voir notre <a href={localizePath('/divulgation-affiliation/', lang)}>page de divulgation</a>.
+      </li>
+    </ul>
+
+    <h2>Qui ecrit ?</h2>
+    <p>
+      Le site est edite a Dakar (Senegal). Les contenus sont rediges de maniere originale.
+      Pour une correction ou une suggestion, ecrivez-nous (voir les
+      <a href={localizePath('/mentions-legales/', lang)}>mentions legales</a>).
+    </p>
+  </div>
+</BaseLayout>

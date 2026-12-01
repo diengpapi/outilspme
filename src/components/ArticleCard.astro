@@ -1,0 +1,19 @@
+---
+import { CATEGORIES } from '../consts';
+import type { CollectionEntry } from 'astro:content';
+import { type Locale } from '../i18n/config';
+import { localizePath } from '../i18n/utils';
+import { t } from '../i18n/ui';
+
+interface Props { entry: CollectionEntry<'articles'>; lang: Locale; }
+const { entry, lang } = Astro.props;
+const { data } = entry;
+const href = localizePath(`/${data.category}/${entry.id}/`, lang);
+const typeLabel = data.type === 'comparatif' ? t(lang, 'type.comparatif') : t(lang, 'type.guide');
+---
+<article class="card">
+  <span class={`badge ${data.type}`}>{typeLabel}</span>
+  <h3><a href={href}>{data.title}</a></h3>
+  <p>{data.description}</p>
+  <span class="meta">{CATEGORIES[data.category].short}</span>
+</article>

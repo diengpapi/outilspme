@@ -1,0 +1,8 @@
+# Configuration Netlify (facultatif mais pratique).
+# Cloudflare Pages : memes valeurs a saisir dans l'interface (build: npm run build, sortie: dist).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

@@ -1,0 +1,19 @@
+---
+import { type Locale } from '../i18n/config';
+import { localizePath } from '../i18n/utils';
+
+interface Crumb { label: string; href?: string; }
+interface Props { items: Crumb[]; lang: Locale; }
+const { items, lang } = Astro.props;
+
+// Localise un href applicatif (commencant par '/') ; laisse le reste tel quel.
+const loc = (href?: string) => (href && href.startsWith('/') ? localizePath(href, lang) : href);
+---
+<nav class="breadcrumb container" aria-label="Fil d'Ariane">
+  {items.map((item, i) => (
+    <>
+      {item.href ? <a href={loc(item.href)}>{item.label}</a> : <span>{item.label}</span>}
+      {i < items.length - 1 && <span aria-hidden="true"> &rsaquo; </span>}
+    </>
+  ))}
+</nav>

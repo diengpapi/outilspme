@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page introuvable" description="La page demandee n'existe pas." noindex={true}>
+  <div class="container prose center" style="padding: 3rem 0;">
+    <h1>404 — Page introuvable</h1>
+    <p class="muted">La page que vous cherchez n'existe pas ou a ete deplacee.</p>
+    <p class="mt-2"><a class="btn" href="/fr/">Retour a l'accueil</a></p>
+  </div>
+</BaseLayout>

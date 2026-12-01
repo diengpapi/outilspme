@@ -1,0 +1,27 @@
+---
+import { LOCALES, LOCALE_LABELS, isEnabled, type Locale } from '../i18n/config';
+import { localizePath, unlocalizePath } from '../i18n/utils';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+
+const appPath = unlocalizePath(Astro.url.pathname, lang);
+---
+<div class="lang-switch" aria-label={t(lang, 'lang.label')}>
+  {LOCALES.map((loc) => {
+    const active = loc === lang;
+    const enabled = isEnabled(loc);
+    if (active) {
+      return <span class="lang-current" aria-current="true">{loc.toUpperCase()}</span>;
+    }
+    if (enabled) {
+      return <a href={localizePath(appPath, loc)} hreflang={loc}>{loc.toUpperCase()}</a>;
+    }
+    return (
+      <span class="lang-soon" title={`${LOCALE_LABELS[loc]} — ${t(lang, 'lang.soon')}`}>
+        {loc.toUpperCase()}
+      </span>
+    );
+  })}
+</div>

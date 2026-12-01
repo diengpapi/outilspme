@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ENABLED_LOCALES, type Locale } from '../../i18n/config';
+import { localizePath } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Locale };
+---
+<BaseLayout
+  title="Politique de confidentialite"
+  lang={lang}
+  description="Comment OutilsPME traite vos donnees : un site statique, sans compte utilisateur ni collecte intrusive."
+  noindex={true}
+>
+  <Breadcrumb lang={lang} items={[{ label: 'Accueil', href: '/' }, { label: 'Politique de confidentialite' }]} />
+  <div class="container prose">
+    <h1>Politique de confidentialite</h1>
+
+    <p class="note">
+      <strong>A adapter.</strong> Ce texte decrit un site statique sans collecte directe.
+      Si vous ajoutez un outil de mesure d'audience, un formulaire ou des publicites,
+      mettez cette page a jour en consequence.
+    </p>
+
+    <h2>Qui sommes-nous</h2>
+    <p>
+      OutilsPME est un site editorial statique. Il ne propose ni compte utilisateur,
+      ni espace membre.
+    </p>
+
+    <h2>Donnees collectees</h2>
+    <p>
+      En l'etat, le site <strong>ne collecte pas</strong> directement de donnees personnelles :
+      pas de formulaire, pas de compte. Votre navigateur communique neanmoins certaines
+      informations techniques (adresse IP, type de navigateur) a l'hebergeur, comme pour tout
+      site web, a des fins de fonctionnement et de securite.
+    </p>
+
+    <h2>Cookies</h2>
+    <p>
+      Le site n'installe pas de cookie de suivi par defaut. Si une solution de mesure
+      d'audience respectueuse de la vie privee est ajoutee plus tard, cette page precisera
+      sa finalite et, le cas echeant, le moyen de s'y opposer.
+    </p>
+
+    <h2>Liens externes et affiliation</h2>
+    <p>
+      Les liens vers des sites tiers (dont les liens d'affiliation) vous redirigent vers des
+      services qui ont leurs propres politiques de confidentialite. Nous vous invitons a les
+      consulter. Voir aussi notre <a href={localizePath('/divulgation-affiliation/', lang)}>divulgation d'affiliation</a>.
+    </p>
+
+    <h2>Vos droits</h2>
+    <p>
+      Pour toute question relative a vos donnees, contactez l'editeur via les
+      <a href={localizePath('/mentions-legales/', lang)}>mentions legales</a>.
+    </p>
+  </div>
+</BaseLayout>
