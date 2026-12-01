@@ -63,3 +63,8 @@ Le choix de l'architecture merite une reflexion a part : avantages, limites et f
 ## En resume
 
 Un standard virtuel apporte un accueil professionnel et de la souplesse, sans materiel lourd. La cle du succes en Afrique de l'Ouest tient surtout a la **qualite du reseau** : soignez la connexion et prevoyez un secours, puis choisissez une solution ouverte sur le choix des lignes.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Un logiciel de standard comme <a href="/go/3cx/" rel="sponsored nofollow noopener" target="_blank">3CX</a> offre les fonctions essentielles (SVI, files, renvois) avec le choix du deploiement et des lignes SIP. Verifiez les fonctions a jour sur le site officiel.
+<div class="cta-row"><a class="btn" href="/go/3cx/" rel="sponsored nofollow noopener" target="_blank">Voir 3CX &rarr;</a></div>
+</div>

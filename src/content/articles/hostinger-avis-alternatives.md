@@ -64,3 +64,8 @@ Historiquement centre sur les noms de domaine, <a href="/go/namecheap/" rel="spo
 ## En resume
 
 Hostinger est un choix coherent pour un **site vitrine simple**. Si votre besoin est surtout le **domaine**, ou au contraire un **site exigeant**, les alternatives ci-dessus peuvent mieux coller. Dans tous les cas, testez la vitesse depuis votre pays et verifiez le prix de renouvellement avant de vous engager.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Pour un site vitrine abordable et simple, <a href="/go/hostinger/" rel="sponsored nofollow noopener" target="_blank">Hostinger</a> ; pour acheter surtout un domaine, <a href="/go/namecheap/" rel="sponsored nofollow noopener" target="_blank">Namecheap</a> ; pour un site exigeant, <a href="/go/cloudways/" rel="sponsored nofollow noopener" target="_blank">Cloudways</a>.
+<div class="cta-row"><a class="btn" href="/go/hostinger/" rel="sponsored nofollow noopener" target="_blank">Voir Hostinger &rarr;</a></div>
+</div>

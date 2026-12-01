@@ -61,3 +61,8 @@ Les grands editeurs grand public proposent une interface en francais — c'est l
 4. Posez une question au **support** et observez la langue de reponse.
 
 Pour la demarche de choix complete, voir <a href="/fr/helpdesk/meilleur-logiciel-helpdesk-pme/">meilleur logiciel helpdesk pour PME</a> et le face-a-face <a href="/fr/helpdesk/freshdesk-vs-zoho-desk-vs-liveagent/">Freshdesk vs Zoho Desk vs LiveAgent</a>.
+
+<div class="reco">
+<strong>Notre conseil.</strong> <a href="/go/zoho-desk/" rel="sponsored nofollow noopener" target="_blank">Zoho Desk</a>, <a href="/go/freshdesk/" rel="sponsored nofollow noopener" target="_blank">Freshdesk</a> et <a href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">LiveAgent</a> proposent une interface en francais. Testez surtout le portail client et les e-mails automatiques en francais avant de vous engager.
+<div class="cta-row"><a class="btn" href="/go/zoho-desk/" rel="sponsored nofollow noopener" target="_blank">Essayer Zoho Desk &rarr;</a></div>
+</div>

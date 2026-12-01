@@ -76,3 +76,8 @@ Beaucoup de PME associent un **logiciel de standard** (pour les fonctions) a un 
 Commencez par le **cadrage** (nombre d'utilisateurs, mobilite, numeros) et par un **test reseau** honnete. Choisissez ensuite une solution qui laisse le champ libre sur les lignes SIP, pour ne pas dependre d'un seul fournisseur. Enfin, deployez par etapes : un pilote sur une equipe avant de generaliser.
 
 Pour la question de fond « cloud ou serveur chez moi ? », notre guide dedie <a href="/fr/telephonie/pbx-heberge-vs-ipbx-sur-site/">PBX heberge vs IPBX sur site</a> vous aidera a trancher.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Pour des fonctions de standard completes avec le choix de l'hebergement (cloud ou sur site) et la liberte sur les lignes SIP, <a href="/go/3cx/" rel="sponsored nofollow noopener" target="_blank">3CX</a> est un bon point de depart. Testez la qualite reseau avant de generaliser.
+<div class="cta-row"><a class="btn" href="/go/3cx/" rel="sponsored nofollow noopener" target="_blank">Voir 3CX &rarr;</a></div>
+</div>

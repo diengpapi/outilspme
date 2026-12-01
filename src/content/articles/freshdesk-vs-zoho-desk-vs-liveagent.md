@@ -63,3 +63,8 @@ Vous avez reduit votre choix de helpdesk a trois noms connus : <a href="/go/fres
 4. **Gardez la configuration simple** au demarrage ; vous activerez les automatisations avancees plus tard.
 
 Pour la demarche complete de selection, voir notre comparatif general : <a href="/fr/helpdesk/meilleur-logiciel-helpdesk-pme/">meilleur logiciel helpdesk pour PME</a>.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Deja chez Zoho ? Partez sur <a href="/go/zoho-desk/" rel="sponsored nofollow noopener" target="_blank">Zoho Desk</a>. Beaucoup d'appels et de chat ? <a href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">LiveAgent</a>. Envie d'un ecosysteme large et d'une prise en main douce ? <a href="/go/freshdesk/" rel="sponsored nofollow noopener" target="_blank">Freshdesk</a>. Testez l'offre d'essai avant de choisir.
+<div class="cta-row"><a class="btn" href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">Essayer LiveAgent &rarr;</a></div>
+</div>

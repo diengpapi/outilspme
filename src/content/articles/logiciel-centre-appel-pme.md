@@ -61,3 +61,8 @@ Un logiciel de standard comme <a href="/go/3cx/" rel="sponsored nofollow noopene
 ## Relier telephonie et support
 
 Pour une PME, relier le centre d'appel au **helpdesk** est un vrai gain : l'agent voit l'historique du client pendant l'appel et un ticket peut se creer automatiquement. Voir notre <a href="/fr/helpdesk/meilleur-logiciel-helpdesk-pme/">comparatif helpdesk</a> et, pour la base telephonique, <a href="/fr/telephonie/meilleur-logiciel-voip-pme/">meilleur logiciel VoIP pour PME</a>.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Pour les fonctions de file et de distribution d'une petite equipe, un logiciel de standard comme <a href="/go/3cx/" rel="sponsored nofollow noopener" target="_blank">3CX</a> ; si le support client prime, <a href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">LiveAgent</a> integre telephonie et tickets.
+<div class="cta-row"><a class="btn" href="/go/3cx/" rel="sponsored nofollow noopener" target="_blank">Voir 3CX &rarr;</a></div>
+</div>

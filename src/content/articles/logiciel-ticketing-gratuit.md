@@ -58,3 +58,8 @@ Plusieurs editeurs grand public proposent une formule d'entree ou d'essai : <a h
 4. **Reservez l'open source** aux equipes disposant d'un minimum de competences serveur.
 
 Pour cadrer votre besoin avant de tester, lisez <a href="/fr/helpdesk/comment-choisir-logiciel-support-client/">comment choisir un logiciel de support client</a>.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Pour tester gratuitement sans infrastructure, lancez-vous avec l'offre d'entree de <a href="/go/zoho-desk/" rel="sponsored nofollow noopener" target="_blank">Zoho Desk</a>, <a href="/go/freshdesk/" rel="sponsored nofollow noopener" target="_blank">Freshdesk</a> ou <a href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">LiveAgent</a>, puis passez au payant quand une limite vous freine.
+<div class="cta-row"><a class="btn" href="/go/zoho-desk/" rel="sponsored nofollow noopener" target="_blank">Essayer Zoho Desk &rarr;</a></div>
+</div>

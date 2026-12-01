@@ -77,3 +77,8 @@ Les mots de passe faibles ou reutilises sont l'une des premieres causes de pirat
 - **Vous voulez une reference pour l'equipe ?** 1Password.
 
 Quel que soit l'outil, le vrai gain vient de l'**adoption** : formez l'equipe et activez la double authentification. Pour les bonnes pratiques, voir <a href="/fr/securite/securiser-mots-de-passe-entreprise/">securiser les mots de passe en entreprise</a>.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Budget serre ou gout de l'open source : <a href="/go/bitwarden/" rel="sponsored nofollow noopener" target="_blank">Bitwarden</a>. Deja dans l'ecosysteme Nord : <a href="/go/nordpass/" rel="sponsored nofollow noopener" target="_blank">NordPass</a>. Reference etablie pour l'equipe : <a href="/go/1password/" rel="sponsored nofollow noopener" target="_blank">1Password</a>.
+<div class="cta-row"><a class="btn" href="/go/bitwarden/" rel="sponsored nofollow noopener" target="_blank">Voir Bitwarden &rarr;</a></div>
+</div>

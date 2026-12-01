@@ -65,3 +65,8 @@ Pour demarrer un site vitrine, une offre mutualisee comme celle de <a href="/go/
 - Mesurez la **vitesse** depuis votre pays et activez le cache.
 
 Pour comparer les hebergeurs au-dela de WordPress, voir notre <a href="/fr/hebergement/meilleur-hebergeur-pme-afrique-ouest/">comparatif d'hebergeurs pour PME</a>.
+
+<div class="reco">
+<strong>Notre conseil pour debuter.</strong> Site WordPress vitrine a trafic modere : <a href="/go/hostinger/" rel="sponsored nofollow noopener" target="_blank">Hostinger</a> (installation facilitee). Boutique WooCommerce ou trafic en hausse : <a href="/go/cloudways/" rel="sponsored nofollow noopener" target="_blank">Cloudways</a> (cloud infogere).
+<div class="cta-row"><a class="btn" href="/go/hostinger/" rel="sponsored nofollow noopener" target="_blank">Voir Hostinger &rarr;</a></div>
+</div>
