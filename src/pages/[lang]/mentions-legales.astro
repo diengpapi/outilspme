@@ -19,24 +19,19 @@ const { lang } = Astro.props as { lang: Locale };
   <div class="container prose">
     <h1>Mentions legales</h1>
 
-    <p class="note">
-      <strong>A completer par l'editeur.</strong> Les champs entre crochets
-      <code>[...]</code> doivent etre remplis par Papi avant la mise en ligne.
-    </p>
-
     <h2>Editeur du site</h2>
     <ul>
-      <li>Nom / raison sociale : <code>[Nom de l'editeur]</code></li>
-      <li>Statut : <code>[entrepreneur individuel / societe]</code></li>
-      <li>Adresse : <code>[adresse a Dakar, Senegal]</code></li>
-      <li>Courriel : <code>[contact@votredomaine]</code></li>
-      <li>Responsable de la publication : <code>[Nom]</code></li>
+      <li>Raison sociale : SENIT Services</li>
+      <li>Statut : entreprise individuelle</li>
+      <li>Adresse : Almadies, Dakar, Senegal</li>
+      <li>Courriel : <a href="mailto:senitservicesn@gmail.com">senitservicesn@gmail.com</a></li>
+      <li>Responsable de la publication : Papa Manoumbe Dieng</li>
     </ul>
 
     <h2>Hebergement</h2>
     <p>
-      Le site est heberge par <code>[nom de l'hebergeur, ex. Cloudflare Pages ou Netlify]</code>,
-      <code>[adresse de l'hebergeur]</code>.
+      Le site est heberge par Cloudflare, Inc. (service Cloudflare Pages),
+      101 Townsend Street, San Francisco, CA 94107, Etats-Unis.
     </p>
 
     <h2>Propriete intellectuelle</h2>
@@ -59,6 +54,6 @@ const { lang } = Astro.props as { lang: Locale };
     </p>
 
     <h2>Contact</h2>
-    <p>Pour toute question : <code>[contact@votredomaine]</code>.</p>
+    <p>Pour toute question : <a href="mailto:senitservicesn@gmail.com">senitservicesn@gmail.com</a>.</p>
   </div>
 </BaseLayout>
