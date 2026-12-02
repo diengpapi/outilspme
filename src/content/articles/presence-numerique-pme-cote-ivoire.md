@@ -14,7 +14,11 @@ faq:
     a: "Visez un hebergeur serieux avec un datacenter bien connecte et un CDN : c'est la vitesse ressentie par vos visiteurs qui compte, plus que la localisation exacte du serveur. Testez depuis la Cote d'Ivoire une fois le site en ligne."
   - q: "Comment fiabiliser la connexion pour la VoIP ?"
     a: "Une connexion stable (fibre si possible) et un secours (second operateur ou 4G) avec bascule automatique. La qualite reseau est le facteur n°1 d'une telephonie VoIP reussie."
-sources: []
+sources:
+  - label: "ARTCI — regulateur telecom/TIC (gere aussi le .ci)"
+    url: "https://artci.ci/"
+  - label: "ARTCI — protection des donnees personnelles"
+    url: "https://artci.ci/protection-des-donnees/"
 related:
   - "acheter-nom-de-domaine-entreprise-africaine"
   - "meilleur-hebergeur-pme-afrique-ouest"
@@ -34,14 +38,19 @@ Privilegiez **vitesse** (datacenter bien connecte + CDN), **sauvegardes** et **s
 
 ## 3. La connectivite et les operateurs
 
-En Cote d'Ivoire, les principaux operateurs incluent **Orange**, **MTN** et **Moov Africa** — comparez leurs **offres entreprises** et leurs SLA. Pour tout service critique, prevoyez **deux acces** avec bascule automatique. Voir <a href="/fr/telecoms/choisir-operateur-connectivite-pme/">choisir son operateur et sa connectivite</a>.
+En Cote d'Ivoire, les principaux operateurs incluent **Orange**, **MTN** et **Moov Africa** — comparez leurs **offres entreprises** et leurs SLA. Le secteur est regule par l'<a href="https://artci.ci/" rel="nofollow noopener" target="_blank">ARTCI</a>. Pour tout service critique, prevoyez **deux acces** avec bascule automatique. Voir <a href="/fr/telecoms/choisir-operateur-connectivite-pme/">choisir son operateur et sa connectivite</a>.
 
 ## 4. Les outils du quotidien
 
 - **Telephonie** : <a href="/fr/telephonie/meilleur-logiciel-voip-pme/">standard VoIP</a>.
 - **Support client** : <a href="/fr/helpdesk/meilleur-logiciel-helpdesk-pme/">helpdesk</a>.
 - **Marketing** : <a href="/fr/marketing/meilleur-logiciel-emailing-pme/">e-mailing</a>.
-- **Securite & donnees** : <a href="/fr/helpdesk/checklist-securite-informatique-pme/">checklist securite</a> et <a href="/fr/securite/protection-donnees-personnelles-pme-afrique/">protection des donnees</a> (en Cote d'Ivoire, c'est l'ARTCI qui veille a la protection des donnees).
+- **Securite & donnees** : <a href="/fr/helpdesk/checklist-securite-informatique-pme/">checklist securite</a> et <a href="/fr/securite/protection-donnees-personnelles-pme-afrique/">protection des donnees</a> (en Cote d'Ivoire, l'<a href="https://artci.ci/protection-des-donnees/" rel="nofollow noopener" target="_blank">ARTCI</a> exerce les missions d'autorite de protection des donnees — article 46 de la loi n° 2013-450 du 19 juin 2013 — en plus de son role de regulateur telecom/TIC).
+
+## Moyens de paiement
+
+- **Encaisser vos clients** : en Cote d'Ivoire, le **mobile money** est tres repandu (par ex. Orange Money, MTN MoMo, Moov Money, via les operateurs cites), avec aussi la **carte bancaire** et le **virement**. Pour encaisser **en ligne**, verifiez les **passerelles de paiement** disponibles dans le pays et leurs conditions.
+- **Payer vos abonnements SaaS** : le plus souvent **carte bancaire internationale** ou **PayPal** ; verifiez les moyens acceptes chez chaque editeur.
 
 ## En resume
 
