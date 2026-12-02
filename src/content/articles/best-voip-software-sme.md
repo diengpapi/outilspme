@@ -18,12 +18,15 @@ faq:
   - q: "VoIP software or a cloud telephony operator?"
     a: "Both exist. A PBX software handles internal telephony and advanced features; a cloud operator provides lines and numbers. Often you combine a PBX software with a SIP line provider."
 sources:
-  - label: "3CX — official site"
-    url: "https://www.3cx.com/"
-related: []
+  - label: "3CX — Phone system (features)"
+    url: "https://www.3cx.com/phone-system/"
+related:
+  - "pbx-heberge-vs-on-premise"
+  - "best-sip-trunk-provider"
+  - "call-center-software-sme"
 ---
 
-Moving to **VoIP** (telephony over the internet) lets an SME reduce hardware constraints, unify fixed and mobile calls, and add useful features: auto-attendant, call queues, smart forwarding. But you need the right solution. This comparison details the **criteria** and the **families of solutions**, with no invented scores.
+Moving to **VoIP** (telephony over the internet) lets an SME reduce hardware constraints, unify fixed and mobile calls, and add useful features: auto-attendant, call queues, smart forwarding. But you need the right solution. This comparison puts the main **approaches** side by side — PBX software, cloud operator, software + SIP provider — with 3CX as a **concrete example**, and details the **criteria** to check (with no invented scores). For neighbouring tools, see the <a href="/en/telephonie/virtual-phone-system-business/">virtual phone system</a>, <a href="/en/telephonie/call-center-software-sme/">call center software</a> and <a href="/en/telecoms/best-sip-trunk-provider/">SIP trunk provider</a>.
 
 ## Before comparing: frame your need
 

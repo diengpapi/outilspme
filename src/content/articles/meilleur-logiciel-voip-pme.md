@@ -17,13 +17,15 @@ faq:
   - q: "Faut-il un logiciel VoIP ou un operateur de telephonie cloud ?"
     a: "Les deux coexistent. Un logiciel de PBX (comme un standard a installer ou a heberger) gere la telephonie interne et les fonctions avancees ; un operateur cloud fournit les lignes et numeros. Souvent, on combine un logiciel de standard avec un fournisseur de lignes SIP."
 sources:
-  - label: "3CX — site officiel"
-    url: "https://www.3cx.com/"
+  - label: "3CX — Standard telephonique (fonctionnalites)"
+    url: "https://www.3cx.com/phone-system/"
 related:
   - "pbx-heberge-vs-ipbx-sur-site"
+  - "fournisseur-trunk-sip"
+  - "logiciel-centre-appel-pme"
 ---
 
-Passer a la **VoIP** (la telephonie sur internet) permet a une PME de reduire ses contraintes materielles, d'unifier appels fixes et mobiles, et d'ajouter des fonctions utiles : standard automatique, file d'attente, renvois intelligents. Encore faut-il choisir la bonne solution. Ce comparatif detaille les **criteres** et les **familles de solutions**, sans note inventee.
+Passer a la **VoIP** (la telephonie sur internet) permet a une PME de reduire ses contraintes materielles, d'unifier appels fixes et mobiles, et d'ajouter des fonctions utiles : standard automatique, file d'attente, renvois intelligents. Encore faut-il choisir la bonne solution. Ce comparatif met en regard les grandes **approches** — logiciel de standard, operateur cloud, logiciel + fournisseur SIP — avec 3CX comme **exemple concret**, et detaille les **criteres** a verifier (sans note inventee). Pour comparer des outils voisins, voir le <a href="/fr/telephonie/standard-telephonique-virtuel-entreprise/">standard virtuel</a>, le <a href="/fr/telephonie/logiciel-centre-appel-pme/">logiciel de centre d'appel</a> et le <a href="/fr/telecoms/fournisseur-trunk-sip/">fournisseur de trunk SIP</a>.
 
 ## Avant de comparer : cadrez votre besoin
 

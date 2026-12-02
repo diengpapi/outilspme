@@ -16,11 +16,13 @@ faq:
   - q: "How do I secure a WordPress site?"
     a: "Regular updates (core, themes, plugins), strong passwords with two-factor authentication, automatic backups, and a limited number of plugins from trusted sources. The host also plays a role (certificate, application firewall)."
 sources:
-  - label: "Hostinger — official site"
-    url: "https://www.hostinger.com/"
-  - label: "Cloudways — official site"
-    url: "https://www.cloudways.com/"
-related: []
+  - label: "Hostinger — WordPress hosting"
+    url: "https://www.hostinger.com/wordpress-hosting"
+  - label: "Cloudways — WordPress hosting"
+    url: "https://www.cloudways.com/en/wordpress-hosting.php"
+related:
+  - "best-web-hosting-sme-africa"
+  - "buy-domain-name-african-business"
 ---
 
 WordPress powers a large share of SME websites: flexible, well known and surrounded by a broad ecosystem. But its comfort depends a lot on **hosting**. Here is how to choose without going wrong.

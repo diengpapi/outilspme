@@ -49,6 +49,7 @@ export const ARTICLE_PAIRS: ReadonlyArray<{ fr: string; en: string }> = [
   { fr: 'choisir-operateur-connectivite-pme', en: 'choose-telecom-operator-connectivity' },
   { fr: 'fournisseur-trunk-sip', en: 'best-sip-trunk-provider' },
   { fr: 'telephones-ip-materiel-voip', en: 'best-ip-phones-voip-hardware' },
+  { fr: 'acheter-materiel-it-telecom-afrique', en: 'buy-it-telecom-hardware-africa' },
   // telephonie
   { fr: 'logiciel-centre-appel-pme', en: 'call-center-software-sme' },
   { fr: 'meilleur-logiciel-voip-pme', en: 'best-voip-software-sme' },

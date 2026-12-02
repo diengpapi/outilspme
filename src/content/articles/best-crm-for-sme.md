@@ -18,11 +18,13 @@ faq:
   - q: "Separate CRM or integrated with other tools?"
     a: "It depends on your stack. If you already use a suite (for email or helpdesk), a CRM from the same vendor reduces double entry. Otherwise, choose the best-fitting CRM and check its integrations."
 sources:
-  - label: "Zoho CRM — official site"
-    url: "https://www.zoho.com/crm/"
-  - label: "Brevo — official site"
-    url: "https://www.brevo.com/"
-related: []
+  - label: "Zoho CRM — features"
+    url: "https://www.zoho.com/crm/features.html"
+  - label: "Brevo — Sales platform (CRM)"
+    url: "https://www.brevo.com/products/sales-platform/"
+related:
+  - "best-email-marketing-software-sme"
+  - "best-helpdesk-software-sme"
 ---
 
 As contacts multiply, opportunities end up getting lost: a quote not followed up, a customer you forget to call back. A **CRM** (customer relationship management) restores order: it centralizes contacts, exchanges and ongoing deals. Here is how to choose for an SME.
@@ -59,12 +61,12 @@ As contacts multiply, opportunities end up getting lost: a quote not followed up
 | Mobile app | Yes | Yes | Tool-dependent |
 | Integrations | Broad (Zoho ecosystem) | Marketing + connectors | Tool-dependent |
 | Free plan | Yes (see limits) | Yes (see limits) | Yes (by definition) |
-| French interface | Yes | Yes (French origin) | To confirm |
+| Interface language | Multilingual (FR/EN) | Multilingual (FR/EN) | To confirm |
 | Entry pricing | See official site | See official site | Free then paid |
 
 </div>
 
-> Public features, verified on 2 December 2026. "To confirm" = not publicly confirmed; "Tool-dependent" depends on the free CRM chosen. **Pricing** and limits change: confirm on the official site.
+> Public features, verified on 2 December 2026. "To confirm" = not publicly confirmed; "Tool-dependent" depends on the free CRM chosen. **"Market free option" is a category** (various free CRMs), not a specific product. **Pricing** and limits change: confirm on the official site.
 
 ### Zoho CRM — the integrated ecosystem
 
