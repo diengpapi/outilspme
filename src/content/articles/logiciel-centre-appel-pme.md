@@ -6,6 +6,7 @@ type: comparatif
 keyword: "logiciel centre d'appel pour PME"
 intent: "commerciale"
 pubDate: 2026-11-30
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "Quelle difference entre un standard virtuel et un logiciel de centre d'appel ?"
@@ -15,10 +16,10 @@ faq:
   - q: "Peut-on relier le centre d'appel au support client ?"
     a: "Oui, c'est meme recommande : relier la telephonie au helpdesk permet de retrouver l'historique du client lors de l'appel et de creer un ticket automatiquement. Verifiez les integrations disponibles."
 sources:
-  - label: "3CX — site officiel"
-    url: "https://www.3cx.com/"
-  - label: "LiveAgent — site officiel"
-    url: "https://www.liveagent.com/"
+  - label: "3CX — Centre d'appel (fonctionnalites)"
+    url: "https://www.3cx.com/call-center/"
+  - label: "LiveAgent — Logiciel de centre d'appel"
+    url: "https://www.liveagent.com/call-center-software/"
 related:
   - "standard-telephonique-virtuel-entreprise"
   - "meilleur-logiciel-voip-pme"
@@ -55,6 +56,22 @@ Identifiez votre **usage principal** : il oriente tout le reste.
 7. **Langue et support** en francais.
 
 ## Des pistes
+
+<div class="table-wrap">
+
+| Critere | 3CX (standard + file) | LiveAgent (support + voix) | Solution specialisee (categorie) |
+|---|---|---|---|
+| Type | Logiciel de standard (PBX) | Helpdesk multicanal + voix | Suite centre de contact |
+| Appels entrants (ACD, files, SVI) | Oui | Oui | Oui (avance) |
+| Appels sortants / campagnes | Basique | Oui (selon formule) | Oui |
+| Supervision temps reel | Oui (selon edition) | Oui | Oui |
+| Integration helpdesk / CRM | CRM (selon edition) | Natif (helpdesk) | Oui |
+| Deploiement | Cloud ou sur site | Cloud | Cloud |
+| Langue FR | A verifier | Oui | A verifier |
+
+</div>
+
+> Caracteristiques publiques, verifiees le 2 decembre 2026 (sources en bas de page). « A verifier » = non confirme publiquement. « Solution specialisee » designe une **categorie** (suites centre de contact), pas un produit precis — voir les produits dans notre <a href="/fr/centres-contact/meilleur-logiciel-centre-de-contact/">comparatif des logiciels de centre de contact</a>.
 
 Un logiciel de standard comme <a href="/go/3cx/" rel="sponsored nofollow noopener" target="_blank">3CX</a> inclut des fonctions de file et de distribution adaptees aux petites equipes. Cote support client, <a href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">LiveAgent</a> met en avant une approche multicanal integrant des fonctions de centre d'appel. Les perimetres evoluent : verifiez sur chaque site officiel.
 

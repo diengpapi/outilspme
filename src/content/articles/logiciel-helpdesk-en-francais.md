@@ -6,6 +6,7 @@ type: comparatif
 keyword: "logiciel helpdesk en francais"
 intent: "commerciale"
 pubDate: 2026-11-30
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "Interface en francais et support en francais, est-ce la meme chose ?"
@@ -13,12 +14,12 @@ faq:
   - q: "Le francais est-il complet ou partiel ?"
     a: "Selon les outils, la traduction couvre l'interface agent, parfois aussi les portails clients et les modeles de reponse. Verifiez que les parties que verront vos clients (portail, e-mails automatiques) sont bien en francais."
 sources:
-  - label: "Zoho Desk — site officiel"
-    url: "https://www.zoho.com/desk/"
-  - label: "Freshdesk (Freshworks) — site officiel"
-    url: "https://www.freshworks.com/freshdesk/"
-  - label: "LiveAgent — site officiel"
-    url: "https://www.liveagent.com/"
+  - label: "Zoho Desk — Service client multilingue"
+    url: "https://www.zoho.com/desk/multilingual-support-help-desk.html"
+  - label: "Freshdesk — Base de connaissances multilingue (portail)"
+    url: "https://support.freshdesk.com/support/solutions/articles/219745-setting-up-a-multilingual-knowledge-base"
+  - label: "LiveAgent — Support multilingue"
+    url: "https://www.liveagent.com/features/multilingual-support/"
 related:
   - "meilleur-logiciel-helpdesk-pme"
   - "freshdesk-vs-zoho-desk-vs-liveagent"
@@ -52,6 +53,20 @@ Verifiez que ces elements peuvent etre affiches en francais, sans quoi l'image p
 ## Des solutions proposant le francais
 
 Les grands editeurs grand public proposent une interface en francais — c'est le cas de <a href="/go/zoho-desk/" rel="sponsored nofollow noopener" target="_blank">Zoho Desk</a>, <a href="/go/freshdesk/" rel="sponsored nofollow noopener" target="_blank">Freshdesk</a> et <a href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">LiveAgent</a>. L'etendue exacte de la traduction (portail, support, documentation) varie et evolue : confirmez-la sur le site officiel et, idealement, en testant l'outil.
+
+<div class="table-wrap">
+
+| Critere « francais » | Zoho Desk | Freshdesk | LiveAgent |
+|---|---|---|---|
+| Interface agent en FR | Oui | A verifier | Oui |
+| Support editeur en FR | A verifier | A verifier | A verifier |
+| Portail client en FR | Oui | Oui | Oui |
+| E-mails automatiques en FR | A verifier | A verifier | A verifier |
+| Documentation en FR | A verifier | A verifier | A verifier |
+
+</div>
+
+> Confirme sur les sources officielles : **interface agent FR** (Zoho Desk, LiveAgent) et **portail client FR** (les trois). L'**interface FR de Freshdesk** ainsi que **support / e-mails / documentation en FR** restent **a verifier** — on ne deduit pas le support FR de la seule interface FR (voir la methode ci-dessous). Verifie le 2 decembre 2026.
 
 ## Comment verifier concretement
 

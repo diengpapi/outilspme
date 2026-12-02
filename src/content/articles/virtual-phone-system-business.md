@@ -3,7 +3,7 @@ title: "Virtual phone system for business: the buyer's guide"
 description: "How a virtual phone system works, which features to expect (IVR, queues) and how to choose for an SME in Africa."
 lang: en
 category: telephonie
-type: comparatif
+type: guide
 keyword: "virtual phone system for business"
 intent: "commerciale"
 pubDate: 2026-12-02
@@ -18,7 +18,9 @@ faq:
 sources:
   - label: "3CX — official site"
     url: "https://www.3cx.com/"
-related: []
+related:
+  - "best-voip-software-sme"
+  - "hosted-pbx-vs-on-premise"
 ---
 
 A **virtual phone system** replaces the old physical switchboard with a system that runs over the internet. The result: a professional reception (menus, transfers, voicemail) with no equipment room, managed from a browser. Here's what to understand to choose well.

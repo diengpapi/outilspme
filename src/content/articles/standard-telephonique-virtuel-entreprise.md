@@ -2,7 +2,7 @@
 title: "Standard telephonique virtuel pour entreprise : le guide comparatif"
 description: "Comment fonctionne un standard telephonique virtuel, quelles fonctions attendre (SVI, files d'attente) et comment choisir pour une PME d'Afrique de l'Ouest."
 category: telephonie
-type: comparatif
+type: guide
 keyword: "standard telephonique virtuel pour entreprise"
 intent: "commerciale"
 pubDate: 2026-11-30
