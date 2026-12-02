@@ -62,7 +62,12 @@ const schemas: Record<string, unknown>[] = [
     headline: data.title,
     description: data.description,
     inLanguage: lang,
+    // Image de l'article : provisoirement l'image sociale generique (raster, URL absolue).
+    // Les illustrations d'en-tete sont en SVG : inadaptees ici (Google prefere JPG/PNG/WebP).
+    image: new URL('/og.jpg', SITE.url).href,
     datePublished: data.pubDate.toISOString(),
+    // dateModified = modification EDITORIALE reelle (updatedDate) sinon date de publication.
+    // Ne JAMAIS utiliser verifiedDate ici : c'est la date de verification des infos, pas une modif de contenu.
     dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
     author: { '@type': 'Organization', name: AUTHOR.name, url: new URL(authorPath, SITE.url).href },
     publisher: { '@type': 'Organization', name: SITE.name },
