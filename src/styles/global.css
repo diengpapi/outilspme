@@ -249,6 +249,25 @@ thead th { background: var(--color-surface-2); font-weight: 700; white-space: no
 tbody tr:nth-child(even) { background: var(--color-surface); }
 tbody tr:last-child td { border-bottom: none; }
 
+/* ---- Confort mobile des tableaux comparatifs (C-5) : cible, <= 760px ---- */
+@media (max-width: 760px) {
+  /* B. Indice de defilement horizontal : barre de defilement fine et visible. */
+  .table-wrap { scrollbar-width: thin; scrollbar-color: var(--color-faint) var(--color-surface); }
+  .table-wrap::-webkit-scrollbar { height: 7px; }
+  .table-wrap::-webkit-scrollbar-track { background: var(--color-surface); }
+  .table-wrap::-webkit-scrollbar-thumb { background: var(--color-faint); border-radius: 4px; }
+
+  /* A. Premiere colonne (criteres) figee pendant le defilement horizontal.
+     overflow-x:auto sur .table-wrap est le conteneur de defilement ; left:0 fige la colonne.
+     Fonds opaques (header / zebrage) pour qu'aucune autre cellule ne transparaisse dessous ;
+     l'ombre droite sert aussi d'indice qu'il reste du contenu a droite. */
+  .table-wrap th:first-child,
+  .table-wrap td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--color-border); }
+  .table-wrap td:first-child { background: var(--color-bg); }
+  .table-wrap tbody tr:nth-child(even) td:first-child { background: var(--color-surface); }
+  .table-wrap thead th:first-child { background: var(--color-surface-2); z-index: 2; }
+}
+
 /* ---- Breadcrumb ---- */
 .breadcrumb { font-size: 0.84rem; color: var(--color-faint); margin: 1.3rem 0 0.2rem; }
 .breadcrumb a { color: var(--color-faint); text-decoration: none; }
