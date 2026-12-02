@@ -7,6 +7,7 @@ keyword: "meilleur logiciel de centre de contact"
 intent: "commerciale"
 pubDate: 2026-12-01
 hasAffiliate: true
+exahtechDisclosure: true
 faq:
   - q: "Quelle difference entre un centre d'appel et un centre de contact ?"
     a: "Un centre d'appel traite surtout la voix (appels entrants et sortants). Un centre de contact gere plusieurs canaux a la fois (voix, e-mail, chat, reseaux sociaux) de maniere unifiee, avec distribution intelligente et reporting. Le centre de contact est l'evolution omnicanal du centre d'appel."

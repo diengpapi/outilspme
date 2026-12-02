@@ -173,6 +173,22 @@ img { max-width: 100%; height: auto; }
 }
 .badge.guide { background: var(--color-accent-tint); color: #0f766e; }
 
+/* ---- Signature auteur + statut de recherche ---- */
+.byline { font-size: 0.9rem; color: var(--color-muted); margin: 0.5rem 0 0.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.byline a { font-weight: 600; }
+.status-badge { display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3px; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid transparent; }
+.status-badge.status-analyse { background: var(--color-primary-tint); color: var(--color-primary-dark); border-color: #dbeafe; }
+.status-badge.status-teste { background: var(--color-accent-tint); color: #0f766e; border-color: #bbf7d0; }
+.status-badge.status-non-verifie { background: var(--color-surface-2); color: var(--color-faint); border-color: var(--color-border); }
+
+/* ---- Note de transparence (ExahTech) ---- */
+.transparency { font-size: 0.88rem; color: var(--color-warn-text); background: var(--color-warn-bg); border: 1px solid var(--color-warn-border); border-radius: var(--radius-sm); padding: 0.7rem 1rem; margin: 1.2rem 0; }
+
+/* ---- Signaler une erreur ---- */
+.report-error { margin-top: 2rem; font-size: 0.88rem; }
+.report-error a { color: var(--color-faint); text-decoration: underline; text-underline-offset: 3px; }
+.report-error a:hover { color: var(--color-primary); }
+
 /* ---- Comparison table ---- */
 .table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }

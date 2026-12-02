@@ -7,6 +7,7 @@ keyword: "Aheeva centre de contact"
 intent: "commerciale"
 pubDate: 2026-12-01
 hasAffiliate: true
+exahtechDisclosure: true
 faq:
   - q: "Aheeva est-il un centre d'appel ou un centre de contact ?"
     a: "Aheeva se positionne comme une solution de centre de contact : au-dela des appels, la plateforme vise la gestion des interactions clients de maniere structuree (distribution, SVI, omnicanal, appels sortants, reporting). Les fonctions exactes disponibles dependent de l'offre : a confirmer sur le site officiel."

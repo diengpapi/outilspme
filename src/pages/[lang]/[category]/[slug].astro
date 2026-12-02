@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import Faq from '../../../components/Faq.astro';
-import { CATEGORIES, SITE } from '../../../consts';
+import { CATEGORIES, SITE, AUTHOR } from '../../../consts';
 import { ENABLED_LOCALES, type Locale } from '../../../i18n/config';
 import { localizePath } from '../../../i18n/utils';
 import { t } from '../../../i18n/ui';
@@ -37,6 +37,12 @@ const related = data.related
 const dateFmt = (d: Date) =>
   d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
+const verifiedDate = data.verifiedDate ?? data.updatedDate ?? data.pubDate;
+const authorPath = localizePath(AUTHOR.path, lang);
+const reportSubject = encodeURIComponent(`${lang === 'fr' ? 'Correction' : 'Correction'} : ${data.title}`);
+const reportBody = encodeURIComponent(`${url}\n\n`);
+const mailtoReport = `mailto:${AUTHOR.email}?subject=${reportSubject}&body=${reportBody}`;
+
 const schemas: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
@@ -46,7 +52,7 @@ const schemas: Record<string, unknown>[] = [
     inLanguage: lang,
     datePublished: data.pubDate.toISOString(),
     dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
-    author: { '@type': 'Organization', name: SITE.name },
+    author: { '@type': 'Person', name: AUTHOR.name, url: new URL(authorPath, SITE.url).href },
     publisher: { '@type': 'Organization', name: SITE.name },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   },
@@ -95,10 +101,17 @@ if (data.faq.length > 0) {
     <article>
       <span class={`badge ${data.type}`}>{data.type === 'comparatif' ? t(lang, 'type.comparatif') : t(lang, 'type.guide')}</span>
       <h1>{data.title}</h1>
-      <p class="article-meta">
-        {t(lang, 'article.published')} {dateFmt(data.pubDate)}
-        {data.updatedDate && <> · {t(lang, 'article.updated')} {dateFmt(data.updatedDate)}</>}
+      <p class="byline">
+        {t(lang, 'article.by')} <a href={authorPath}>{AUTHOR.name}</a>
+        <span class={`status-badge status-${data.reviewStatus}`}>{t(lang, `status.${data.reviewStatus}`)}</span>
       </p>
+      <p class="article-meta">
+        {t(lang, 'article.published')} {dateFmt(data.pubDate)} · {t(lang, 'article.verified')} {dateFmt(verifiedDate)}
+      </p>
+
+      {data.exahtechDisclosure && (
+        <p class="transparency">{t(lang, 'transparency.exahtech')}</p>
+      )}
 
       <div class="article-body">
         <Content />
@@ -127,6 +140,10 @@ if (data.faq.length > 0) {
           </ul>
         </section>
       )}
+
+      <p class="report-error">
+        <a href={mailtoReport}>{t(lang, 'article.reporterror')}</a>
+      </p>
     </article>
   </div>
 </BaseLayout>

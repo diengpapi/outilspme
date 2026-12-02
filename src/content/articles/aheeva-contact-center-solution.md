@@ -8,6 +8,7 @@ keyword: "Aheeva contact center"
 intent: "commerciale"
 pubDate: 2026-12-02
 hasAffiliate: true
+exahtechDisclosure: true
 faq:
   - q: "Is Aheeva a call center or a contact center?"
     a: "Aheeva positions itself as a contact-center solution: beyond calls, the platform aims to manage customer interactions in a structured way (distribution, IVR, omnichannel, outbound, reporting). The exact features available depend on the plan: confirm on the official site."

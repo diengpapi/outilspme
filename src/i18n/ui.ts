@@ -32,6 +32,16 @@ const fr: Dict = {
   'category.empty': 'De nouveaux articles arrivent bientot dans cette rubrique.',
   'lang.label': 'Langue',
   'lang.soon': 'bientot',
+  'status.teste': 'Teste',
+  'status.analyse': 'Analyse sur documentation',
+  'status.non-verifie': 'Non verifie',
+  'article.verified': 'Verifie le',
+  'article.by': 'Par',
+  'article.reporterror': 'Signaler une erreur',
+  'footer.author': "L'auteur",
+  'author.crumb': 'Auteur',
+  'transparency.exahtech':
+    "Transparence : l'editeur de ce site est lie a ExahTech (Aheeva et BullTech). Cette presentation s'appuie uniquement sur des informations publiques, sans note inventee.",
 };
 
 const en: Dict = {
@@ -60,6 +70,16 @@ const en: Dict = {
   'category.empty': 'New articles are coming soon in this section.',
   'lang.label': 'Language',
   'lang.soon': 'soon',
+  'status.teste': 'Tested',
+  'status.analyse': 'Researched (documentation)',
+  'status.non-verifie': 'Unverified',
+  'article.verified': 'Verified on',
+  'article.by': 'By',
+  'article.reporterror': 'Report an error',
+  'footer.author': 'The author',
+  'author.crumb': 'Author',
+  'transparency.exahtech':
+    "Transparency: this site's publisher is connected to ExahTech (Aheeva and BullTech). This presentation relies only on public information, with no invented ratings.",
 };
 
 const DICTS: Record<Locale, Dict> = { fr, en };

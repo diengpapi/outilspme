@@ -8,6 +8,7 @@ keyword: "best contact center software"
 intent: "commerciale"
 pubDate: 2026-12-02
 hasAffiliate: true
+exahtechDisclosure: true
 faq:
   - q: "What's the difference between a call center and a contact center?"
     a: "A call center mainly handles voice (inbound and outbound calls). A contact center manages several channels at once (voice, email, chat, social) in a unified way, with smart distribution and reporting. The contact center is the omnichannel evolution of the call center."

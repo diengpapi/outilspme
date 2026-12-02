@@ -7,6 +7,7 @@ keyword: "difference entre centre d'appel et centre de contact"
 intent: "informationnelle"
 pubDate: 2026-12-01
 hasAffiliate: true
+exahtechDisclosure: true
 faq:
   - q: "Un centre de contact remplace-t-il le centre d'appel ?"
     a: "Il l'englobe. Un centre de contact gere toujours la voix (le centre d'appel), mais y ajoute les autres canaux (e-mail, chat, reseaux) de maniere unifiee. On ne perd rien : on elargit."

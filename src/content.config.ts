@@ -35,6 +35,13 @@ const articles = defineCollection({
     // Slugs d'articles lies (maillage interne).
     related: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // Statut de recherche (transparence E-E-A-T) :
+    //   'analyse' = etudie sur documentation publique (defaut) ; 'teste' = teste en conditions reelles ; 'non-verifie'.
+    reviewStatus: z.enum(['teste', 'analyse', 'non-verifie']).default('analyse'),
+    // Date de derniere verification des informations (sinon on utilise updatedDate ou pubDate).
+    verifiedDate: z.coerce.date().optional(),
+    // Affiche une mention de transparence sur le lien editeur <-> ExahTech (Aheeva / BullTech).
+    exahtechDisclosure: z.boolean().default(false),
   }),
 });
 

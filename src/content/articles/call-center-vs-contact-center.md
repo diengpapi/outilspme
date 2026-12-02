@@ -8,6 +8,7 @@ keyword: "difference between call center and contact center"
 intent: "informationnelle"
 pubDate: 2026-12-02
 hasAffiliate: true
+exahtechDisclosure: true
 faq:
   - q: "Does a contact center replace a call center?"
     a: "It encompasses it. A contact center still handles voice (the call center), but adds the other channels (email, chat, social) in a unified way. You lose nothing: you broaden."
