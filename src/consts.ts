@@ -8,13 +8,13 @@ export const SITE = {
   // IMPORTANT : doit correspondre a `site` dans astro.config.mjs.
   // Domaine de production (aussi present dans astro.config.mjs et public/robots.txt).
   url: 'https://www.outilspme.net',
-  author: 'Papa Manoumbe Dieng',
+  author: 'SENIT Services',
   email: 'senitservicesn@gmail.com',
 };
 
-// Auteur / editeur (page auteur + signature des articles).
+// Editeur / redaction (page auteur + signature des articles).
 export const AUTHOR = {
-  name: 'Papa Manoumbe Dieng',
+  name: 'SENIT Services',
   company: 'SENIT Services',
   path: '/auteur/',
   email: 'senitservicesn@gmail.com',

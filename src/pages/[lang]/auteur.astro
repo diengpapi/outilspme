@@ -13,12 +13,12 @@ const { lang } = Astro.props as { lang: Locale };
 
 const meta = {
   fr: {
-    title: `${AUTHOR.name} — auteur`,
-    desc: `Qui ecrit OutilsPME : ${AUTHOR.name}, fondateur de ${AUTHOR.company} (Dakar), professionnel de l'IT et des telecoms.`,
+    title: `${AUTHOR.name} — editeur d'OutilsPME`,
+    desc: `Qui ecrit OutilsPME : ${AUTHOR.name} (Dakar), specialiste des telecoms, reseaux, systemes et centres de contact pour les entreprises d'Afrique.`,
   },
   en: {
-    title: `${AUTHOR.name} — author`,
-    desc: `Who writes OutilsPME: ${AUTHOR.name}, founder of ${AUTHOR.company} (Dakar), an IT and telecoms professional.`,
+    title: `${AUTHOR.name} — publisher of OutilsPME`,
+    desc: `Who writes OutilsPME: ${AUTHOR.name} (Dakar), specialized in telecoms, networking, systems and contact centers for African businesses.`,
   },
 }[lang];
 
@@ -28,12 +28,12 @@ const disclosure = localizePath('/divulgation-affiliation/', lang);
 const schemas = [
   {
     '@context': 'https://schema.org',
-    '@type': 'Person',
+    '@type': 'Organization',
     name: AUTHOR.name,
     url: new URL(localizePath(AUTHOR.path, lang), SITE.url).href,
-    worksFor: { '@type': 'Organization', name: AUTHOR.company },
-    knowsAbout: ['VoIP', 'Telephony', 'Networking', 'Contact centers', 'IT for SMEs'],
     email: `mailto:${AUTHOR.email}`,
+    areaServed: 'Africa',
+    knowsAbout: ['VoIP', 'Telephony', 'Networking', 'Systems', 'Contact centers', 'IT for SMEs'],
   },
 ];
 ---
@@ -43,11 +43,11 @@ const schemas = [
     {lang === 'fr' ? (
       <>
         <h1>{AUTHOR.name}</h1>
-        <p class="lead">Fondateur de <strong>{AUTHOR.company}</strong> (Dakar, Senegal) et editeur d'OutilsPME.</p>
+        <p class="lead"><strong>{AUTHOR.name}</strong> est l'editeur d'OutilsPME, base a Dakar (Senegal).</p>
 
-        <h2>Parcours</h2>
+        <h2>Notre expertise</h2>
         <p>
-          Je travaille dans les <strong>technologies de l'information et des telecommunications</strong> :
+          Nous intervenons dans les <strong>technologies de l'information et des telecommunications</strong> :
           telephonie et VoIP, reseaux, systemes et <strong>centres de contact</strong>. Cette experience de
           terrain, au service d'entreprises d'Afrique, est la raison d'etre d'OutilsPME : des comparatifs
           qui tiennent compte des realites locales (reseau, paiement, support, disponibilite des fournisseurs),
@@ -64,24 +64,24 @@ const schemas = [
 
         <h2>Transparence</h2>
         <p>
-          Je collabore avec <strong>ExahTech</strong> (qui regroupe <strong>Aheeva</strong> et <strong>BullTech</strong>)
-          dans le domaine des centres de contact. Lorsque ces solutions sont presentees sur le site, une
-          <strong> mention de transparence</strong> l'indique clairement, et l'analyse s'appuie uniquement sur des
-          informations publiques, sans note inventee. De maniere generale, la presence ou l'absence d'un lien
+          {AUTHOR.name} collabore avec <strong>ExahTech</strong> (qui regroupe <strong>Aheeva</strong> et
+          <strong> BullTech</strong>) dans le domaine des centres de contact. Lorsque ces solutions sont presentees
+          sur le site, une <strong>mention de transparence</strong> l'indique clairement, et l'analyse s'appuie
+          uniquement sur des informations publiques, sans note inventee. La presence ou l'absence d'un lien
           commercial n'influence pas nos recommandations (voir la <a href={disclosure}>divulgation d'affiliation</a>).
         </p>
 
-        <h2>Me contacter</h2>
+        <h2>Nous contacter</h2>
         <p>Pour une question, une correction ou une collaboration : <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>.</p>
       </>
     ) : (
       <>
         <h1>{AUTHOR.name}</h1>
-        <p class="lead">Founder of <strong>{AUTHOR.company}</strong> (Dakar, Senegal) and publisher of OutilsPME.</p>
+        <p class="lead"><strong>{AUTHOR.name}</strong> is the publisher of OutilsPME, based in Dakar (Senegal).</p>
 
-        <h2>Background</h2>
+        <h2>Our expertise</h2>
         <p>
-          I work in <strong>information technology and telecommunications</strong>: telephony and VoIP, networking,
+          We work in <strong>information technology and telecommunications</strong>: telephony and VoIP, networking,
           systems and <strong>contact centers</strong>. This hands-on experience, serving businesses across Africa,
           is the reason OutilsPME exists: comparisons that factor in local realities (network, payment, support,
           provider availability), not just vendor datasheets.
@@ -96,14 +96,14 @@ const schemas = [
 
         <h2>Transparency</h2>
         <p>
-          I collaborate with <strong>ExahTech</strong> (which brings together <strong>Aheeva</strong> and
+          {AUTHOR.name} collaborates with <strong>ExahTech</strong> (which brings together <strong>Aheeva</strong> and
           <strong> BullTech</strong>) in the contact-center field. When these solutions are presented on the site, a
           <strong> transparency notice</strong> clearly states it, and the analysis relies only on public information,
-          with no invented ratings. In general, the presence or absence of a commercial link does not influence our
+          with no invented ratings. The presence or absence of a commercial link does not influence our
           recommendations (see the <a href={disclosure}>affiliate disclosure</a>).
         </p>
 
-        <h2>Contact</h2>
+        <h2>Contact us</h2>
         <p>For a question, a correction or a collaboration: <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>.</p>
       </>
     )}

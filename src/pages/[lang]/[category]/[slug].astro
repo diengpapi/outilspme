@@ -52,7 +52,7 @@ const schemas: Record<string, unknown>[] = [
     inLanguage: lang,
     datePublished: data.pubDate.toISOString(),
     dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
-    author: { '@type': 'Person', name: AUTHOR.name, url: new URL(authorPath, SITE.url).href },
+    author: { '@type': 'Organization', name: AUTHOR.name, url: new URL(authorPath, SITE.url).href },
     publisher: { '@type': 'Organization', name: SITE.name },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   },
@@ -103,7 +103,9 @@ if (data.faq.length > 0) {
       <h1>{data.title}</h1>
       <p class="byline">
         {t(lang, 'article.by')} <a href={authorPath}>{AUTHOR.name}</a>
-        <span class={`status-badge status-${data.reviewStatus}`}>{t(lang, `status.${data.reviewStatus}`)}</span>
+        <a class="status-link" href={`${localizePath('/a-propos/', lang)}#statuts`}>
+          <span class={`status-badge status-${data.reviewStatus}`}>{t(lang, `status.${data.reviewStatus}`)}</span>
+        </a>
       </p>
       <p class="article-meta">
         {t(lang, 'article.published')} {dateFmt(data.pubDate)} · {t(lang, 'article.verified')} {dateFmt(verifiedDate)}
