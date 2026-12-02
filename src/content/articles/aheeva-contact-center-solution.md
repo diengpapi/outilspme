@@ -13,7 +13,7 @@ faq:
   - q: "Is Aheeva a call center or a contact center?"
     a: "Aheeva positions itself as a contact-center solution: beyond calls, the platform aims to manage customer interactions in a structured way (distribution, IVR, omnichannel, outbound, reporting). The exact features available depend on the plan: confirm on the official site."
   - q: "Does Aheeva work in English and other languages?"
-    a: "Aheeva is multilingual — notably English, French, Spanish and Portuguese (the official site is available in English, French and Spanish). Useful for multilingual teams; confirm the support language with Aheeva."
+    a: "Aheeva presents itself as a multilingual solution. The availability of a given language (interface and support) and the exact language list are to be confirmed on the official site or with the vendor. Useful for multilingual teams, but worth checking first."
   - q: "Can it be hosted in the cloud or on-premise?"
     a: "Aheeva is offered in the cloud, and some sources mention a hybrid approach (cloud and on-premise). The choice depends on your size, data constraints and network. Ask Aheeva for the exact options for your case."
 sources:
@@ -32,7 +32,7 @@ Among contact-center solutions, **Aheeva** stands out as a **specialized** vendo
 
 - **Who**: a vendor specialized in **contact-center** solutions, on the market for many years (based in Canada).
 - **For what**: managing customer interactions at larger scale than a simple phone system: queues, steering, outbound calls, omnichannel.
-- **Languages**: multilingual — notably English, French, Spanish and Portuguese.
+- **Languages**: presented as multilingual; exact interface and support languages to confirm with the vendor.
 - **Deployment**: **cloud**, and a hybrid cloud/on-premise approach according to some sources.
 
 ## Key features

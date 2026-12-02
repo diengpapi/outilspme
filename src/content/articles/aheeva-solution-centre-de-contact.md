@@ -12,7 +12,7 @@ faq:
   - q: "Aheeva est-il un centre d'appel ou un centre de contact ?"
     a: "Aheeva se positionne comme une solution de centre de contact : au-dela des appels, la plateforme vise la gestion des interactions clients de maniere structuree (distribution, SVI, omnicanal, appels sortants, reporting). Les fonctions exactes disponibles dependent de l'offre : a confirmer sur le site officiel."
   - q: "Aheeva fonctionne-t-il en francais ?"
-    a: "Oui. Aheeva est disponible en plusieurs langues, dont le francais (ainsi que l'anglais, l'espagnol et le portugais). Le site officiel est d'ailleurs propose en francais, anglais et espagnol. C'est un atout pour une equipe francophone."
+    a: "Aheeva se presente comme une solution multilingue. La disponibilite du francais (interface et support) ainsi que la liste exacte des langues sont a confirmer sur le site officiel ou aupres de l'editeur. Un point a verifier si c'est important pour une equipe francophone."
   - q: "Peut-on l'heberger dans le cloud ou sur site ?"
     a: "Aheeva est propose en cloud, et certaines sources mentionnent une approche hybride (cloud et sur site). Le choix depend de votre taille, de vos contraintes de donnees et de votre reseau. Demandez a Aheeva les modalites exactes pour votre cas."
 sources:
@@ -35,7 +35,7 @@ Parmi les solutions de centre de contact, **Aheeva** se distingue comme un edite
 
 - **Qui :** editeur specialise dans les solutions de **centre de contact**, present sur le marche depuis de nombreuses annees (base au Canada).
 - **Pour quoi :** gerer des interactions clients a plus grande echelle qu'un simple standard : files, pilotage, appels sortants, omnicanal.
-- **Langues :** solution **multilingue** — notamment **francais, anglais, espagnol et portugais** (le site officiel est en FR/EN/ES).
+- **Langues :** solution presentee comme **multilingue** ; langues exactes (interface et support) **a confirmer** aupres de l'editeur.
 - **Deploiement :** **cloud (SaaS)** ; pour un deploiement sur site ou hybride, a voir selon votre cas avec Aheeva.
 
 ## Les fonctionnalites cles
