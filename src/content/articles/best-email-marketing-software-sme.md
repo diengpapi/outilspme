@@ -18,12 +18,12 @@ faq:
   - q: "Is a free plan enough to start?"
     a: "Often yes to begin: several tools offer a limited free plan (sends or contacts). Move to paid when volume grows or you need advanced automation. Check the exact limits on the official site."
 sources:
-  - label: "Brevo — official site"
-    url: "https://www.brevo.com/"
+  - label: "Brevo — SMS marketing"
+    url: "https://www.brevo.com/features/sms-marketing/"
   - label: "MailerLite — official site"
     url: "https://www.mailerlite.com/"
-  - label: "GetResponse — official site"
-    url: "https://www.getresponse.com/"
+  - label: "GetResponse — SMS (help center)"
+    url: "https://www.getresponse.com/help/sms"
   - label: "Systeme.io — official site"
     url: "https://systeme.io/"
 related: []
@@ -51,7 +51,7 @@ Email remains one of the most profitable channels for an SME: you own it (unlike
 |---|---|---|---|---|
 | Type | Email + SMS | Simple emailing | Marketing suite | All-in-one |
 | Email / newsletters | Yes | Yes | Yes | Yes |
-| SMS | Yes | No | To confirm | No |
+| SMS | Yes | No | Yes (plan-dependent) | No |
 | Automation | Yes | Yes (plan-dependent) | Yes (advanced) | Yes |
 | Landing pages | Yes (plan-dependent) | Yes | Yes | Yes |
 | Sales funnels / courses | No | No | To confirm | Yes |

@@ -19,10 +19,10 @@ faq:
   - q: "Cloud or on-premise for a contact center?"
     a: "Cloud deploys fast and scales easily; on-premise (or hybrid) gives more control and can reassure on data. The choice depends on your size, technical skills and connection quality. Several vendors offer both."
 sources:
-  - label: "Aheeva — official site"
-    url: "https://www.aheeva.com/"
-  - label: "BullTech Group — official site"
-    url: "https://bulltechgroup.co.za/"
+  - label: "Aheeva — Products / features"
+    url: "https://www.aheeva.com/products"
+  - label: "BullTech — PABX & contact center"
+    url: "https://bulltechgroup.co.za/cc/"
   - label: "3CX — official site"
     url: "https://www.3cx.com/"
   - label: "Zoho Desk — official site"
@@ -70,13 +70,13 @@ The solutions presented do not all cover exactly the same functional scope. Ahee
 
 ### Aheeva — a specialized contact-center vendor
 
-<a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> is a vendor **specialized in the contact center**. Its platform covers the expected building blocks of a true contact center: **automatic call distribution (ACD)**, **interactive voice response (IVR)**, **computer-telephony integration (CTI)**, **omnichannel** support, **outbound dialing** and **reporting**. It deploys in the **cloud** (and hybrid cloud/on-premise depending on sources), with a **multilingual** interface — notably English, French, Spanish and Portuguese (the official site is in EN/FR/ES).
+<a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> is a vendor **specialized in the contact center**. Its platform covers the expected building blocks of a true contact center: **automatic call distribution (ACD)**, **interactive voice response (IVR)**, **computer-telephony integration (CTI)**, **omnichannel** support, **outbound dialing** and **reporting**. It deploys in the **cloud (SaaS)**, with an agent interface available in **several languages** (confirm the exact languages with the vendor).
 
 For an SME or a center that wants a **dedicated** solution — not a generalist tool with voice bolted on — it is a relevant option to compare with the others based on your channels, volumes and budget.
 
 ### BullTech — a provider that deploys for you
 
-Not every organization wants to run its own platform: some prefer a **provider** that designs, installs and maintains the system. <a href="/go/bulltech/" rel="sponsored nofollow noopener" target="_blank">BullTech</a> is an integrator based in **South Africa**, specialized in **telecom and contact-center solutions** (notably a VitalPBX partner). The appeal: outsourcing integration and operations rather than steering everything in-house. A good lead if you want end-to-end support. (Presented on public information; verify the offer and geographic coverage directly with BullTech.)
+Not every organization wants to run its own platform: some prefer a **provider** that designs, installs and maintains the system. <a href="/go/bulltech/" rel="sponsored nofollow noopener" target="_blank">BullTech</a> is an integrator based in **South Africa**, specialized in **telecom and contact-center solutions** (IP telephony, SBCs, networking, contact center). The appeal: outsourcing integration and operations rather than steering everything in-house. A good lead if you want end-to-end support. (Presented on public information; verify the offer and geographic coverage directly with BullTech.)
 
 ### 3CX, Zoho Desk, LiveAgent
 

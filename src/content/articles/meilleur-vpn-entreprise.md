@@ -17,12 +17,18 @@ faq:
   - q: "Un VPN ralentit-il la connexion ?"
     a: "Il peut y avoir une legere baisse de debit, variable selon le serveur choisi et sa distance. En pratique, en choisissant un serveur proche et un fournisseur serieux, l'impact reste generalement acceptable. Testez avant de deployer largement."
 sources:
-  - label: "NordVPN — site officiel"
-    url: "https://nordvpn.com/"
-  - label: "Surfshark — site officiel"
-    url: "https://surfshark.com/"
-  - label: "Proton VPN — site officiel"
-    url: "https://protonvpn.com/"
+  - label: "NordVPN — Protection anti-menaces (fonctionnalite)"
+    url: "https://nordvpn.com/features/threat-protection/"
+  - label: "NordVPN — Politique sans journaux et juridiction"
+    url: "https://nordvpn.com/features/no-log-vpn/"
+  - label: "Surfshark — Appareils illimites (assistance)"
+    url: "https://support.surfshark.com/hc/en-us/articles/360003069434-How-many-devices-can-I-use-with-Surfshark-simultaneously"
+  - label: "Surfshark — Offre equipes"
+    url: "https://surfshark.com/for-teams/privacy-solution"
+  - label: "Proton VPN — Base en Suisse"
+    url: "https://protonvpn.com/features/swiss-based"
+  - label: "Proton VPN — Tarifs et offre gratuite"
+    url: "https://protonvpn.com/pricing"
 related:
   - "pourquoi-vpn-pme"
   - "gestionnaire-mots-de-passe-pme"
@@ -58,7 +64,7 @@ Un **VPN** (reseau prive virtuel) chiffre la connexion internet de vos collabora
 | Critere | NordVPN | Surfshark | Proton VPN |
 |---|---|---|---|
 | Appareils / abonnement | Plusieurs | Illimite | Plusieurs |
-| Offre equipe / entreprise | Oui (NordLayer) | A verifier | Oui (Proton for Business) |
+| Offre equipe / entreprise | Oui (NordLayer) | Oui (Surfshark for Teams) | Oui (Proton for Business) |
 | Politique no-logs | Oui (auditee) | Oui (auditee) | Oui (auditee) |
 | Kill switch | Oui | Oui | Oui |
 | Blocage traqueurs / pubs | Oui (Threat Protection) | Oui (CleanWeb) | Oui (NetShield) |
@@ -69,7 +75,7 @@ Un **VPN** (reseau prive virtuel) chiffre la connexion internet de vos collabora
 
 </div>
 
-> Caracteristiques publiques, verifiees le 2 decembre 2026. « A verifier » = non confirme publiquement. Pour plusieurs postes, regardez les offres « Business/Teams » ; les **tarifs** evoluent, confirmez-les sur le site officiel.
+> Caracteristiques publiques, verifiees le 2 decembre 2026 (voir les sources en bas de page). Pour plusieurs postes, regardez les offres « Business/Teams » ; les **tarifs** evoluent, confirmez-les sur le site officiel.
 
 ### NordVPN — l'offre large
 

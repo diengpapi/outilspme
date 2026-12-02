@@ -18,12 +18,12 @@ faq:
   - q: "Paid tool or is free enough?"
     a: "For individual use, free plans exist (for example open source). For a team, secure sharing and admin features are usually in the paid Business/Teams plans. Check the scope on the official site."
 sources:
-  - label: "Bitwarden — official site"
-    url: "https://bitwarden.com/"
-  - label: "NordPass — official site"
-    url: "https://nordpass.com/"
-  - label: "1Password — official site"
-    url: "https://1password.com/"
+  - label: "Bitwarden — Plans (free included)"
+    url: "https://bitwarden.com/help/password-manager-plans/"
+  - label: "NordPass — Free vs Premium"
+    url: "https://support.nordpass.com/hc/en-us/articles/360006700458-Premium-vs-Free-version-of-NordPass"
+  - label: "1Password — Business pricing (14-day trial, no free plan)"
+    url: "https://1password.com/pricing/business"
 related: []
 ---
 
@@ -59,7 +59,7 @@ Weak or reused passwords are one of the top causes of business hacks. A **passwo
 | Apps + browser extensions | Yes (cross-platform) | Yes (cross-platform) | Yes (cross-platform) |
 | Team sharing | Yes (Business/Teams plan) | Yes (Business/Teams plan) | Yes (Business/Teams plan) |
 | Admin / access removal | Yes (team plan) | Yes (team plan) | Yes (team plan) |
-| Free plan | Yes (individual use) | Yes (limited) | No (trial only) |
+| Free plan | Yes (individual use) | Yes (limited: 1 active session) | No (trial only) |
 | Entry pricing | See official site | See official site | See official site |
 
 </div>

@@ -17,12 +17,12 @@ faq:
   - q: "Faut-il un outil payant ou le gratuit suffit-il ?"
     a: "Pour un usage individuel, des offres gratuites existent (par exemple en open source). Pour une equipe, les fonctions de partage securise et d'administration se trouvent generalement dans les offres payantes 'Business/Teams'. Verifiez le perimetre sur le site officiel."
 sources:
-  - label: "Bitwarden — site officiel"
-    url: "https://bitwarden.com/"
-  - label: "NordPass — site officiel"
-    url: "https://nordpass.com/"
-  - label: "1Password — site officiel"
-    url: "https://1password.com/"
+  - label: "Bitwarden — Offres (gratuite incluse)"
+    url: "https://bitwarden.com/help/password-manager-plans/"
+  - label: "NordPass — Gratuit vs Premium"
+    url: "https://support.nordpass.com/hc/en-us/articles/360006700458-Premium-vs-Free-version-of-NordPass"
+  - label: "1Password — Tarifs entreprise (essai 14 jours, pas d'offre gratuite)"
+    url: "https://1password.com/pricing/business"
 related:
   - "securiser-mots-de-passe-entreprise"
   - "meilleur-vpn-entreprise"
@@ -60,7 +60,7 @@ Les mots de passe faibles ou reutilises sont l'une des premieres causes de pirat
 | Apps + extensions navigateur | Oui (multiplateforme) | Oui (multiplateforme) | Oui (multiplateforme) |
 | Partage en equipe | Oui (offre Business/Teams) | Oui (offre Business/Teams) | Oui (offre Business/Teams) |
 | Administration / retrait d'acces | Oui (offre equipe) | Oui (offre equipe) | Oui (offre equipe) |
-| Offre gratuite | Oui (usage individuel) | Oui (limitee) | Non (essai seulement) |
+| Offre gratuite | Oui (usage individuel) | Oui (limitee : 1 session active) | Non (essai seulement) |
 | Tarif d'entree | Voir page officielle | Voir page officielle | Voir page officielle |
 
 </div>

@@ -17,12 +17,12 @@ faq:
   - q: "Une offre gratuite suffit-elle pour commencer ?"
     a: "Souvent oui pour demarrer : plusieurs outils proposent une formule gratuite limitee (nombre d'envois ou de contacts). On passe au payant quand le volume augmente ou qu'on a besoin d'automatisations avancees. Verifiez les limites exactes sur le site officiel."
 sources:
-  - label: "Brevo — site officiel"
-    url: "https://www.brevo.com/"
+  - label: "Brevo — SMS marketing"
+    url: "https://www.brevo.com/features/sms-marketing/"
   - label: "MailerLite — site officiel"
     url: "https://www.mailerlite.com/"
-  - label: "GetResponse — site officiel"
-    url: "https://www.getresponse.com/"
+  - label: "GetResponse — SMS (centre d'aide)"
+    url: "https://www.getresponse.com/help/sms"
   - label: "Systeme.io — site officiel"
     url: "https://systeme.io/"
 related:
@@ -52,7 +52,7 @@ L'e-mail reste l'un des canaux les plus rentables pour une PME : il vous apparti
 |---|---|---|---|---|
 | Type | E-mail + SMS | E-mailing simple | Suite marketing | Tout-en-un |
 | E-mail / newsletters | Oui | Oui | Oui | Oui |
-| SMS | Oui | Non | A verifier | Non |
+| SMS | Oui | Non | Oui (selon formule) | Non |
 | Automatisations | Oui | Oui (selon formule) | Oui (avancees) | Oui |
 | Pages d'atterrissage | Oui (selon formule) | Oui | Oui | Oui |
 | Tunnels de vente / cours | Non | Non | A verifier | Oui |

@@ -18,12 +18,18 @@ faq:
   - q: "Does a VPN slow down the connection?"
     a: "There can be a slight drop in throughput, varying by the chosen server and its distance. In practice, picking a nearby server and a serious provider keeps the impact acceptable. Test before rolling out widely."
 sources:
-  - label: "NordVPN — official site"
-    url: "https://nordvpn.com/"
-  - label: "Surfshark — official site"
-    url: "https://surfshark.com/"
-  - label: "Proton VPN — official site"
-    url: "https://protonvpn.com/"
+  - label: "NordVPN — Threat Protection (feature)"
+    url: "https://nordvpn.com/features/threat-protection/"
+  - label: "NordVPN — No-logs policy and jurisdiction"
+    url: "https://nordvpn.com/features/no-log-vpn/"
+  - label: "Surfshark — Unlimited devices (support)"
+    url: "https://support.surfshark.com/hc/en-us/articles/360003069434-How-many-devices-can-I-use-with-Surfshark-simultaneously"
+  - label: "Surfshark — For teams"
+    url: "https://surfshark.com/for-teams/privacy-solution"
+  - label: "Proton VPN — Swiss-based"
+    url: "https://protonvpn.com/features/swiss-based"
+  - label: "Proton VPN — Pricing and free plan"
+    url: "https://protonvpn.com/pricing"
 related: []
 ---
 
@@ -57,7 +63,7 @@ A **VPN** (virtual private network) encrypts your staff's internet connection an
 | Criterion | NordVPN | Surfshark | Proton VPN |
 |---|---|---|---|
 | Devices / subscription | Several | Unlimited | Several |
-| Team / business plan | Yes (NordLayer) | To confirm | Yes (Proton for Business) |
+| Team / business plan | Yes (NordLayer) | Yes (Surfshark for Teams) | Yes (Proton for Business) |
 | No-logs policy | Yes (audited) | Yes (audited) | Yes (audited) |
 | Kill switch | Yes | Yes | Yes |
 | Tracker / ad blocking | Yes (Threat Protection) | Yes (CleanWeb) | Yes (NetShield) |
@@ -68,7 +74,7 @@ A **VPN** (virtual private network) encrypts your staff's internet connection an
 
 </div>
 
-> Public features, verified on 2 December 2026. "To confirm" = not publicly confirmed. For several seats, look at the "Business/Teams" plans; **pricing** changes, so confirm it on the official site.
+> Public features, verified on 2 December 2026 (see the sources at the bottom of the page). For several seats, look at the "Business/Teams" plans; **pricing** changes, so confirm it on the official site.
 
 ### NordVPN — the broad offer
 
