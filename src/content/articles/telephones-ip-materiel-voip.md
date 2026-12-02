@@ -21,6 +21,8 @@ sources:
     url: "https://www.yealink.com/"
   - label: "Grandstream — site officiel"
     url: "https://www.grandstream.com/"
+  - label: "Fanvil — site officiel"
+    url: "https://fanvil.com/"
 related:
   - "fournisseur-trunk-sip"
   - "meilleur-logiciel-voip-pme"

@@ -27,6 +27,8 @@ sources:
     url: "https://www.3cx.com/"
   - label: "Zoho Desk — official site"
     url: "https://www.zoho.com/desk/"
+  - label: "LiveAgent — official site"
+    url: "https://www.liveagent.com/"
 related: []
 ---
 
@@ -64,11 +66,13 @@ When customer-interaction volume grows, a simple phone system or shared inbox is
 
 > Public features, verified on 2 December 2026. "To confirm" = not publicly confirmed; "Via provider / Project-dependent" = BullTech integrates and runs it for you, so scope depends on the contract. **Pricing** is quoted directly by the vendor or provider.
 
-### Aheeva — the specialized solution
+The solutions presented do not all cover exactly the same functional scope. Aheeva specializes in contact centers, while 3CX, Zoho Desk and LiveAgent address different needs in business telephony and customer service management. BullTech operates as an integrator and service provider. Comparison criteria should therefore be interpreted according to your actual requirements.
+
+### Aheeva — a specialized contact-center vendor
 
 <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> is a vendor **specialized in the contact center**. Its platform covers the expected building blocks of a true contact center: **automatic call distribution (ACD)**, **interactive voice response (IVR)**, **computer-telephony integration (CTI)**, **omnichannel** support, **outbound dialing** and **reporting**. It deploys in the **cloud** (and hybrid cloud/on-premise depending on sources), with a **multilingual** interface — notably English, French, Spanish and Portuguese (the official site is in EN/FR/ES).
 
-For an SME or a center that wants a **dedicated** solution — not a generalist tool with voice bolted on — it is a serious first candidate to study.
+For an SME or a center that wants a **dedicated** solution — not a generalist tool with voice bolted on — it is a relevant option to compare with the others based on your channels, volumes and budget.
 
 ### BullTech — a provider that deploys for you
 
@@ -80,14 +84,14 @@ Not every organization wants to run its own platform: some prefer a **provider**
 
 ## How to decide
 
-- **A true contact center (volumes, omnichannel, outbound, steering)**: look first at a specialized solution like <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a>.
+- **A true contact center (volumes, omnichannel, outbound, steering)**: look at a specialized solution like <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a>.
 - **You prefer to outsource** integration and operations: a provider such as <a href="/go/bulltech/" rel="sponsored nofollow noopener" target="_blank">BullTech</a>.
 - **Small voice team**: 3CX.
 - **Support first**: Zoho Desk (if already on Zoho) or LiveAgent.
 
 <div class="reco">
-<strong>Our highlight.</strong> For a solution <strong>dedicated</strong> to the contact center (ACD, IVR, omnichannel, outbound), <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> is the first name to study. Request a demo and check the plan that fits your size.
-<div class="cta-row"><a class="btn" href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Discover Aheeva &rarr;</a></div>
+<strong>How to choose.</strong> If you want a platform <strong>dedicated</strong> to the contact center (ACD, IVR, omnichannel, outbound), <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> is a specialized vendor to compare; to outsource integration, consider a provider like <strong>BullTech</strong>; for a small voice team, <strong>3CX</strong>. Request a demo and compare the offer to your needs.
+<div class="cta-row"><a class="btn" href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">See Aheeva &rarr;</a></div>
 </div>
 
 Browse more in the <a href="/en/centres-contact/">Contact centers</a> section.
