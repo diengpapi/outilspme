@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Materiel et telephones IP">
+  <defs>
+    <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="24" fill="url(#gm)"/>
+  <circle cx="1050" cy="80" r="170" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1130" cy="330" r="95" fill="#ffffff" opacity="0.05"/>
+  <g transform="translate(445,95)" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="40" y="150" width="250" height="110" rx="18" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="22" y="104" width="210" height="42" rx="21" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="218" y="172" width="54" height="66" rx="8"/>
+    <circle cx="78" cy="182" r="7" fill="#ffffff" stroke="none"/>
+    <circle cx="118" cy="182" r="7" fill="#ffffff" stroke="none"/>
+    <circle cx="158" cy="182" r="7" fill="#ffffff" stroke="none"/>
+    <circle cx="78" cy="222" r="7" fill="#ffffff" stroke="none"/>
+    <circle cx="118" cy="222" r="7" fill="#ffffff" stroke="none"/>
+    <circle cx="158" cy="222" r="7" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-12-01
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/emailing.svg"
 faq:
   - q: "A quoi sert un logiciel d'e-mailing plutot qu'une messagerie classique ?"
     a: "Une messagerie classique envoie un e-mail a la fois et finit en spam si vous ecrivez a des centaines de contacts. Un logiciel d'e-mailing gere des listes, des modeles, l'envoi en masse conforme, les desinscriptions et des statistiques (ouvertures, clics). C'est indispensable des que vous communiquez a une base de contacts."

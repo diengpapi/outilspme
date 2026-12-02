@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/materiel.svg"
 faq:
   - q: "Do I need physical phones or is software enough?"
     a: "Both exist. An app on computer or mobile (softphone) is often enough and costs nothing in hardware. A desk IP phone is still appreciated at reception, a till, or for people who prefer a handset. Many teams mix softphones and a few physical phones."

@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/emailing.svg"
 faq:
   - q: "Why email software rather than a regular mailbox?"
     a: "A regular mailbox sends one email at a time and ends up in spam if you write to hundreds of contacts. Email software manages lists, templates, compliant bulk sending, unsubscribes and statistics (opens, clicks). It becomes essential as soon as you communicate with a contact base."

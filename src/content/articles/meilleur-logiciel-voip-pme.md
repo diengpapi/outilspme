@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-11-30
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/voip.svg"
 faq:
   - q: "La VoIP est-elle fiable avec une connexion africaine ?"
     a: "Oui, a condition de soigner le reseau. La VoIP demande une connexion stable avec une faible latence. En pratique, on prevoit une liaison de secours (second operateur ou 4G) et une priorisation de la voix sur le reseau local. Bien configuree, la qualite est au rendez-vous."

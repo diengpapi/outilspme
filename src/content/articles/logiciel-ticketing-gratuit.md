@@ -6,6 +6,7 @@ type: comparatif
 keyword: "logiciel de ticketing gratuit pour petite entreprise"
 intent: "commerciale"
 pubDate: 2026-11-30
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "Gratuit veut-il dire sans limite ?"
@@ -32,6 +33,22 @@ related:
 
 - **Le freemium.** Un editeur propose une formule gratuite, souvent limitee (nombre d'agents, canaux, fonctions), qui sert a vous faire tester puis evoluer vers du payant. Avantage : rien a heberger. Limite : vous dependez des conditions de l'editeur.
 - **L'open source.** Le logiciel est libre de licence : vous pouvez l'installer gratuitement. Mais vous assumez l'**hebergement, la maintenance, les sauvegardes et la securite**. « Gratuit » ne veut pas dire « sans effort » ni « sans cout » (serveur, temps).
+
+<div class="table-wrap">
+
+| Critere | Freemium (editeur) | Open source (auto-heberge) |
+|---|---|---|
+| Cout de licence | Gratuit (formule limitee) | Gratuit |
+| Hebergement | Inclus (cloud editeur) | A votre charge (serveur) |
+| Maintenance / sauvegardes | Gerees par l'editeur | A votre charge |
+| Mise en place | Immediate | Technique |
+| Limites frequentes | Agents, canaux, fonctions | Temps et competences serveur |
+| Evolution | Vers une formule payante | Selon vos ressources |
+| Pour qui | Demarrer vite sans infra | Equipes avec competences serveur |
+
+</div>
+
+> Reperes a jour au 2 decembre 2026. Les limites exactes des offres gratuites changent souvent : verifiez-les sur le site officiel au moment de tester.
 
 ## Ce que permettent generalement les offres gratuites
 

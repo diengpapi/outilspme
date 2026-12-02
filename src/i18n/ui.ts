@@ -41,7 +41,7 @@ const fr: Dict = {
   'footer.author': "L'auteur",
   'author.crumb': 'Auteur',
   'transparency.exahtech':
-    "Transparence : l'editeur de ce site est lie a ExahTech (Aheeva et BullTech). Cette presentation s'appuie uniquement sur des informations publiques, sans note inventee.",
+    "Transparence : cette presentation s'appuie uniquement sur des informations publiques (sites officiels, documentation), sans note, avis ni temoignage inventes. Verifiez toujours les details a jour aupres de l'editeur.",
 };
 
 const en: Dict = {
@@ -79,7 +79,7 @@ const en: Dict = {
   'footer.author': 'The author',
   'author.crumb': 'Author',
   'transparency.exahtech':
-    "Transparency: this site's publisher is connected to ExahTech (Aheeva and BullTech). This presentation relies only on public information, with no invented ratings.",
+    "Transparency: this presentation relies only on public information (official sites, documentation), with no invented ratings, reviews or testimonials. Always check up-to-date details with the vendor.",
 };
 
 const DICTS: Record<Locale, Dict> = { fr, en };

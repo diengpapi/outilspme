@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-12-01
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/securite-vpn.svg"
 faq:
   - q: "A quoi sert un VPN dans une PME ?"
     a: "Un VPN chiffre la connexion internet et masque l'adresse IP. En entreprise, il protege surtout les echanges sur les reseaux Wi-Fi publics (hotels, aeroports, cafes) et permet d'acceder a distance a des ressources en securite. C'est une brique de protection, pas une solution de securite complete a elle seule."

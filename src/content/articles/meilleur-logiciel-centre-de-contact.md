@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-12-01
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/centres-contact.svg"
 exahtechDisclosure: true
 faq:
   - q: "Quelle difference entre un centre d'appel et un centre de contact ?"

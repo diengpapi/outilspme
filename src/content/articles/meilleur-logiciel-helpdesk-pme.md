@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-11-30
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/helpdesk.svg"
 faq:
   - q: "Un logiciel de helpdesk est-il utile pour une petite equipe ?"
     a: "Oui. Des qu'une entreprise recoit des demandes clients par plusieurs canaux (e-mail, telephone, reseaux sociaux), un helpdesk centralise ces messages en tickets, evite les oublis et garde une trace des echanges. Meme une equipe de deux ou trois personnes y gagne en organisation."

@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/helpdesk.svg"
 faq:
   - q: "Is helpdesk software worth it for a small team?"
     a: "Yes. As soon as a business receives customer requests across several channels (email, phone, social), a helpdesk centralizes them into tickets, avoids things slipping through the cracks and keeps a record of exchanges. Even a two- or three-person team benefits."

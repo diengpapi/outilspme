@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-12-01
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/crm.svg"
 faq:
   - q: "Qu'est-ce qu'un CRM, concretement ?"
     a: "Un CRM (gestion de la relation client) centralise vos contacts, vos echanges et vos opportunites de vente. Au lieu d'informations eparpillees dans des telephones et des carnets, tout le monde voit l'historique d'un client et les prochaines actions a mener."

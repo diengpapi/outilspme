@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/mots-de-passe.svg"
 faq:
   - q: "Is it really safer to keep all passwords in one place?"
     a: "Yes, because the alternative (reusing the same password everywhere or noting them in a file) is far riskier. A serious manager encrypts the vault and you only remember one master password, ideally protected by two-factor authentication."

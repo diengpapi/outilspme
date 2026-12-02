@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-11-30
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/hebergement.svg"
 faq:
   - q: "Faut-il un hebergeur avec un datacenter en Afrique ?"
     a: "Ce n'est pas obligatoire. Ce qui compte, c'est la latence ressentie par vos visiteurs et un reseau de diffusion (CDN) efficace. Pour l'Afrique de l'Ouest, un datacenter europeen bien connecte, couple a un CDN, donne souvent d'excellents resultats. Verifiez les emplacements proposes sur le site de l'hebergeur."

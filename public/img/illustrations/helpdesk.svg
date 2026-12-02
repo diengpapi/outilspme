@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Logiciel de helpdesk">
+  <defs>
+    <linearGradient id="ghd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="24" fill="url(#ghd)"/>
+  <circle cx="1050" cy="80" r="170" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1130" cy="330" r="95" fill="#ffffff" opacity="0.05"/>
+  <g transform="translate(430,95)" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="230" height="140" rx="22" fill="#ffffff" fill-opacity="0.12"/>
+    <polyline points="55,140 55,185 100,140"/>
+    <line x1="45" y1="55" x2="185" y2="55"/>
+    <line x1="45" y1="92" x2="150" y2="92"/>
+    <rect x="150" y="110" width="190" height="120" rx="20" fill="#ffffff" fill-opacity="0.12"/>
+    <polyline points="300,230 300,270 255,230"/>
+    <line x1="185" y1="152" x2="305" y2="152"/>
+    <line x1="185" y1="188" x2="280" y2="188"/>
+  </g>
+</svg>

@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/trunk-sip.svg"
 faq:
   - q: "What is a SIP trunk, in simple terms?"
     a: "It's the link that connects your phone system (on-premise or cloud) to the telephone network over the internet. Instead of physical lines, you route calls through a SIP trunk provider. It lets you have numbers, make and receive calls, and often pay as you go."

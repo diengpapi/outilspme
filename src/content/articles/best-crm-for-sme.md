@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/crm.svg"
 faq:
   - q: "What is a CRM, concretely?"
     a: "A CRM (customer relationship management) centralizes your contacts, exchanges and sales opportunities. Instead of information scattered across phones and notebooks, everyone sees a customer's history and the next actions to take."

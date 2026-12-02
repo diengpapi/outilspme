@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/securite-vpn.svg"
 faq:
   - q: "What is a VPN for in an SME?"
     a: "A VPN encrypts the internet connection and hides the IP address. In business, it mainly protects exchanges on public Wi-Fi (hotels, airports, cafes) and enables secure remote access to resources. It is one security building block, not a complete solution on its own."

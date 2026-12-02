@@ -40,8 +40,10 @@ const articles = defineCollection({
     reviewStatus: z.enum(['teste', 'analyse', 'non-verifie']).default('analyse'),
     // Date de derniere verification des informations (sinon on utilise updatedDate ou pubDate).
     verifiedDate: z.coerce.date().optional(),
-    // Affiche une mention de transparence sur le lien editeur <-> ExahTech (Aheeva / BullTech).
+    // Affiche une mention de transparence (methode : informations publiques, sans note inventee).
     exahtechDisclosure: z.boolean().default(false),
+    // Illustration d'en-tete optionnelle (chemin public, ex. /img/illustrations/helpdesk.svg).
+    image: z.string().optional(),
   }),
 });
 

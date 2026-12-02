@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-12-01
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/trunk-sip.svg"
 faq:
   - q: "C'est quoi un trunk SIP, en termes simples ?"
     a: "C'est le lien qui connecte votre standard telephonique (sur site ou dans le cloud) au reseau telephonique, via internet. Au lieu de lignes physiques, vous passez vos appels par un fournisseur de trunk SIP. Cela permet d'avoir des numeros, de passer et recevoir des appels, et de payer souvent a l'usage."

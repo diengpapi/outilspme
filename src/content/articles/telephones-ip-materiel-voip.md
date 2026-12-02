@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-12-01
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/materiel.svg"
 faq:
   - q: "Faut-il des telephones physiques ou un logiciel suffit-il ?"
     a: "Les deux coexistent. Une application sur ordinateur ou mobile (softphone) suffit souvent et ne coute rien en materiel. Un telephone IP de bureau reste apprecie a l'accueil, en caisse ou pour les postes qui preferent un combine. Beaucoup d'equipes melangent softphones et quelques postes physiques."

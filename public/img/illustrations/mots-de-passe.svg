@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Gestionnaire de mots de passe">
+  <defs>
+    <linearGradient id="gmp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="24" fill="url(#gmp)"/>
+  <circle cx="1050" cy="80" r="170" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1130" cy="330" r="95" fill="#ffffff" opacity="0.05"/>
+  <g transform="translate(480,80)" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="40" y="130" width="200" height="150" rx="22" fill="#ffffff" fill-opacity="0.12"/>
+    <path d="M78 130 V95 a62 62 0 0 1 124 0 V130"/>
+    <circle cx="140" cy="188" r="18" fill="#ffffff" stroke="none"/>
+    <line x1="140" y1="200" x2="140" y2="238"/>
+  </g>
+</svg>

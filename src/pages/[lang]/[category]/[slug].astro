@@ -115,6 +115,12 @@ if (data.faq.length > 0) {
         <p class="transparency">{t(lang, 'transparency.exahtech')}</p>
       )}
 
+      {data.image && (
+        <figure class="article-hero">
+          <img src={data.image} alt={data.title} width="1200" height="420" loading="eager" decoding="async" />
+        </figure>
+      )}
+
       <div class="article-body">
         <Content />
       </div>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Securite et VPN">
+  <defs>
+    <linearGradient id="gs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="24" fill="url(#gs)"/>
+  <circle cx="1050" cy="80" r="170" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1130" cy="330" r="95" fill="#ffffff" opacity="0.05"/>
+  <g transform="translate(490,70)" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 20 L220 62 V175 Q220 262 110 300 Q0 262 0 175 V62 Z" fill="#ffffff" fill-opacity="0.12"/>
+    <polyline points="58,165 98,205 168,120"/>
+  </g>
+</svg>

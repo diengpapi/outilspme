@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/hebergement.svg"
 faq:
   - q: "Do I need a host with a data center in Africa?"
     a: "Not necessarily. What matters is the latency your visitors feel and an efficient content delivery network (CDN). For Africa, a well-connected European data center paired with a CDN often gives excellent results. Check the locations offered by the host."

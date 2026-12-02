@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/voip.svg"
 faq:
   - q: "Is VoIP reliable on an African connection?"
     a: "Yes, provided you take care of the network. VoIP needs a stable connection with low latency. In practice, plan a backup link (second operator or 4G) and prioritize voice on your local network. Well configured, quality is there."

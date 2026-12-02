@@ -7,6 +7,7 @@ type: comparatif
 keyword: "free ticketing software for small business"
 intent: "commerciale"
 pubDate: 2026-12-02
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "Does free mean unlimited?"
@@ -31,6 +32,22 @@ related: []
 
 - **Freemium.** A vendor offers a free plan, often limited (agents, channels, features), meant to let you test then move to paid. Upside: nothing to host. Limit: you depend on the vendor's terms.
 - **Open source.** The software is license-free: you can install it for free. But you handle **hosting, maintenance, backups and security**. "Free" doesn't mean "effortless" or "costless" (server, time).
+
+<div class="table-wrap">
+
+| Criterion | Freemium (vendor) | Open source (self-hosted) |
+|---|---|---|
+| License cost | Free (limited plan) | Free |
+| Hosting | Included (vendor cloud) | On you (server) |
+| Maintenance / backups | Handled by the vendor | On you |
+| Setup | Immediate | Technical |
+| Common limits | Agents, channels, features | Time and server skills |
+| Growth | Toward a paid plan | Depends on your resources |
+| For whom | Start fast, no infra | Teams with server skills |
+
+</div>
+
+> Reference points current as of 2 December 2026. Exact free-plan limits change often: check them on the official site when you test.
 
 ## What free plans usually allow
 

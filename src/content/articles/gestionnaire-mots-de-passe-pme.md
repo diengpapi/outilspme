@@ -8,6 +8,7 @@ intent: "commerciale"
 pubDate: 2026-12-01
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/mots-de-passe.svg"
 faq:
   - q: "Est-ce vraiment plus sur de regrouper tous ses mots de passe au meme endroit ?"
     a: "Oui, car l'alternative (reutiliser le meme mot de passe partout ou les noter dans un fichier) est bien plus risquee. Un gestionnaire serieux chiffre le coffre et vous n'avez qu'un seul mot de passe maitre a retenir, protege idealement par une double authentification."

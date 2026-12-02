@@ -9,6 +9,7 @@ intent: "commerciale"
 pubDate: 2026-12-02
 verifiedDate: 2026-12-02
 hasAffiliate: true
+image: "/img/illustrations/centres-contact.svg"
 exahtechDisclosure: true
 faq:
   - q: "What's the difference between a call center and a contact center?"
