@@ -6,8 +6,8 @@ import { t } from '../i18n/ui';
 import LanguageSelector from './LanguageSelector.astro';
 import BrandMark from './BrandMark.astro';
 
-interface Props { lang: Locale; alternates?: Locale[]; }
-const { lang, alternates = [lang] } = Astro.props;
+interface Props { lang: Locale; alternates?: Locale[]; altUrls?: Partial<Record<Locale, string>>; }
+const { lang, alternates = [lang], altUrls = {} } = Astro.props;
 ---
 <header class="site-header">
   <div class="container">
@@ -23,6 +23,6 @@ const { lang, alternates = [lang] } = Astro.props;
         <li><a href={localizePath('/a-propos/', lang)}>{t(lang, 'nav.about')}</a></li>
       </ul>
     </nav>
-    <LanguageSelector lang={lang} alternates={alternates} />
+    <LanguageSelector lang={lang} alternates={alternates} altUrls={altUrls} />
   </div>
 </header>

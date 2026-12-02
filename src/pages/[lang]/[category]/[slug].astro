@@ -7,6 +7,7 @@ import { CATEGORIES, SITE, AUTHOR } from '../../../consts';
 import { ENABLED_LOCALES, type Locale } from '../../../i18n/config';
 import { localizePath } from '../../../i18n/utils';
 import { t } from '../../../i18n/ui';
+import { counterpartSlug } from '../../../i18n/article-pairs';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => !data.draft);
@@ -29,6 +30,17 @@ const { data } = entry;
 const { Content } = await render(entry);
 const info = CATEGORIES[data.category];
 const url = new URL(localizePath(`/${data.category}/${entry.id}/`, lang), SITE.url).href;
+
+// hreflang + selecteur de langue : URL absolue de l'article equivalent dans l'autre langue.
+// Les paires FR/EN sont de meme categorie (voir src/i18n/article-pairs.ts).
+const otherLang: Locale = lang === 'fr' ? 'en' : 'fr';
+const otherId = counterpartSlug(lang, entry.id);
+const otherUrl = otherId
+  ? new URL(localizePath(`/${data.category}/${otherId}/`, otherLang), SITE.url).href
+  : null;
+const alternateUrls: Partial<Record<Locale, string>> | undefined = otherUrl
+  ? (lang === 'fr' ? { fr: url, en: otherUrl } : { fr: otherUrl, en: url })
+  : undefined;
 
 const related = data.related
   .map((id: string) => byId.get(id))
@@ -88,6 +100,7 @@ if (data.faq.length > 0) {
   schemas={schemas}
   publishedTime={data.pubDate.toISOString()}
   modifiedTime={(data.updatedDate ?? data.pubDate).toISOString()}
+  alternateUrls={alternateUrls}
 >
   <Breadcrumb
     lang={lang}

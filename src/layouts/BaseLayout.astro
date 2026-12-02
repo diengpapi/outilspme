@@ -18,7 +18,11 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   // Langues ou CETTE page existe (pour hreflang + selecteur). Defaut : la langue courante seule.
+  // Utilise pour les pages au MEME slug entre langues (accueil, categories).
   alternateLocales?: Locale[];
+  // URL absolues explicites par langue, pour les pages aux slugs DIFFERENTS (articles FR/EN).
+  // Si fourni, prime sur alternateLocales pour le hreflang ET le selecteur de langue.
+  alternateUrls?: Partial<Record<Locale, string>>;
 }
 
 const {
@@ -32,6 +36,7 @@ const {
   publishedTime,
   modifiedTime,
   alternateLocales = [lang],
+  alternateUrls,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -40,15 +45,37 @@ const ogImage = new URL('/og.jpg', SITE.url).href;
 
 // Chemin applicatif (sans prefixe de langue) pour generer les alternates.
 const appPath = unlocalizePath(Astro.url.pathname, lang);
-// On n'emet un hreflang que pour les langues ou la page existe reellement.
-const altLocales = alternateLocales.filter((l) => enabledLocales().includes(l));
-const alternates = altLocales.map((loc) => ({
-  hreflang: LOCALE_HREFLANG[loc],
-  href: new URL(localizePath(appPath, loc), SITE.url).href,
-}));
-const xDefault = altLocales.includes(DEFAULT_LOCALE)
-  ? new URL(localizePath(appPath, DEFAULT_LOCALE), SITE.url).href
-  : canonical;
+
+// Deux modes de calcul des alternates (hreflang + selecteur) :
+//  - alternateUrls fourni : slugs differents entre langues (articles FR/EN) -> URL explicites.
+//  - sinon : meme slug entre langues (accueil, categories) -> derive via localizePath.
+const hasExplicitAlternates = !!(alternateUrls && Object.keys(alternateUrls).length > 0);
+
+let alternates: { hreflang: string; href: string }[];
+let xDefaultHref: string | null;
+let selectorLocales: Locale[];
+let selectorHrefs: Partial<Record<Locale, string>>;
+
+if (hasExplicitAlternates) {
+  const entries = (Object.entries(alternateUrls!) as [Locale, string][]).filter((e) =>
+    enabledLocales().includes(e[0])
+  );
+  alternates = entries.map(([loc, href]) => ({ hreflang: LOCALE_HREFLANG[loc], href }));
+  xDefaultHref =
+    entries.length > 1 && alternateUrls![DEFAULT_LOCALE] ? alternateUrls![DEFAULT_LOCALE]! : null;
+  selectorLocales = entries.map(([loc]) => loc);
+  selectorHrefs = alternateUrls!;
+} else {
+  const altLocales = alternateLocales.filter((l) => enabledLocales().includes(l));
+  alternates = altLocales.map((loc) => ({
+    hreflang: LOCALE_HREFLANG[loc],
+    href: new URL(localizePath(appPath, loc), SITE.url).href,
+  }));
+  xDefaultHref =
+    altLocales.length > 1 ? new URL(localizePath(appPath, DEFAULT_LOCALE), SITE.url).href : null;
+  selectorLocales = altLocales;
+  selectorHrefs = {};
+}
 const skipText = lang === 'en' ? 'Skip to content' : 'Aller au contenu';
 ---
 
@@ -68,7 +95,7 @@ const skipText = lang === 'en' ? 'Skip to content' : 'Aller au contenu';
     {alternates.map((a) => (
       <link rel="alternate" hreflang={a.hreflang} href={a.href} />
     ))}
-    {altLocales.length > 1 && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+    {xDefaultHref && <link rel="alternate" hreflang="x-default" href={xDefaultHref} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />
@@ -106,7 +133,7 @@ const skipText = lang === 'en' ? 'Skip to content' : 'Aller au contenu';
   </head>
   <body>
     <a href="#main" class="skip-link">{skipText}</a>
-    <Header lang={lang} alternates={altLocales} />
+    <Header lang={lang} alternates={selectorLocales} altUrls={selectorHrefs} />
     <main id="main">
       {affiliate && (
         <div class="container">
