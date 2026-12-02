@@ -7,6 +7,7 @@ type: comparatif
 keyword: "best VPN for business"
 intent: "commerciale"
 pubDate: 2026-12-02
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "What is a VPN for in an SME?"
@@ -52,13 +53,21 @@ A **VPN** (virtual private network) encrypts your staff's internet connection an
 
 <div class="table-wrap">
 
-| VPN | Key idea |
-|---|---|
-| NordVPN | Broad offer, polished apps, extra protection features |
-| Surfshark | Connections on a high number of devices per account |
-| Proton VPN | Privacy focus (Switzerland), with a free plan available |
+| Criterion | NordVPN | Surfshark | Proton VPN |
+|---|---|---|---|
+| Devices / subscription | Several | Unlimited | Several |
+| Team / business plan | Yes (NordLayer) | To confirm | Yes (Proton for Business) |
+| No-logs policy | Yes (audited) | Yes (audited) | Yes (audited) |
+| Kill switch | Yes | Yes | Yes |
+| Tracker / ad blocking | Yes (Threat Protection) | Yes (CleanWeb) | Yes (NetShield) |
+| Free plan | No | No | Yes (free tier) |
+| Jurisdiction | Panama | Netherlands | Switzerland |
+| Apps | Desktop + mobile | Desktop + mobile | Desktop + mobile |
+| Entry pricing | See official site | See official site | See official site |
 
 </div>
+
+> Public features, verified on 2 December 2026. "To confirm" = not publicly confirmed. For several seats, look at the "Business/Teams" plans; **pricing** changes, so confirm it on the official site.
 
 ### NordVPN — the broad offer
 

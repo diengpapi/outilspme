@@ -7,6 +7,7 @@ type: comparatif
 keyword: "best email marketing software for SMEs"
 intent: "commerciale"
 pubDate: 2026-12-02
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "Why email software rather than a regular mailbox?"
@@ -45,14 +46,21 @@ Email remains one of the most profitable channels for an SME: you own it (unlike
 
 <div class="table-wrap">
 
-| Tool | Key idea | For whom |
-|---|---|---|
-| Brevo | Marketing platform (email + SMS), French origin | SMEs wanting email and SMS in one place |
-| MailerLite | Simplicity and a clean editor | Starting a newsletter properly |
-| GetResponse | Marketing suite (automation, landing pages) | Going beyond simple email |
-| Systeme.io | French all-in-one (email, funnels, courses) | Selling online without many tools |
+| Criterion | Brevo | MailerLite | GetResponse | Systeme.io |
+|---|---|---|---|---|
+| Type | Email + SMS | Simple emailing | Marketing suite | All-in-one |
+| Email / newsletters | Yes | Yes | Yes | Yes |
+| SMS | Yes | No | To confirm | No |
+| Automation | Yes | Yes (plan-dependent) | Yes (advanced) | Yes |
+| Landing pages | Yes (plan-dependent) | Yes | Yes | Yes |
+| Sales funnels / courses | No | No | To confirm | Yes |
+| Light CRM | Yes | To confirm | Yes | Yes |
+| Free plan | Yes (see limits) | Yes (see limits) | Yes (see limits) | Yes (see limits) |
+| Entry pricing | See official site | See official site | See official site | See official site |
 
 </div>
+
+> Public features, verified on 2 December 2026. "To confirm" = not publicly confirmed. Free plans have **limits** (contacts, sends) and **pricing** changes: confirm on the official site.
 
 ### Brevo — email and SMS
 
