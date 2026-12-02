@@ -6,9 +6,8 @@ type L = Record<Locale, string>;
 export const SITE = {
   name: 'OutilsPME',
   // IMPORTANT : doit correspondre a `site` dans astro.config.mjs.
-  // Adresse actuelle (Cloudflare Pages). A remplacer par le vrai domaine le jour de l'achat
-  // (ici + astro.config.mjs + public/robots.txt).
-  url: 'https://outilspme.pages.dev',
+  // Domaine de production (aussi present dans astro.config.mjs et public/robots.txt).
+  url: 'https://www.outilspme.net',
   author: 'Papi',
   email: 'contact@outilspme.net', // a adapter
 };
