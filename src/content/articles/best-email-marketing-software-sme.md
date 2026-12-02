@@ -65,7 +65,7 @@ Email remains one of the most profitable channels for an SME: you own it (unlike
 
 ### Brevo — email and SMS
 
-<a href="/go/brevo/" rel="sponsored nofollow noopener" target="_blank">Brevo</a> (formerly Sendinblue) combines email and SMS. Useful if you want to centralize several channels.
+<a href="/go/brevo/" rel="sponsored nofollow noopener" target="_blank">Brevo</a> (formerly Sendinblue) combines email and SMS. Useful if you want to centralize several channels. It also manages your contacts; for a dedicated tool, see our <a href="/en/marketing/best-crm-for-sme/">CRM comparison for SMEs</a>.
 
 ### MailerLite — simplicity
 

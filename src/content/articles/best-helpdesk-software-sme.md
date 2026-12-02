@@ -86,10 +86,10 @@ This article explains **how to choose**, then compares three well-known tools â€
 
 ## How to decide
 
-- **Starting out on a tight budget?** Test the free plan of two candidates on a real case for a week.
+- **Starting out on a tight budget?** Test the <a href="/en/helpdesk/free-ticketing-software/">free plan</a> of two candidates on a real case for a week.
 - **Mostly phone calls?** Look closely at LiveAgent's call-center approach.
 - **Already on Zoho?** Zoho Desk reduces friction.
-- **Want a broad ecosystem and a gentle start?** Freshdesk is a good base.
+- **Want a broad ecosystem and a gentle start?** Freshdesk is a good base; to tell them apart, see <a href="/en/helpdesk/freshdesk-vs-zoho-desk-vs-liveagent-en/">Freshdesk vs Zoho Desk vs LiveAgent</a>.
 
 <div class="reco">
 <strong>Our tip to start.</strong> If you handle several channels (email, chat, phone), <a href="/go/liveagent/" rel="sponsored nofollow noopener" target="_blank">LiveAgent</a> unifies them; if you already use Zoho, go with Zoho Desk. Either way, test a trial on a real case first.

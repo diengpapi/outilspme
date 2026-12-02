@@ -87,10 +87,10 @@ Cet article explique **comment choisir**, puis compare trois solutions connues â
 
 ## Comment decider en pratique
 
-- **Vous debutez et le budget est serre ?** Testez l'offre gratuite de deux candidats sur un cas reel pendant une semaine.
+- **Vous debutez et le budget est serre ?** Testez l'<a href="/fr/helpdesk/logiciel-ticketing-gratuit/">offre gratuite</a> de deux candidats sur un cas reel pendant une semaine.
 - **Vous gerez surtout des appels ?** Regardez de pres l'approche centre d'appel de LiveAgent.
 - **Vous etes deja chez Zoho ?** Zoho Desk limite les frictions.
-- **Vous voulez un ecosysteme large et une prise en main douce ?** Freshdesk est un bon point de depart.
+- **Vous voulez un ecosysteme large et une prise en main douce ?** Freshdesk est un bon point de depart ; pour les departager, voir <a href="/fr/helpdesk/freshdesk-vs-zoho-desk-vs-liveagent/">Freshdesk vs Zoho Desk vs LiveAgent</a>.
 
 Quel que soit votre choix, commencez petit, mesurez le temps de reponse, puis faites evoluer la formule quand le volume le justifie.
 

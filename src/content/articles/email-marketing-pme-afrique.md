@@ -57,6 +57,6 @@ Ces principes protegent votre reputation d'expediteur **et** la confiance de vos
 
 1. Choisissez un outil (voir <a href="/fr/marketing/meilleur-logiciel-emailing-pme/">le comparatif des logiciels d'e-mailing</a>).
 2. Lancez une newsletter simple et reguliere (voir <a href="/fr/marketing/creer-newsletter-professionnelle/">creer une newsletter professionnelle</a>).
-3. Mesurez, ajustez, et faites grandir votre liste de maniere honnete.
+3. Mesurez, ajustez, et faites grandir votre liste de maniere honnete ; pour en faire un vrai suivi commercial, appuyez-vous sur un <a href="/fr/marketing/meilleur-crm-pme/">CRM adapte aux PME</a>.
 
 L'e-mail n'a rien d'un canal du passe : bien utilise, c'est un actif durable pour votre PME.

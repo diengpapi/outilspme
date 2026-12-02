@@ -67,7 +67,7 @@ L'e-mail reste l'un des canaux les plus rentables pour une PME : il vous apparti
 
 ### Brevo — e-mail et SMS, en francais
 
-<a href="/go/brevo/" rel="sponsored nofollow noopener" target="_blank">Brevo</a> (anciennement Sendinblue) est une plateforme d'origine francaise qui combine e-mail et SMS. Interessant si vous voulez centraliser plusieurs canaux et travailler en francais.
+<a href="/go/brevo/" rel="sponsored nofollow noopener" target="_blank">Brevo</a> (anciennement Sendinblue) est une plateforme d'origine francaise qui combine e-mail et SMS. Interessant si vous voulez centraliser plusieurs canaux et travailler en francais. Brevo gere aussi vos contacts ; pour un outil dedie, voir notre <a href="/fr/marketing/meilleur-crm-pme/">comparatif CRM pour PME</a>.
 
 ### MailerLite — la simplicite
 

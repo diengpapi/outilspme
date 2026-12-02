@@ -56,6 +56,6 @@ These principles protect your sender reputation **and** your customers' trust.
 
 1. Choose a tool (see our <a href="/en/marketing/best-email-marketing-software-sme/">email software comparison</a>).
 2. Launch a simple, regular newsletter (see <a href="/en/marketing/create-professional-newsletter/">how to create a professional newsletter</a>).
-3. Measure, adjust, and grow your list honestly.
+3. Measure, adjust, and grow your list honestly; to turn it into real sales follow-up, lean on a <a href="/en/marketing/best-crm-for-sme/">CRM built for SMEs</a>.
 
 Email is no relic: used well, it's a lasting asset for your SME.

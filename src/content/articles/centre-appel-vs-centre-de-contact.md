@@ -64,7 +64,7 @@ La difference de fond, c'est l'**omnicanal** : un client qui a ecrit par e-mail,
 - **Faibles volumes, surtout de la voix** : un standard evolue ou un <a href="/fr/telephonie/logiciel-centre-appel-pme/">logiciel de centre d'appel</a> suffit souvent.
 - **Volumes en hausse, plusieurs canaux, besoin de pilotage** : passez a une solution de **centre de contact**.
 
-Pour comparer des solutions concretes (dont <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a>, specialisee centre de contact), voir notre <a href="/fr/centres-contact/meilleur-logiciel-centre-de-contact/">comparatif des logiciels de centre de contact</a>.
+Pour comparer des solutions concretes (dont <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a>, specialisee centre de contact — voir sa <a href="/fr/centres-contact/aheeva-solution-centre-de-contact/">fiche detaillee</a>), voir notre <a href="/fr/centres-contact/meilleur-logiciel-centre-de-contact/">comparatif des logiciels de centre de contact</a>.
 
 ## En resume
 

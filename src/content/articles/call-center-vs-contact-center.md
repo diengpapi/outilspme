@@ -63,7 +63,7 @@ The fundamental difference is **omnichannel**: a customer who wrote by email, th
 - **Low volumes, mostly voice**: an advanced phone system often suffices.
 - **Rising volumes, several channels, a need for steering**: move to a **contact center** solution.
 
-To compare concrete solutions (including <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a>, specialized in contact centers), see our <a href="/en/centres-contact/best-contact-center-software/">best contact center software</a>.
+To compare concrete solutions (including <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a>, specialized in contact centers — see its <a href="/en/centres-contact/aheeva-contact-center-solution/">dedicated page</a>), see our <a href="/en/centres-contact/best-contact-center-software/">best contact center software</a>.
 
 ## In short
 

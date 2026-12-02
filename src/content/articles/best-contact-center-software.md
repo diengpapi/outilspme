@@ -72,7 +72,7 @@ The solutions presented do not all cover exactly the same functional scope. Ahee
 
 <a href="/go/aheeva/" rel="sponsored nofollow noopener" target="_blank">Aheeva</a> is a vendor **specialized in the contact center**. Its platform covers the expected building blocks of a true contact center: **automatic call distribution (ACD)**, **interactive voice response (IVR)**, **computer-telephony integration (CTI)**, **omnichannel** support, **outbound dialing** and **reporting**. It deploys in the **cloud (SaaS)**, with an agent interface available in **several languages** (confirm the exact languages with the vendor).
 
-For an SME or a center that wants a **dedicated** solution — not a generalist tool with voice bolted on — it is a relevant option to compare with the others based on your channels, volumes and budget.
+For an SME or a center that wants a **dedicated** solution — not a generalist tool with voice bolted on — it is a relevant option to compare with the others based on your channels, volumes and budget. We cover its features in detail on our dedicated page: <a href="/en/centres-contact/aheeva-contact-center-solution/">Aheeva contact center solution</a>.
 
 ### BullTech — a provider that deploys for you
 
