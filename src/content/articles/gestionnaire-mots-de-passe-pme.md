@@ -6,6 +6,7 @@ type: comparatif
 keyword: "gestionnaire de mots de passe pour PME"
 intent: "commerciale"
 pubDate: 2026-12-01
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "Est-ce vraiment plus sur de regrouper tous ses mots de passe au meme endroit ?"
@@ -50,13 +51,20 @@ Les mots de passe faibles ou reutilises sont l'une des premieres causes de pirat
 
 <div class="table-wrap">
 
-| Outil | Idee forte |
-|---|---|
-| Bitwarden | Open source, offre gratuite pour l'usage individuel |
-| NordPass | Interface simple, meme groupe que NordVPN |
-| 1Password | Reference etablie, fonctions d'equipe matures |
+| Critere | Bitwarden | NordPass | 1Password |
+|---|---|---|---|
+| Modele | Open source | Proprietaire (groupe Nord) | Proprietaire |
+| Chiffrement « zero connaissance » | Oui | Oui | Oui |
+| Double authentification (2FA) | Oui | Oui | Oui |
+| Apps + extensions navigateur | Oui (multiplateforme) | Oui (multiplateforme) | Oui (multiplateforme) |
+| Partage en equipe | Oui (offre Business/Teams) | Oui (offre Business/Teams) | Oui (offre Business/Teams) |
+| Administration / retrait d'acces | Oui (offre equipe) | Oui (offre equipe) | Oui (offre equipe) |
+| Offre gratuite | Oui (usage individuel) | Oui (limitee) | Non (essai seulement) |
+| Tarif d'entree | Voir page officielle | Voir page officielle | Voir page officielle |
 
 </div>
+
+> Caracteristiques publiques, verifiees le 2 decembre 2026. Les fonctions d'equipe (partage, administration) sont dans les offres payantes « Business/Teams » : confirmez le perimetre et les **tarifs** sur le site officiel.
 
 ### Bitwarden — l'open source accessible
 

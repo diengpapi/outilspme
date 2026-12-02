@@ -7,6 +7,7 @@ type: comparatif
 keyword: "password manager for SMEs"
 intent: "commerciale"
 pubDate: 2026-12-02
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "Is it really safer to keep all passwords in one place?"
@@ -49,13 +50,20 @@ Weak or reused passwords are one of the top causes of business hacks. A **passwo
 
 <div class="table-wrap">
 
-| Tool | Key idea |
-|---|---|
-| Bitwarden | Open source, free plan for individual use |
-| NordPass | Simple interface, same group as NordVPN |
-| 1Password | Established reference, mature team features |
+| Criterion | Bitwarden | NordPass | 1Password |
+|---|---|---|---|
+| Model | Open source | Proprietary (Nord group) | Proprietary |
+| Zero-knowledge encryption | Yes | Yes | Yes |
+| Two-factor authentication (2FA) | Yes | Yes | Yes |
+| Apps + browser extensions | Yes (cross-platform) | Yes (cross-platform) | Yes (cross-platform) |
+| Team sharing | Yes (Business/Teams plan) | Yes (Business/Teams plan) | Yes (Business/Teams plan) |
+| Admin / access removal | Yes (team plan) | Yes (team plan) | Yes (team plan) |
+| Free plan | Yes (individual use) | Yes (limited) | No (trial only) |
+| Entry pricing | See official site | See official site | See official site |
 
 </div>
+
+> Public features, verified on 2 December 2026. Team features (sharing, administration) are in the paid "Business/Teams" plans: confirm the scope and **pricing** on the official site.
 
 ### Bitwarden — accessible open source
 

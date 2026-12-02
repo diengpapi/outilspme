@@ -7,6 +7,7 @@ type: comparatif
 keyword: "best CRM for SMEs"
 intent: "commerciale"
 pubDate: 2026-12-02
+verifiedDate: 2026-12-02
 hasAffiliate: true
 faq:
   - q: "What is a CRM, concretely?"
@@ -48,13 +49,21 @@ As contacts multiply, opportunities end up getting lost: a quote not followed up
 
 <div class="table-wrap">
 
-| Approach | Example | For whom |
-|---|---|---|
-| CRM of a full suite | <a href="/go/zoho-crm/" rel="sponsored nofollow noopener" target="_blank">Zoho CRM</a> | SMEs wanting an integrated ecosystem |
-| CRM tied to a marketing platform | <a href="/go/brevo/" rel="sponsored nofollow noopener" target="_blank">Brevo</a> | Linking contacts and email/SMS campaigns |
-| Free option to start | Market free plans | Test the idea without budget |
+| Criterion | Zoho CRM | Brevo | Market free option |
+|---|---|---|---|
+| Approach | CRM of a full suite | CRM tied to a marketing platform | Entry / free CRM |
+| Contacts + sales pipeline | Yes | Yes | Yes (tool-dependent) |
+| Email / SMS built in | Via the Zoho suite | Yes (at the core) | Tool-dependent |
+| Automation | Yes | Yes | Limited |
+| Mobile app | Yes | Yes | Tool-dependent |
+| Integrations | Broad (Zoho ecosystem) | Marketing + connectors | Tool-dependent |
+| Free plan | Yes (see limits) | Yes (see limits) | Yes (by definition) |
+| French interface | Yes | Yes (French origin) | To confirm |
+| Entry pricing | See official site | See official site | Free then paid |
 
 </div>
+
+> Public features, verified on 2 December 2026. "To confirm" = not publicly confirmed; "Tool-dependent" depends on the free CRM chosen. **Pricing** and limits change: confirm on the official site.
 
 ### Zoho CRM — the integrated ecosystem
 
