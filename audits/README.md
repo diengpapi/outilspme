@@ -21,6 +21,15 @@ Dossier centralisant les rapports stratégiques (audit, inventaire, plan d'actio
 | Architecture des pages & formulaire | [blob](https://github.com/diengpapi/outilspme/blob/main/audits/SENIT_ARCHITECTURE_PAGES.md) | `https://raw.githubusercontent.com/diengpapi/outilspme/main/audits/SENIT_ARCHITECTURE_PAGES.md` |
 | Plan de conversion & mise en œuvre | [blob](https://github.com/diengpapi/outilspme/blob/main/audits/SENIT_PLAN_CONVERSION.md) | `https://raw.githubusercontent.com/diengpapi/outilspme/main/audits/SENIT_PLAN_CONVERSION.md` |
 
+## Lot S-1 — plan technique & diff (pour revue)
+
+| Document | Lien lisible (GitHub) | Lien brut (pour ChatGPT) |
+|---|---|---|
+| Plan technique S-1 | [blob](https://github.com/diengpapi/outilspme/blob/main/audits/SENIT_LOT_S1_PLAN_TECHNIQUE.md) | `https://raw.githubusercontent.com/diengpapi/outilspme/main/audits/SENIT_LOT_S1_PLAN_TECHNIQUE.md` |
+| Diff complet S-1 | [blob](https://github.com/diengpapi/outilspme/blob/main/audits/SENIT_LOT_S1_DIFF.txt) | `https://raw.githubusercontent.com/diengpapi/outilspme/main/audits/SENIT_LOT_S1_DIFF.txt` |
+
+> Note : ces documents décrivent le Lot S-1, dont le **code n'est volontairement pas encore commité** (revue en cours avant autorisation).
+
 ## Pour partager à un assistant externe (ChatGPT)
 - Donner le **lien brut** (`raw.githubusercontent.com/...`) : c'est le plus fiable à lire.
 - Ou donner le lien de ce dossier : https://github.com/diengpapi/outilspme/tree/main/audits

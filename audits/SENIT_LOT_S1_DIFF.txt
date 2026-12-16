@@ -1,0 +1,935 @@
+diff --git a/astro.config.mjs b/astro.config.mjs
+index 52fcb29..a59cfca 100644
+--- a/astro.config.mjs
++++ b/astro.config.mjs
+@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
+ import sitemap from '@astrojs/sitemap';
+ // Source UNIQUE des correspondances FR<->EN (meme mapping que les hreflang HTML de C-1).
+ import { counterpartSlug } from './src/i18n/article-pairs';
++// Prestations SENIT (pour annoter le hreflang des pages /services/ dans le sitemap).
++import { SERVICES } from './src/data/services';
+ 
+ // Domaine de production (aussi present dans src/consts.ts et public/robots.txt).
+ const SITE_URL = 'https://www.outilspme.net';
+@@ -29,6 +31,34 @@ export default defineConfig({
+       serialize(item) {
+         const { pathname } = new URL(item.url);
+         const parts = pathname.split('/').filter(Boolean); // [lang, category, slug] pour un article
++
++        // Pages Services (hub + detail) : hreflang FR/EN propre, sans toucher
++        // aux articles ni aux autres pages (parts[1] === 'services' uniquement ici).
++        if (parts[1] === 'services') {
++          if (parts.length === 2) {
++            // Hub /<lang>/services/ (meme slug entre langues).
++            item.links = [
++              { lang: 'fr', url: `${SITE_URL}/fr/services/` },
++              { lang: 'en', url: `${SITE_URL}/en/services/` },
++              { lang: 'x-default', url: `${SITE_URL}/fr/services/` },
++            ];
++          } else if (parts.length === 3) {
++            // Page detail : slugs potentiellement differents entre langues.
++            const [lang, , slug] = parts;
++            const svc = SERVICES.find((s) => s.slug[lang] === slug);
++            if (svc) {
++              const frUrl = `${SITE_URL}/fr/services/${svc.slug.fr}/`;
++              const enUrl = `${SITE_URL}/en/services/${svc.slug.en}/`;
++              item.links = [
++                { lang: 'fr', url: frUrl },
++                { lang: 'en', url: enUrl },
++                { lang: 'x-default', url: frUrl },
++              ];
++            }
++          }
++          return item;
++        }
++
+         if (parts.length === 3) {
+           const [lang, category, slug] = parts;
+           if (lang === 'fr' || lang === 'en') {
+diff --git a/src/components/Footer.astro b/src/components/Footer.astro
+index 62d87de..487005a 100644
+--- a/src/components/Footer.astro
++++ b/src/components/Footer.astro
+@@ -27,6 +27,7 @@ const year = new Date().getFullYear();
+       <div>
+         <h4>{t(lang, 'footer.site')}</h4>
+         <ul>
++          <li><a href={localizePath('/services/', lang)}>{t(lang, 'footer.services')}</a></li>
+           <li><a href={localizePath('/a-propos/', lang)}>{t(lang, 'footer.about')}</a></li>
+           <li><a href={localizePath('/auteur/', lang)}>{t(lang, 'footer.author')}</a></li>
+           <li><a href={localizePath('/divulgation-affiliation/', lang)}>{t(lang, 'footer.disclosure')}</a></li>
+diff --git a/src/components/Header.astro b/src/components/Header.astro
+index 0de7725..13729a2 100644
+--- a/src/components/Header.astro
++++ b/src/components/Header.astro
+@@ -20,6 +20,7 @@ const { lang, alternates = [lang], altUrls = {} } = Astro.props;
+         {NAV_KEYS.map((key) => (
+           <li><a href={localizePath(`/${key}/`, lang)}>{CATEGORIES[key].short[lang]}</a></li>
+         ))}
++        <li><a href={localizePath('/services/', lang)}>{t(lang, 'nav.services')}</a></li>
+         <li><a href={localizePath('/a-propos/', lang)}>{t(lang, 'nav.about')}</a></li>
+       </ul>
+     </nav>
+diff --git a/src/components/QuoteCTA.astro b/src/components/QuoteCTA.astro
+new file mode 100644
+index 0000000..d4e0c42
+--- /dev/null
++++ b/src/components/QuoteCTA.astro
+@@ -0,0 +1,24 @@
++---
++// Bloc d'appel a l'action vers le formulaire de devis.
++// Reutilisable : hub, pages detail (et articles en Lot S-2).
++// Un seul par page, en fin de contenu, visuellement distinct de l'editorial.
++import { type Locale } from '../i18n/config';
++import { localizePath } from '../i18n/utils';
++import { t } from '../i18n/ui';
++
++interface Props {
++  lang: Locale;
++  /** Cle de prestation pour un message cible (ex. 'audit', 'glpi'). Optionnel. */
++  service?: string;
++}
++const { lang, service } = Astro.props;
++const href = localizePath('/services/', lang) + '#devis';
++const key = service ? `quote.cta.${service}` : 'quote.cta.default';
++// t() renvoie le libelle par defaut si la cle ciblee n'existe pas.
++let message = t(lang, key);
++if (message === key) message = t(lang, 'quote.cta.default');
++---
++<aside class="quote-cta">
++  <p>{message}</p>
++  <a class="btn btn-accent" href={href}>{t(lang, 'quote.cta.button')}</a>
++</aside>
+diff --git a/src/components/QuoteForm.astro b/src/components/QuoteForm.astro
+new file mode 100644
+index 0000000..84c156a
+--- /dev/null
++++ b/src/components/QuoteForm.astro
+@@ -0,0 +1,116 @@
++---
++// Formulaire de demande de devis.
++// S-1 : AUCUN service externe de collecte. A la soumission, une validation
++// cote navigateur s'execute, puis un lien mailto: est construit avec
++// encodeURIComponent() et ouvre le logiciel de messagerie du visiteur.
++// Si aucun client mail n'est configure, un message de repli affiche l'adresse.
++import { SITE } from '../consts';
++import { type Locale } from '../i18n/config';
++import { localizePath } from '../i18n/utils';
++import { t } from '../i18n/ui';
++
++interface Props { lang: Locale; }
++const { lang } = Astro.props;
++const privacy = localizePath('/politique-de-confidentialite/', lang);
++
++const options = [
++  { value: 'audit', label: t(lang, 'quote.opt.audit') },
++  { value: 'glpi', label: t(lang, 'quote.opt.glpi') },
++  { value: 'voip', label: t(lang, 'quote.opt.voip') },
++  { value: 'formation', label: t(lang, 'quote.opt.formation') },
++  { value: 'autre', label: t(lang, 'quote.opt.other') },
++];
++---
++<form
++  class="quote-form"
++  novalidate
++  data-to={SITE.email}
++  data-subject={t(lang, 'quote.subject')}
++  data-l-name={t(lang, 'quote.name')}
++  data-l-company={t(lang, 'quote.company')}
++  data-l-email={t(lang, 'quote.email')}
++  data-l-country={t(lang, 'quote.country')}
++  data-l-type={t(lang, 'quote.type')}
++  data-l-need={t(lang, 'quote.need')}
++>
++  <!-- Champ cache conserve pour un futur endpoint serveur. NB : sans traitement
++       serveur, il ne constitue pas une protection anti-spam effective. -->
++  <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
++
++  <label>{t(lang, 'quote.name')}<span class="req">*</span>
++    <input name="name" type="text" required autocomplete="name" />
++  </label>
++  <label>{t(lang, 'quote.company')}<span class="req">*</span>
++    <input name="company" type="text" required autocomplete="organization" />
++  </label>
++  <label>{t(lang, 'quote.email')}<span class="req">*</span>
++    <input name="email" type="email" required autocomplete="email" />
++  </label>
++  <label>{t(lang, 'quote.country')}<span class="req">*</span>
++    <input name="country" type="text" required autocomplete="country-name" />
++  </label>
++  <label>{t(lang, 'quote.type')}<span class="req">*</span>
++    <select name="service" required>
++      {options.map((o) => <option value={o.value}>{o.label}</option>)}
++    </select>
++  </label>
++  <label>{t(lang, 'quote.need')}<span class="req">*</span>
++    <textarea name="message" rows="5" required></textarea>
++  </label>
++  <label class="consent">
++    <input type="checkbox" name="consent" required />
++    <span>{t(lang, 'quote.consent')} <a href={privacy}>{t(lang, 'footer.privacy')}</a>.</span>
++  </label>
++
++  <button class="btn btn-accent" type="submit">{t(lang, 'quote.submit')}</button>
++  <p class="quote-fallback" role="status" hidden>{t(lang, 'quote.fallback')}</p>
++</form>
++
++<script>
++  const form = document.querySelector('.quote-form');
++  if (form instanceof HTMLFormElement) {
++    const fallback = form.querySelector('.quote-fallback');
++    form.addEventListener('submit', (e) => {
++      e.preventDefault();
++      if (!form.checkValidity()) {
++        form.reportValidity();
++        return;
++      }
++      const field = (name) => {
++        const el = form.elements.namedItem(name);
++        return el && 'value' in el ? String(el.value).trim() : '';
++      };
++      // Champ cache rempli : abandon silencieux.
++      if (field('_hp')) return;
++
++      const to = form.dataset.to || '';
++      const select = form.elements.namedItem('service');
++      const serviceLabel =
++        select && select.options ? select.options[select.selectedIndex].text : field('service');
++
++      const subject = (form.dataset.subject || '') + serviceLabel;
++      const bodyLines = [
++        form.dataset.lName + ' : ' + field('name'),
++        form.dataset.lCompany + ' : ' + field('company'),
++        form.dataset.lEmail + ' : ' + field('email'),
++        form.dataset.lCountry + ' : ' + field('country'),
++        form.dataset.lType + ' : ' + serviceLabel,
++        '',
++        (form.dataset.lNeed || '') + ' :',
++        field('message'),
++      ];
++      const href =
++        'mailto:' +
++        to +
++        '?subject=' +
++        encodeURIComponent(subject) +
++        '&body=' +
++        encodeURIComponent(bodyLines.join('\n'));
++
++      // Ouvre le client mail. Si rien ne s'ouvre (aucun client configure),
++      // le message de repli reste visible avec l'adresse a contacter.
++      if (fallback) fallback.hidden = false;
++      window.location.href = href;
++    });
++  }
++</script>
+diff --git a/src/data/services.ts b/src/data/services.ts
+new file mode 100644
+index 0000000..cc073a5
+--- /dev/null
++++ b/src/data/services.ts
+@@ -0,0 +1,366 @@
++// ============================================================================
++// PRESTATIONS SENIT SERVICES — DONNEES CENTRALISEES (Lot S-1)
++// ============================================================================
++// Source unique des offres commerciales SENIT affichees dans la rubrique
++// /services/. Les pages (hub + detail) lisent ce fichier. Modele : affiliates.ts.
++//
++// Regles :
++//   - `published: true`  -> une page detail /services/<slug>/ est generee.
++//   - `published: false` -> la prestation apparait au hub (carte « Bientot »),
++//                           sans page detail (Lot S-3).
++//   - Tarifs : « Sur devis » uniquement (pas de montant indicatif).
++//   - Contact : senitservicesn@gmail.com (aucun telephone/WhatsApp publie).
++// ============================================================================
++
++import type { Locale } from '../i18n/config';
++
++export interface ServiceContent {
++  /** H1 / titre de carte. */
++  title: string;
++  /** Benefice en une ligne (carte du hub). */
++  tagline: string;
++  /** <title> de la page detail. */
++  metaTitle: string;
++  /** meta description de la page detail. */
++  metaDescription: string;
++  /** « Pour qui ? ». */
++  audience: string;
++  /** Probleme concret resolu (accroche). */
++  problem: string;
++  /** Ce que comprend la prestation. */
++  included: string[];
++  /** Livrables remis au client. */
++  deliverables: string[];
++  /** Limites de l'intervention (honnetete). */
++  limits: string[];
++  /** Modalites : a distance / sur site. */
++  delivery: string;
++  /** Prestations complementaires. */
++  complements: string[];
++}
++
++export interface ServiceOffer {
++  /** Identifiant interne stable (independant de la langue). */
++  key: string;
++  /** Slug par langue (peut differer entre FR et EN). */
++  slug: Record<Locale, string>;
++  /** Ordre d'affichage sur le hub. */
++  order: number;
++  /** true = page detail generee en S-1. */
++  published: boolean;
++  content: Record<Locale, ServiceContent>;
++}
++
++// Modalites communes (contrainte editeur) : distance FR+EN, sur site au Senegal.
++const DELIVERY_FR =
++  "Prestation disponible a distance pour les clients francophones et anglophones. Les interventions sur site sont possibles au Senegal, selon disponibilite et perimetre convenu.";
++const DELIVERY_EN =
++  'Available remotely for French- and English-speaking clients. On-site work is possible in Senegal, subject to availability and the agreed scope.';
++
++export const SERVICES: ServiceOffer[] = [
++  {
++    key: 'audit',
++    order: 1,
++    published: true,
++    slug: { fr: 'audit-informatique-reseau', en: 'it-network-audit' },
++    content: {
++      fr: {
++        title: 'Audit informatique & reseau',
++        tagline:
++          "Faites le point sur votre parc, votre reseau et vos risques, avec un plan d'action priorise.",
++        metaTitle: 'Audit informatique & reseau pour PME | SENIT Services',
++        metaDescription:
++          "Audit de votre informatique et de votre reseau : inventaire, securite, connectivite et recommandations priorisees. A distance ou sur site au Senegal. Sur devis.",
++        audience:
++          "PME de 5 a 50 postes, sans service informatique dedie, confrontees a des lenteurs, des pannes reseau ou une securite incertaine.",
++        problem:
++          "Vous manquez de visibilite sur votre parc, votre reseau et vos risques, et vous decidez un peu a l'aveugle.",
++        included: [
++          'Inventaire du parc (postes, serveurs, equipements reseau)',
++          'Schema et analyse du reseau (LAN, Wi-Fi, acces operateurs)',
++          'Revue de securite de base (comptes, acces, sauvegardes)',
++          'Identification des points faibles et des priorites',
++        ],
++        deliverables: ["Rapport d'audit clair", "Plan d'action priorise", 'Schema reseau'],
++        limits: [
++          "Pas de test d'intrusion offensif",
++          'La remediation n\'est pas incluse (devis separe)',
++          'Pas d\'audit de conformite reglementaire approfondi',
++        ],
++        delivery: DELIVERY_FR,
++        complements: [
++          'Mise en oeuvre des recommandations',
++          'Deploiement GLPI pour le suivi du parc et du support',
++          'Supervision et accompagnement continus',
++        ],
++      },
++      en: {
++        title: 'IT & network audit',
++        tagline:
++          'Get a clear picture of your IT, network and risks, with a prioritized action plan.',
++        metaTitle: 'IT & network audit for SMEs | SENIT Services',
++        metaDescription:
++          'Audit of your IT and network: inventory, security, connectivity and prioritized recommendations. Remote or on-site in Senegal. On request.',
++        audience:
++          'SMEs with 5 to 50 workstations, without a dedicated IT team, facing slowdowns, network outages or uncertain security.',
++        problem:
++          'You lack visibility over your equipment, your network and your risks, and decisions are made somewhat in the dark.',
++        included: [
++          'Equipment inventory (workstations, servers, network gear)',
++          'Network diagram and analysis (LAN, Wi-Fi, operator links)',
++          'Baseline security review (accounts, access, backups)',
++          'Identification of weak points and priorities',
++        ],
++        deliverables: ['A clear audit report', 'A prioritized action plan', 'Network diagram'],
++        limits: [
++          'No offensive penetration testing',
++          'Remediation is not included (quoted separately)',
++          'No in-depth regulatory compliance audit',
++        ],
++        delivery: DELIVERY_EN,
++        complements: [
++          'Implementation of the recommendations',
++          'GLPI deployment for asset and support tracking',
++          'Ongoing monitoring and support',
++        ],
++      },
++    },
++  },
++  {
++    key: 'glpi',
++    order: 2,
++    published: true,
++    slug: { fr: 'glpi', en: 'glpi' },
++    content: {
++      fr: {
++        title: 'Installation & accompagnement GLPI',
++        tagline:
++          'Gerez votre parc IT et votre support (tickets) proprement avec GLPI, installe et configure pour vous.',
++        metaTitle: 'Installation et configuration GLPI pour PME | SENIT Services',
++        metaDescription:
++          'Installation, configuration et accompagnement GLPI : inventaire du parc, helpdesk, prise en main. A distance ou sur site au Senegal. Sur devis.',
++        audience:
++          'PME et organisations qui veulent gerer leur parc informatique et leur support (tickets) de facon structuree (ITSM).',
++        problem:
++          "Vos demandes de support sont eparpillees par e-mail, sans inventaire ni suivi des incidents et du materiel.",
++        included: [
++          'Installation de GLPI (sur VPS ou serveur)',
++          'Configuration (entites, parc, helpdesk, categories, SLA de base)',
++          'Inventaire automatique via agent',
++          'Personnalisation de base, comptes et roles',
++          'Prise en main avec votre equipe',
++        ],
++        deliverables: [
++          'Instance GLPI operationnelle',
++          'Comptes et roles configures',
++          'Guide de prise en main',
++        ],
++        limits: [
++          "L'hebergement (VPS) est a votre charge ou propose en option",
++          'Les developpements de plugins sur mesure ne sont pas inclus dans l\'offre de base',
++          'La migration de donnees existantes se chiffre separement',
++        ],
++        delivery: DELIVERY_FR,
++        complements: [
++          'Accompagnement et support mensuel',
++          'Integration de la messagerie',
++          'Formation des agents',
++          'Supervision reseau',
++        ],
++      },
++      en: {
++        title: 'GLPI setup & support',
++        tagline:
++          'Manage your IT assets and support (tickets) properly with GLPI, installed and configured for you.',
++        metaTitle: 'GLPI installation and configuration for SMEs | SENIT Services',
++        metaDescription:
++          'GLPI installation, configuration and support: asset inventory, helpdesk, onboarding. Remote or on-site in Senegal. On request.',
++        audience:
++          'SMEs and organizations that want to manage their IT assets and support (tickets) in a structured way (ITSM).',
++        problem:
++          'Your support requests are scattered across email, with no inventory and no tracking of incidents or hardware.',
++        included: [
++          'GLPI installation (on a VPS or server)',
++          'Configuration (entities, assets, helpdesk, categories, basic SLAs)',
++          'Automatic inventory via agent',
++          'Basic customization, accounts and roles',
++          'Onboarding with your team',
++        ],
++        deliverables: [
++          'A working GLPI instance',
++          'Accounts and roles configured',
++          'An onboarding guide',
++        ],
++        limits: [
++          'Hosting (VPS) is your responsibility or offered as an option',
++          'Custom plugin development is not part of the base offer',
++          'Migration of existing data is quoted separately',
++        ],
++        delivery: DELIVERY_EN,
++        complements: [
++          'Monthly support and assistance',
++          'Email integration',
++          'Agent training',
++          'Network monitoring',
++        ],
++      },
++    },
++  },
++  {
++    key: 'voip',
++    order: 3,
++    published: false,
++    slug: { fr: 'telephonie-ip-voip', en: 'ip-telephony-voip' },
++    content: {
++      fr: {
++        title: 'Telephonie IP, VoIP & centres de contact',
++        tagline:
++          'Reduisez vos couts telecom et professionnalisez votre accueil telephonique (Asterisk/IPBX).',
++        metaTitle: 'Telephonie IP, VoIP & centres de contact pour PME | SENIT Services',
++        metaDescription:
++          'Conseil et mise en place de telephonie IP/VoIP (Asterisk, IPBX), SVI, files d\'attente, centres de contact. A distance ou sur site au Senegal. Sur devis.',
++        audience:
++          "PME, centres d'appel et structures multi-sites voulant reduire leurs couts telecom ou se doter d'un standard professionnel.",
++        problem:
++          "Couts d'appels eleves, absence de standard, besoin de file d'attente, de SVI ou d'enregistrement des appels.",
++        included: [
++          'Audit des besoins et conseil d\'architecture (Asterisk/IPBX, trunk SIP)',
++          'Configuration (extensions, SVI, files d\'attente, enregistrement)',
++          'Integration de telephones IP',
++          'Tests et mise en service',
++        ],
++        deliverables: [
++          'IPBX configure',
++          'Plan de numerotation',
++          "Documentation d'exploitation",
++          "Formation de l'administrateur",
++        ],
++        limits: [
++          "Les couts de trunk SIP / operateur et le materiel ne sont pas inclus",
++          'La qualite reseau (QoS) doit etre validee (lien avec l\'audit)',
++          "La portabilite de numero depend de l'operateur",
++        ],
++        delivery: DELIVERY_FR,
++        complements: [
++          'Trunk SIP (via operateur/partenaire)',
++          'Maintenance et supervision',
++          'Formation',
++        ],
++      },
++      en: {
++        title: 'IP telephony, VoIP & contact centers',
++        tagline:
++          'Cut telecom costs and professionalize your phone handling (Asterisk/IPBX).',
++        metaTitle: 'IP telephony, VoIP & contact centers for SMEs | SENIT Services',
++        metaDescription:
++          'Advice and setup of IP/VoIP telephony (Asterisk, IPBX), IVR, call queues, contact centers. Remote or on-site in Senegal. On request.',
++        audience:
++          'SMEs, call centers and multi-site organizations looking to cut telecom costs or set up a professional phone system.',
++        problem:
++          'High call costs, no switchboard, a need for call queues, IVR or call recording.',
++        included: [
++          'Needs audit and architecture advice (Asterisk/IPBX, SIP trunk)',
++          'Configuration (extensions, IVR, queues, recording)',
++          'IP phone integration',
++          'Testing and go-live',
++        ],
++        deliverables: [
++          'A configured IPBX',
++          'A numbering plan',
++          'Operations documentation',
++          'Administrator training',
++        ],
++        limits: [
++          'SIP trunk / operator costs and hardware are not included',
++          'Network quality (QoS) must be validated (tied to the audit)',
++          'Number portability depends on the operator',
++        ],
++        delivery: DELIVERY_EN,
++        complements: [
++          'SIP trunk (via operator/partner)',
++          'Maintenance and monitoring',
++          'Training',
++        ],
++      },
++    },
++  },
++  {
++    key: 'formation',
++    order: 4,
++    published: false,
++    slug: { fr: 'formation-informatique', en: 'it-training' },
++    content: {
++      fr: {
++        title: 'Formation & accompagnement informatique',
++        tagline:
++          'Faites monter votre equipe en competence : Linux, reseaux, VoIP/Asterisk, GLPI, support.',
++        metaTitle: 'Formation & accompagnement informatique PME | SENIT Services',
++        metaDescription:
++          'Formations sur mesure pour vos equipes : Linux, reseaux, VoIP/Asterisk, GLPI, support. A distance ou sur site au Senegal. Sur devis.',
++        audience:
++          'Equipes PME, techniciens et administrateurs debutants a intermediaires.',
++        problem:
++          'Votre equipe doit monter en competence sur Linux, les reseaux, la VoIP/Asterisk, GLPI ou les bonnes pratiques de support.',
++        included: [
++          'Sessions sur mesure (Linux, reseaux, VoIP/Asterisk, GLPI, support, hygiene securite)',
++          'A distance (visio) ou sur site',
++          'Supports de formation fournis',
++        ],
++        deliverables: [
++          'Support de formation',
++          'Exercices',
++          'Attestation de suivi (interne, hors certification officielle)',
++        ],
++        limits: [
++          'Aucune certification officielle n\'est delivree',
++          'La duree et le format sont a cadrer ensemble',
++          'Prerequis selon le module',
++        ],
++        delivery: DELIVERY_FR,
++        complements: [
++          'Accompagnement post-formation',
++          'Support',
++          'Audit prealable',
++        ],
++      },
++      en: {
++        title: 'IT training & coaching',
++        tagline:
++          'Upskill your team: Linux, networking, VoIP/Asterisk, GLPI, support.',
++        metaTitle: 'IT training & coaching for SMEs | SENIT Services',
++        metaDescription:
++          'Tailored training for your teams: Linux, networking, VoIP/Asterisk, GLPI, support. Remote or on-site in Senegal. On request.',
++        audience: 'SME teams, technicians and beginner-to-intermediate administrators.',
++        problem:
++          'Your team needs to build skills in Linux, networking, VoIP/Asterisk, GLPI or support best practices.',
++        included: [
++          'Tailored sessions (Linux, networking, VoIP/Asterisk, GLPI, support, security hygiene)',
++          'Remote (video) or on-site',
++          'Training materials provided',
++        ],
++        deliverables: [
++          'Training materials',
++          'Exercises',
++          'Attendance certificate (internal, not an official certification)',
++        ],
++        limits: [
++          'No official certification is issued',
++          'Duration and format are scoped together',
++          'Prerequisites depend on the module',
++        ],
++        delivery: DELIVERY_EN,
++        complements: ['Post-training coaching', 'Support', 'Preliminary audit'],
++      },
++    },
++  },
++];
++
++/** Prestations avec page detail (triees par ordre d'affichage). */
++export function publishedServices(): ServiceOffer[] {
++  return SERVICES.filter((s) => s.published).sort((a, b) => a.order - b.order);
++}
++
++/** Retrouve une prestation par son slug dans une langue donnee. */
++export function getServiceBySlug(lang: Locale, slug: string): ServiceOffer | undefined {
++  return SERVICES.find((s) => s.slug[lang] === slug);
++}
+diff --git a/src/i18n/ui.ts b/src/i18n/ui.ts
+index 6f99ab8..da89003 100644
+--- a/src/i18n/ui.ts
++++ b/src/i18n/ui.ts
+@@ -40,6 +40,51 @@ const fr: Dict = {
+   'article.reporterror': 'Signaler une erreur',
+   'footer.author': "L'auteur",
+   'author.crumb': 'Auteur',
++  'nav.services': 'Services',
++  'footer.services': 'Services',
++  'services.metaTitle': 'Services informatiques & telecoms pour PME | SENIT Services',
++  'services.metaDescription':
++    "SENIT Services accompagne les PME d'Afrique : audit informatique et reseau, GLPI, telephonie IP/VoIP, formation. A distance ou sur site au Senegal. Sur devis.",
++  'services.h1': 'Services SENIT pour les PME',
++  'services.valueProp':
++    "Mettez a niveau votre informatique et votre telephonie avec un interlocuteur qui connait le terrain. Prestations a distance pour les clients francophones et anglophones, et sur site au Senegal selon disponibilite.",
++  'services.separationNote':
++    "OutilsPME est edite par SENIT Services, qui propose aussi ces prestations. Nos comparatifs et guides restent independants.",
++  'services.learnMore': 'En savoir plus',
++  'services.soon': 'Bientot',
++  'services.audience': 'Pour qui ?',
++  'services.included': 'Ce que comprend la prestation',
++  'services.deliverables': 'Livrables',
++  'services.delivery': 'A distance ou sur site',
++  'services.limits': "Limites de l'intervention",
++  'services.price': 'Tarif',
++  'services.priceValue': 'Sur devis',
++  'services.complements': 'Prestations complementaires',
++  'quote.heading': 'Demander un devis',
++  'quote.intro': 'Decrivez votre besoin : nous revenons vers vous rapidement.',
++  'quote.name': 'Nom et prenom',
++  'quote.company': 'Entreprise',
++  'quote.email': 'E-mail',
++  'quote.country': 'Pays',
++  'quote.type': 'Type de prestation',
++  'quote.need': 'Description du besoin',
++  'quote.opt.audit': 'Audit informatique & reseau',
++  'quote.opt.glpi': 'GLPI',
++  'quote.opt.voip': 'Telephonie IP / VoIP',
++  'quote.opt.formation': 'Formation',
++  'quote.opt.other': 'Autre',
++  'quote.consent':
++    'J\'accepte que mes informations soient utilisees pour traiter ma demande, conformement a la',
++  'quote.submit': 'Envoyer la demande',
++  'quote.subject': 'Demande de devis — ',
++  'quote.fallback':
++    'Si votre logiciel de messagerie ne s\'ouvre pas, ecrivez-nous directement a senitservicesn@gmail.com.',
++  'quote.cta.default': "Besoin d'accompagnement ? SENIT Services peut vous aider.",
++  'quote.cta.button': 'Demander un devis',
++  'quote.cta.audit': "Besoin d'un audit de votre informatique ? SENIT Services peut vous accompagner.",
++  'quote.cta.glpi': 'Besoin de deployer GLPI ? SENIT Services installe et configure votre outil.',
++  'quote.cta.voip': 'Projet de telephonie IP ? SENIT Services vous accompagne (Asterisk/IPBX).',
++  'quote.cta.formation': 'Besoin de former votre equipe ? SENIT Services propose des formations sur mesure.',
+   'transparency.exahtech':
+     "Transparence : cette presentation s'appuie uniquement sur des informations publiques (sites officiels, documentation), sans note, avis ni temoignage inventes. Verifiez toujours les details a jour aupres de l'editeur.",
+ };
+@@ -78,6 +123,50 @@ const en: Dict = {
+   'article.reporterror': 'Report an error',
+   'footer.author': 'The author',
+   'author.crumb': 'Author',
++  'nav.services': 'Services',
++  'footer.services': 'Services',
++  'services.metaTitle': 'IT & telecom services for SMEs | SENIT Services',
++  'services.metaDescription':
++    'SENIT Services helps African SMEs: IT & network audit, GLPI, IP/VoIP telephony, training. Remote or on-site in Senegal. On request.',
++  'services.h1': 'SENIT services for SMEs',
++  'services.valueProp':
++    'Upgrade your IT and telephony with a partner who knows the field. Services delivered remotely for French- and English-speaking clients, and on-site in Senegal subject to availability.',
++  'services.separationNote':
++    'OutilsPME is published by SENIT Services, which also offers these services. Our comparisons and guides remain independent.',
++  'services.learnMore': 'Learn more',
++  'services.soon': 'Soon',
++  'services.audience': 'Who is it for?',
++  'services.included': "What's included",
++  'services.deliverables': 'Deliverables',
++  'services.delivery': 'Remote or on-site',
++  'services.limits': 'Scope limits',
++  'services.price': 'Pricing',
++  'services.priceValue': 'On request',
++  'services.complements': 'Related services',
++  'quote.heading': 'Request a quote',
++  'quote.intro': 'Describe your need: we will get back to you quickly.',
++  'quote.name': 'Full name',
++  'quote.company': 'Company',
++  'quote.email': 'Email',
++  'quote.country': 'Country',
++  'quote.type': 'Service',
++  'quote.need': 'Describe your need',
++  'quote.opt.audit': 'IT & network audit',
++  'quote.opt.glpi': 'GLPI',
++  'quote.opt.voip': 'IP telephony / VoIP',
++  'quote.opt.formation': 'Training',
++  'quote.opt.other': 'Other',
++  'quote.consent': 'I agree that my information may be used to handle my request, in line with the',
++  'quote.submit': 'Send request',
++  'quote.subject': 'Quote request — ',
++  'quote.fallback':
++    'If your email program does not open, write to us directly at senitservicesn@gmail.com.',
++  'quote.cta.default': 'Need help getting this done? SENIT Services can help.',
++  'quote.cta.button': 'Request a quote',
++  'quote.cta.audit': 'Need an audit of your IT? SENIT Services can help.',
++  'quote.cta.glpi': 'Need to deploy GLPI? SENIT Services installs and configures it for you.',
++  'quote.cta.voip': 'Planning IP telephony? SENIT Services can help (Asterisk/IPBX).',
++  'quote.cta.formation': 'Need to train your team? SENIT Services offers tailored training.',
+   'transparency.exahtech':
+     "Transparency: this presentation relies only on public information (official sites, documentation), with no invented ratings, reviews or testimonials. Always check up-to-date details with the vendor.",
+ };
+diff --git a/src/pages/[lang]/politique-de-confidentialite.astro b/src/pages/[lang]/politique-de-confidentialite.astro
+index 16a6cc5..1eec3b4 100644
+--- a/src/pages/[lang]/politique-de-confidentialite.astro
++++ b/src/pages/[lang]/politique-de-confidentialite.astro
+@@ -28,6 +28,8 @@ const legal = localizePath('/mentions-legales/', lang);
+         <p>En l'etat, le site ne collecte pas directement de donnees personnelles : pas de formulaire, pas de compte. Votre navigateur communique certaines informations techniques (adresse IP, type de navigateur) a l'hebergeur, comme pour tout site web.</p>
+         <h2>Mesure d'audience</h2>
+         <p>Nous utilisons une mesure d'audience respectueuse de la vie privee (Cloudflare Web Analytics), sans cookie de suivi ni collecte de donnees personnelles identifiables.</p>
++        <h2>Formulaire de devis</h2>
++        <p>Le formulaire de la rubrique Services <strong>ne stocke aucune donnee sur ce site</strong> : il n'y a ni base de donnees, ni service tiers de collecte. Lorsque vous l'envoyez, <strong>votre propre logiciel de messagerie s'ouvre</strong> avec un message pre-rempli (nom, entreprise, e-mail, pays, type de prestation, description du besoin) que vous adressez a SENIT Services. Les demandes ainsi recues sont ensuite traitees dans la messagerie de SENIT Services, dans le seul but de repondre a votre demande ; elles ne sont pas revendues. Pour toute demande de suppression, contactez l'editeur.</p>
+         <h2>Liens externes et affiliation</h2>
+         <p>Les liens vers des sites tiers (dont les liens d'affiliation) vous redirigent vers des services ayant leurs propres politiques. Voir aussi notre <a href={disc}>divulgation d'affiliation</a>.</p>
+         <h2>Vos droits</h2>
+@@ -42,6 +44,8 @@ const legal = localizePath('/mentions-legales/', lang);
+         <p>As it stands, the site does not directly collect personal data: no forms, no accounts. Your browser sends some technical information (IP address, browser type) to the host, as with any website.</p>
+         <h2>Audience measurement</h2>
+         <p>We use privacy-friendly audience measurement (Cloudflare Web Analytics), with no tracking cookies and no collection of identifiable personal data.</p>
++        <h2>Quote form</h2>
++        <p>The form in the Services section <strong>stores no data on this site</strong>: there is no database and no third-party collection service. When you submit it, <strong>your own email program opens</strong> with a pre-filled message (name, company, email, country, service type, description of your need) that you send to SENIT Services. Requests received this way are then handled in the SENIT Services mailbox, solely to respond to your enquiry; they are never resold. To request deletion, contact the publisher.</p>
+         <h2>External links and affiliation</h2>
+         <p>Links to third-party sites (including affiliate links) redirect you to services with their own policies. See also our <a href={disc}>affiliate disclosure</a>.</p>
+         <h2>Your rights</h2>
+diff --git a/src/pages/[lang]/services/[slug].astro b/src/pages/[lang]/services/[slug].astro
+new file mode 100644
+index 0000000..d55273b
+--- /dev/null
++++ b/src/pages/[lang]/services/[slug].astro
+@@ -0,0 +1,90 @@
++---
++import BaseLayout from '../../../layouts/BaseLayout.astro';
++import Breadcrumb from '../../../components/Breadcrumb.astro';
++import QuoteCTA from '../../../components/QuoteCTA.astro';
++import { SERVICES } from '../../../data/services';
++import { SITE } from '../../../consts';
++import { ENABLED_LOCALES, type Locale } from '../../../i18n/config';
++import { localizePath } from '../../../i18n/utils';
++import { t } from '../../../i18n/ui';
++
++export function getStaticPaths() {
++  const paths = [];
++  for (const lang of ENABLED_LOCALES) {
++    for (const s of SERVICES.filter((x) => x.published)) {
++      paths.push({ params: { lang, slug: s.slug[lang] }, props: { lang, key: s.key } });
++    }
++  }
++  return paths;
++}
++
++const { lang, key } = Astro.props as { lang: Locale; key: string };
++const svc = SERVICES.find((s) => s.key === key)!;
++const c = svc.content[lang];
++
++// Slugs DIFFERENTS entre langues -> URL explicites pour hreflang + selecteur.
++const alternateUrls = Object.fromEntries(
++  ENABLED_LOCALES.map((l) => [l, new URL(localizePath(`/services/${svc.slug[l]}/`, l), SITE.url).href])
++) as Partial<Record<Locale, string>>;
++
++const schemas = [
++  {
++    '@context': 'https://schema.org',
++    '@type': 'BreadcrumbList',
++    itemListElement: [
++      { '@type': 'ListItem', position: 1, name: t(lang, 'breadcrumb.home'), item: new URL(localizePath('/', lang), SITE.url).href },
++      { '@type': 'ListItem', position: 2, name: t(lang, 'nav.services'), item: new URL(localizePath('/services/', lang), SITE.url).href },
++      { '@type': 'ListItem', position: 3, name: c.title, item: new URL(localizePath(`/services/${svc.slug[lang]}/`, lang), SITE.url).href },
++    ],
++  },
++  {
++    '@context': 'https://schema.org',
++    '@type': 'Service',
++    name: c.title,
++    description: c.metaDescription,
++    serviceType: c.title,
++    provider: { '@type': 'Organization', name: SITE.author, url: SITE.url },
++    areaServed: 'Africa',
++  },
++];
++---
++<BaseLayout
++  title={c.metaTitle}
++  description={c.metaDescription}
++  lang={lang}
++  schemas={schemas}
++  alternateUrls={alternateUrls}
++>
++  <Breadcrumb lang={lang} items={[
++    { label: t(lang, 'breadcrumb.home'), href: '/' },
++    { label: t(lang, 'nav.services'), href: '/services/' },
++    { label: c.title },
++  ]} />
++  <div class="container prose">
++    <h1>{c.title}</h1>
++    <p class="lead">{c.problem}</p>
++
++    <h2>{t(lang, 'services.audience')}</h2>
++    <p>{c.audience}</p>
++
++    <h2>{t(lang, 'services.included')}</h2>
++    <ul>{c.included.map((x) => <li>{x}</li>)}</ul>
++
++    <h2>{t(lang, 'services.deliverables')}</h2>
++    <ul>{c.deliverables.map((x) => <li>{x}</li>)}</ul>
++
++    <h2>{t(lang, 'services.delivery')}</h2>
++    <p>{c.delivery}</p>
++
++    <h2>{t(lang, 'services.limits')}</h2>
++    <ul>{c.limits.map((x) => <li>{x}</li>)}</ul>
++
++    <h2>{t(lang, 'services.price')}</h2>
++    <p>{t(lang, 'services.priceValue')}</p>
++
++    <h2>{t(lang, 'services.complements')}</h2>
++    <ul>{c.complements.map((x) => <li>{x}</li>)}</ul>
++
++    <QuoteCTA lang={lang} service={svc.key} />
++  </div>
++</BaseLayout>
+diff --git a/src/pages/[lang]/services/index.astro b/src/pages/[lang]/services/index.astro
+new file mode 100644
+index 0000000..e5612f6
+--- /dev/null
++++ b/src/pages/[lang]/services/index.astro
+@@ -0,0 +1,69 @@
++---
++import BaseLayout from '../../../layouts/BaseLayout.astro';
++import Breadcrumb from '../../../components/Breadcrumb.astro';
++import QuoteCTA from '../../../components/QuoteCTA.astro';
++import QuoteForm from '../../../components/QuoteForm.astro';
++import { SERVICES } from '../../../data/services';
++import { SITE } from '../../../consts';
++import { ENABLED_LOCALES, type Locale } from '../../../i18n/config';
++import { localizePath } from '../../../i18n/utils';
++import { t } from '../../../i18n/ui';
++
++export function getStaticPaths() {
++  return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
++}
++const { lang } = Astro.props as { lang: Locale };
++const ordered = [...SERVICES].sort((a, b) => a.order - b.order);
++
++const schemas = [
++  {
++    '@context': 'https://schema.org',
++    '@type': 'BreadcrumbList',
++    itemListElement: [
++      { '@type': 'ListItem', position: 1, name: t(lang, 'breadcrumb.home'), item: new URL(localizePath('/', lang), SITE.url).href },
++      { '@type': 'ListItem', position: 2, name: t(lang, 'nav.services'), item: new URL(localizePath('/services/', lang), SITE.url).href },
++    ],
++  },
++];
++---
++<BaseLayout
++  title={t(lang, 'services.metaTitle')}
++  description={t(lang, 'services.metaDescription')}
++  lang={lang}
++  schemas={schemas}
++  alternateLocales={ENABLED_LOCALES}
++>
++  <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: t(lang, 'nav.services') }]} />
++  <div class="container">
++    <section class="page-hero">
++      <h1>{t(lang, 'services.h1')}</h1>
++      <p class="lead">{t(lang, 'services.valueProp')}</p>
++    </section>
++
++    <p class="note">{t(lang, 'services.separationNote')}</p>
++
++    <div class="card-grid">
++      {ordered.map((s) => (
++        <article class="card">
++          <h3>{s.content[lang].title}</h3>
++          <p>{s.content[lang].tagline}</p>
++          {s.published ? (
++            <a class="btn btn-ghost" href={localizePath(`/services/${s.slug[lang]}/`, lang)}>
++              {t(lang, 'services.learnMore')}
++            </a>
++          ) : (
++            <span class="meta">{t(lang, 'services.soon')}</span>
++          )}
++        </article>
++      ))}
++    </div>
++
++    <QuoteCTA lang={lang} />
++
++    <section id="devis" class="quote-section">
++      <h2>{t(lang, 'quote.heading')}</h2>
++      <p class="lead">{t(lang, 'quote.intro')}</p>
++      <QuoteForm lang={lang} />
++    </section>
++  </div>
++</BaseLayout>
+diff --git a/src/styles/global.css b/src/styles/global.css
+index ced7b97..95dac16 100644
+--- a/src/styles/global.css
++++ b/src/styles/global.css
+@@ -295,6 +295,34 @@ tbody tr:last-child td { border-bottom: none; }
+ .note { border-left: 4px solid var(--color-primary); background: var(--color-surface); padding: 0.85rem 1.1rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1.3rem 0; font-size: 0.95rem; }
+ .cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0; }
+ 
++/* --- Services SENIT : bloc CTA devis (distinct de l'editorial) --- */
++.quote-cta {
++  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
++  gap: 1rem; margin: 2.2rem 0 1rem; padding: 1.1rem 1.3rem;
++  background: var(--color-surface); border: 1px solid var(--color-border);
++  border-left: 4px solid var(--color-accent); border-radius: var(--radius-sm);
++}
++.quote-cta p { margin: 0; font-weight: 600; }
++.quote-cta .btn { white-space: nowrap; }
++
++/* --- Services SENIT : formulaire de devis --- */
++.quote-section { margin-top: 2.4rem; }
++.quote-form { display: grid; gap: 0.9rem; max-width: 42rem; margin-top: 1rem; }
++.quote-form label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; font-size: 0.92rem; }
++.quote-form .req { color: var(--color-accent); margin-left: 0.15rem; }
++.quote-form input,
++.quote-form select,
++.quote-form textarea {
++  font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--color-border);
++  border-radius: var(--radius-sm); background: #fff; width: 100%; font-weight: 400;
++}
++.quote-form textarea { resize: vertical; }
++.quote-form .consent { flex-direction: row; align-items: flex-start; gap: 0.5rem; font-weight: 400; }
++.quote-form .consent input { width: auto; margin-top: 0.2rem; }
++.quote-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
++.quote-form button { justify-self: start; }
++.quote-fallback { margin: 0; font-size: 0.9rem; color: var(--color-muted); }
++
+ /* ---- FAQ ---- */
+ .faq { margin-top: 2.4rem; }
+ .faq details { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 0.2rem 1.1rem; margin-bottom: 0.6rem; background: var(--color-bg); transition: box-shadow 0.14s ease; }
