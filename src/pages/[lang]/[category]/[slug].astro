@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import Faq from '../../../components/Faq.astro';
+import QuoteCTA from '../../../components/QuoteCTA.astro';
+import { ARTICLE_CTA } from '../../../data/article-cta';
 import { CATEGORIES, SITE, AUTHOR } from '../../../consts';
 import { ENABLED_LOCALES, type Locale } from '../../../i18n/config';
 import { localizePath } from '../../../i18n/utils';
@@ -28,6 +30,8 @@ export async function getStaticPaths() {
 const { lang, entry, byId } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+// Lot S-2 : CTA SENIT en fin d'article pour certains articles (table centralisee).
+const ctaService = ARTICLE_CTA[entry.id];
 const info = CATEGORIES[data.category];
 const url = new URL(localizePath(`/${data.category}/${entry.id}/`, lang), SITE.url).href;
 
@@ -144,6 +148,8 @@ if (data.faq.length > 0) {
       </div>
 
       <Faq items={data.faq} lang={lang} />
+
+      {ctaService && <QuoteCTA lang={lang} service={ctaService} />}
 
       {data.sources.length > 0 && (
         <section class="sources" aria-labelledby="sources-title">
