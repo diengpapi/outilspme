@@ -1,0 +1,116 @@
+---
+// Formulaire de demande de devis.
+// S-1 : AUCUN service externe de collecte. A la soumission, une validation
+// cote navigateur s'execute, puis un lien mailto: est construit avec
+// encodeURIComponent() et ouvre le logiciel de messagerie du visiteur.
+// Si aucun client mail n'est configure, un message de repli affiche l'adresse.
+import { SITE } from '../consts';
+import { type Locale } from '../i18n/config';
+import { localizePath } from '../i18n/utils';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const privacy = localizePath('/politique-de-confidentialite/', lang);
+
+const options = [
+  { value: 'audit', label: t(lang, 'quote.opt.audit') },
+  { value: 'glpi', label: t(lang, 'quote.opt.glpi') },
+  { value: 'voip', label: t(lang, 'quote.opt.voip') },
+  { value: 'formation', label: t(lang, 'quote.opt.formation') },
+  { value: 'autre', label: t(lang, 'quote.opt.other') },
+];
+---
+<form
+  class="quote-form"
+  novalidate
+  data-to={SITE.email}
+  data-subject={t(lang, 'quote.subject')}
+  data-l-name={t(lang, 'quote.name')}
+  data-l-company={t(lang, 'quote.company')}
+  data-l-email={t(lang, 'quote.email')}
+  data-l-country={t(lang, 'quote.country')}
+  data-l-type={t(lang, 'quote.type')}
+  data-l-need={t(lang, 'quote.need')}
+>
+  <!-- Champ cache conserve pour un futur endpoint serveur. NB : sans traitement
+       serveur, il ne constitue pas une protection anti-spam effective. -->
+  <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
+
+  <label>{t(lang, 'quote.name')}<span class="req">*</span>
+    <input name="name" type="text" required autocomplete="name" />
+  </label>
+  <label>{t(lang, 'quote.company')}<span class="req">*</span>
+    <input name="company" type="text" required autocomplete="organization" />
+  </label>
+  <label>{t(lang, 'quote.email')}<span class="req">*</span>
+    <input name="email" type="email" required autocomplete="email" />
+  </label>
+  <label>{t(lang, 'quote.country')}<span class="req">*</span>
+    <input name="country" type="text" required autocomplete="country-name" />
+  </label>
+  <label>{t(lang, 'quote.type')}<span class="req">*</span>
+    <select name="service" required>
+      {options.map((o) => <option value={o.value}>{o.label}</option>)}
+    </select>
+  </label>
+  <label>{t(lang, 'quote.need')}<span class="req">*</span>
+    <textarea name="message" rows="5" required></textarea>
+  </label>
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span>{t(lang, 'quote.consent')} <a href={privacy}>{t(lang, 'footer.privacy')}</a>.</span>
+  </label>
+
+  <button class="btn btn-accent" type="submit">{t(lang, 'quote.submit')}</button>
+  <p class="quote-fallback" role="status" hidden>{t(lang, 'quote.fallback')}</p>
+</form>
+
+<script>
+  const form = document.querySelector('.quote-form');
+  if (form instanceof HTMLFormElement) {
+    const fallback = form.querySelector('.quote-fallback');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const field = (name) => {
+        const el = form.elements.namedItem(name);
+        return el && 'value' in el ? String(el.value).trim() : '';
+      };
+      // Champ cache rempli : abandon silencieux.
+      if (field('_hp')) return;
+
+      const to = form.dataset.to || '';
+      const select = form.elements.namedItem('service');
+      const serviceLabel =
+        select && select.options ? select.options[select.selectedIndex].text : field('service');
+
+      const subject = (form.dataset.subject || '') + serviceLabel;
+      const bodyLines = [
+        form.dataset.lName + ' : ' + field('name'),
+        form.dataset.lCompany + ' : ' + field('company'),
+        form.dataset.lEmail + ' : ' + field('email'),
+        form.dataset.lCountry + ' : ' + field('country'),
+        form.dataset.lType + ' : ' + serviceLabel,
+        '',
+        (form.dataset.lNeed || '') + ' :',
+        field('message'),
+      ];
+      const href =
+        'mailto:' +
+        to +
+        '?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(bodyLines.join('\n'));
+
+      // Ouvre le client mail. Si rien ne s'ouvre (aucun client configure),
+      // le message de repli reste visible avec l'adresse a contacter.
+      if (fallback) fallback.hidden = false;
+      window.location.href = href;
+    });
+  }
+</script>

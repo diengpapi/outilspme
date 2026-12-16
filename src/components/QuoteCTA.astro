@@ -1,0 +1,24 @@
+---
+// Bloc d'appel a l'action vers le formulaire de devis.
+// Reutilisable : hub, pages detail (et articles en Lot S-2).
+// Un seul par page, en fin de contenu, visuellement distinct de l'editorial.
+import { type Locale } from '../i18n/config';
+import { localizePath } from '../i18n/utils';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  /** Cle de prestation pour un message cible (ex. 'audit', 'glpi'). Optionnel. */
+  service?: string;
+}
+const { lang, service } = Astro.props;
+const href = localizePath('/services/', lang) + '#devis';
+const key = service ? `quote.cta.${service}` : 'quote.cta.default';
+// t() renvoie le libelle par defaut si la cle ciblee n'existe pas.
+let message = t(lang, key);
+if (message === key) message = t(lang, 'quote.cta.default');
+---
+<aside class="quote-cta">
+  <p>{message}</p>
+  <a class="btn btn-accent" href={href}>{t(lang, 'quote.cta.button')}</a>
+</aside>

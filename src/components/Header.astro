@@ -20,6 +20,7 @@ const { lang, alternates = [lang], altUrls = {} } = Astro.props;
         {NAV_KEYS.map((key) => (
           <li><a href={localizePath(`/${key}/`, lang)}>{CATEGORIES[key].short[lang]}</a></li>
         ))}
+        <li><a href={localizePath('/services/', lang)}>{t(lang, 'nav.services')}</a></li>
         <li><a href={localizePath('/a-propos/', lang)}>{t(lang, 'nav.about')}</a></li>
       </ul>
     </nav>

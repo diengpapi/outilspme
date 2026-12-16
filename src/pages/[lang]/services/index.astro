@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import QuoteCTA from '../../../components/QuoteCTA.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import { SERVICES } from '../../../data/services';
+import { SITE } from '../../../consts';
+import { ENABLED_LOCALES, type Locale } from '../../../i18n/config';
+import { localizePath } from '../../../i18n/utils';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return ENABLED_LOCALES.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Locale };
+const ordered = [...SERVICES].sort((a, b) => a.order - b.order);
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t(lang, 'breadcrumb.home'), item: new URL(localizePath('/', lang), SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: t(lang, 'nav.services'), item: new URL(localizePath('/services/', lang), SITE.url).href },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={t(lang, 'services.metaTitle')}
+  description={t(lang, 'services.metaDescription')}
+  lang={lang}
+  schemas={schemas}
+  alternateLocales={ENABLED_LOCALES}
+>
+  <Breadcrumb lang={lang} items={[{ label: t(lang, 'breadcrumb.home'), href: '/' }, { label: t(lang, 'nav.services') }]} />
+  <div class="container">
+    <section class="page-hero">
+      <h1>{t(lang, 'services.h1')}</h1>
+      <p class="lead">{t(lang, 'services.valueProp')}</p>
+    </section>
+
+    <p class="note">{t(lang, 'services.separationNote')}</p>
+
+    <div class="card-grid">
+      {ordered.map((s) => (
+        <article class="card">
+          <h3>{s.content[lang].title}</h3>
+          <p>{s.content[lang].tagline}</p>
+          {s.published ? (
+            <a class="btn btn-ghost" href={localizePath(`/services/${s.slug[lang]}/`, lang)}>
+              {t(lang, 'services.learnMore')}
+            </a>
+          ) : (
+            <span class="meta">{t(lang, 'services.soon')}</span>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <QuoteCTA lang={lang} />
+
+    <section id="devis" class="quote-section">
+      <h2>{t(lang, 'quote.heading')}</h2>
+      <p class="lead">{t(lang, 'quote.intro')}</p>
+      <QuoteForm lang={lang} />
+    </section>
+  </div>
+</BaseLayout>
