@@ -595,7 +595,7 @@ index 0000000..cc073a5
 +  return SERVICES.find((s) => s.slug[lang] === slug);
 +}
 diff --git a/src/i18n/ui.ts b/src/i18n/ui.ts
-index 6f99ab8..da89003 100644
+index 6f99ab8..beaea4f 100644
 --- a/src/i18n/ui.ts
 +++ b/src/i18n/ui.ts
 @@ -40,6 +40,51 @@ const fr: Dict = {
@@ -640,7 +640,7 @@ index 6f99ab8..da89003 100644
 +  'quote.submit': 'Envoyer la demande',
 +  'quote.subject': 'Demande de devis — ',
 +  'quote.fallback':
-+    'Si votre logiciel de messagerie ne s\'ouvre pas, ecrivez-nous directement a senitservicesn@gmail.com.',
++    'Votre logiciel de messagerie devrait s\'ouvrir avec votre demande pre-remplie. S\'il ne s\'ouvre pas, ecrivez-nous directement a senitservicesn@gmail.com.',
 +  'quote.cta.default': "Besoin d'accompagnement ? SENIT Services peut vous aider.",
 +  'quote.cta.button': 'Demander un devis',
 +  'quote.cta.audit': "Besoin d'un audit de votre informatique ? SENIT Services peut vous accompagner.",
@@ -691,7 +691,7 @@ index 6f99ab8..da89003 100644
 +  'quote.submit': 'Send request',
 +  'quote.subject': 'Quote request — ',
 +  'quote.fallback':
-+    'If your email program does not open, write to us directly at senitservicesn@gmail.com.',
++    'Your email program should open with your request pre-filled. If it does not, write to us directly at senitservicesn@gmail.com.',
 +  'quote.cta.default': 'Need help getting this done? SENIT Services can help.',
 +  'quote.cta.button': 'Request a quote',
 +  'quote.cta.audit': 'Need an audit of your IT? SENIT Services can help.',
@@ -702,24 +702,32 @@ index 6f99ab8..da89003 100644
      "Transparency: this presentation relies only on public information (official sites, documentation), with no invented ratings, reviews or testimonials. Always check up-to-date details with the vendor.",
  };
 diff --git a/src/pages/[lang]/politique-de-confidentialite.astro b/src/pages/[lang]/politique-de-confidentialite.astro
-index 16a6cc5..1eec3b4 100644
+index 16a6cc5..b60ed8e 100644
 --- a/src/pages/[lang]/politique-de-confidentialite.astro
 +++ b/src/pages/[lang]/politique-de-confidentialite.astro
-@@ -28,6 +28,8 @@ const legal = localizePath('/mentions-legales/', lang);
-         <p>En l'etat, le site ne collecte pas directement de donnees personnelles : pas de formulaire, pas de compte. Votre navigateur communique certaines informations techniques (adresse IP, type de navigateur) a l'hebergeur, comme pour tout site web.</p>
+@@ -25,9 +25,11 @@ const legal = localizePath('/mentions-legales/', lang);
+         <h2>Qui sommes-nous</h2>
+         <p>OutilsPME est un site editorial statique. Il ne propose ni compte utilisateur, ni espace membre.</p>
+         <h2>Donnees collectees</h2>
+-        <p>En l'etat, le site ne collecte pas directement de donnees personnelles : pas de formulaire, pas de compte. Votre navigateur communique certaines informations techniques (adresse IP, type de navigateur) a l'hebergeur, comme pour tout site web.</p>
++        <p>Le site n'a ni compte utilisateur ni suivi publicitaire. La seule saisie possible est le <strong>formulaire de devis</strong> de la rubrique Services, qui ouvre votre logiciel de messagerie pour nous adresser votre demande (voir plus bas). Votre navigateur communique par ailleurs certaines informations techniques (adresse IP, type de navigateur) a l'hebergeur, comme pour tout site web.</p>
          <h2>Mesure d'audience</h2>
          <p>Nous utilisons une mesure d'audience respectueuse de la vie privee (Cloudflare Web Analytics), sans cookie de suivi ni collecte de donnees personnelles identifiables.</p>
 +        <h2>Formulaire de devis</h2>
-+        <p>Le formulaire de la rubrique Services <strong>ne stocke aucune donnee sur ce site</strong> : il n'y a ni base de donnees, ni service tiers de collecte. Lorsque vous l'envoyez, <strong>votre propre logiciel de messagerie s'ouvre</strong> avec un message pre-rempli (nom, entreprise, e-mail, pays, type de prestation, description du besoin) que vous adressez a SENIT Services. Les demandes ainsi recues sont ensuite traitees dans la messagerie de SENIT Services, dans le seul but de repondre a votre demande ; elles ne sont pas revendues. Pour toute demande de suppression, contactez l'editeur.</p>
++        <p>Le formulaire de la rubrique Services <strong>ne stocke aucune donnee sur ce site</strong> : il n'y a ni base de donnees, ni service tiers de collecte. Lorsque vous l'envoyez, <strong>votre propre logiciel de messagerie s'ouvre</strong> avec un message pre-rempli (nom, entreprise, e-mail, pays, type de prestation, description du besoin) que vous adressez a SENIT Services. Les demandes ainsi recues sont ensuite traitees dans la messagerie de SENIT Services, dans le seul but de repondre a votre demande ; elles ne sont pas revendues. Comme pour tout e-mail, votre fournisseur de messagerie et celui du destinataire (SENIT Services) peuvent egalement traiter les informations transmises. Pour toute demande de suppression, contactez l'editeur.</p>
          <h2>Liens externes et affiliation</h2>
          <p>Les liens vers des sites tiers (dont les liens d'affiliation) vous redirigent vers des services ayant leurs propres politiques. Voir aussi notre <a href={disc}>divulgation d'affiliation</a>.</p>
          <h2>Vos droits</h2>
-@@ -42,6 +44,8 @@ const legal = localizePath('/mentions-legales/', lang);
-         <p>As it stands, the site does not directly collect personal data: no forms, no accounts. Your browser sends some technical information (IP address, browser type) to the host, as with any website.</p>
+@@ -39,9 +41,11 @@ const legal = localizePath('/mentions-legales/', lang);
+         <h2>Who we are</h2>
+         <p>OutilsPME is a static editorial site. It has no user accounts and no member area.</p>
+         <h2>Data collected</h2>
+-        <p>As it stands, the site does not directly collect personal data: no forms, no accounts. Your browser sends some technical information (IP address, browser type) to the host, as with any website.</p>
++        <p>The site has no user accounts and no advertising tracking. The only input is the <strong>quote form</strong> in the Services section, which opens your email program to send us your request (see below). Your browser also sends some technical information (IP address, browser type) to the host, as with any website.</p>
          <h2>Audience measurement</h2>
          <p>We use privacy-friendly audience measurement (Cloudflare Web Analytics), with no tracking cookies and no collection of identifiable personal data.</p>
 +        <h2>Quote form</h2>
-+        <p>The form in the Services section <strong>stores no data on this site</strong>: there is no database and no third-party collection service. When you submit it, <strong>your own email program opens</strong> with a pre-filled message (name, company, email, country, service type, description of your need) that you send to SENIT Services. Requests received this way are then handled in the SENIT Services mailbox, solely to respond to your enquiry; they are never resold. To request deletion, contact the publisher.</p>
++        <p>The form in the Services section <strong>stores no data on this site</strong>: there is no database and no third-party collection service. When you submit it, <strong>your own email program opens</strong> with a pre-filled message (name, company, email, country, service type, description of your need) that you send to SENIT Services. Requests received this way are then handled in the SENIT Services mailbox, solely to respond to your enquiry; they are never resold. As with any email, your email provider and the recipient's (SENIT Services) may also process the information you send. To request deletion, contact the publisher.</p>
          <h2>External links and affiliation</h2>
          <p>Links to third-party sites (including affiliate links) redirect you to services with their own policies. See also our <a href={disc}>affiliate disclosure</a>.</p>
          <h2>Your rights</h2>
