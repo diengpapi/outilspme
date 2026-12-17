@@ -85,6 +85,7 @@ const fr: Dict = {
   'quote.cta.glpi': 'Besoin de deployer GLPI ? SENIT Services installe et configure votre outil.',
   'quote.cta.voip': 'Projet de telephonie IP ? SENIT Services vous accompagne (Asterisk/IPBX).',
   'quote.cta.formation': 'Besoin de former votre equipe ? SENIT Services propose des formations sur mesure.',
+  'quote.cta.connectivite': "Problèmes de connexion, de lenteurs ou de coupures ? SENIT Services audite votre réseau et vos accès opérateurs et vous remet un plan d'action.",
   'transparency.exahtech':
     "Transparence : cette presentation s'appuie uniquement sur des informations publiques (sites officiels, documentation), sans note, avis ni temoignage inventes. Verifiez toujours les details a jour aupres de l'editeur.",
 };
@@ -167,6 +168,7 @@ const en: Dict = {
   'quote.cta.glpi': 'Need to deploy GLPI? SENIT Services installs and configures it for you.',
   'quote.cta.voip': 'Planning IP telephony? SENIT Services can help (Asterisk/IPBX).',
   'quote.cta.formation': 'Need to train your team? SENIT Services offers tailored training.',
+  'quote.cta.connectivite': 'Connection issues, slowdowns or outages? SENIT Services audits your network and operator links and delivers an action plan.',
   'transparency.exahtech':
     "Transparency: this presentation relies only on public information (official sites, documentation), with no invented ratings, reviews or testimonials. Always check up-to-date details with the vendor.",
 };
