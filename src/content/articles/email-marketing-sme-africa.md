@@ -8,6 +8,7 @@ keyword: "email marketing for SMEs"
 intent: "informationnelle"
 pubDate: 2026-12-02
 hasAffiliate: true
+showAffiliateDisclosure: true
 faq:
   - q: "Is email marketing suitable in Africa, where mobile dominates?"
     a: "They go together. Most emails are read on a phone: keep messages short, mobile-readable and fast to load. Email complements WhatsApp or SMS well, because you own it and it keeps a structured record."

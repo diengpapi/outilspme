@@ -7,6 +7,7 @@ keyword: "securiser les mots de passe en entreprise"
 intent: "informationnelle"
 pubDate: 2026-12-01
 hasAffiliate: true
+showAffiliateDisclosure: true
 faq:
   - q: "Qu'est-ce qu'un bon mot de passe aujourd'hui ?"
     a: "Un mot de passe long, unique a chaque service, et impossible a deviner. La longueur compte plus que la complexite : une phrase de passe de plusieurs mots est a la fois solide et memorisable. Et surtout, on ne reutilise jamais le meme mot de passe partout."

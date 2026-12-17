@@ -73,7 +73,9 @@ keyword: "logiciel de ticketing gratuit pour petite entreprise"
 intent: "commerciale"
 pubDate: 2026-12-05
 # updatedDate: 2027-01-10   # facultatif
-hasAffiliate: true          # affiche la mention de divulgation (true par defaut)
+hasAffiliate: true          # semantique : participe a un parcours d'affiliation (ne pilote PLUS la divulgation)
+# La divulgation s'affiche automatiquement si le corps contient un lien /go/.
+# showAffiliateDisclosure: true   # facultatif : force la divulgation sur une page funnel-only (sans /go/ propre)
 faq:
   - q: "Question frequente ?"
     a: "Reponse claire et factuelle."

@@ -7,6 +7,7 @@ keyword: "email marketing pour PME"
 intent: "informationnelle"
 pubDate: 2026-12-01
 hasAffiliate: true
+showAffiliateDisclosure: true
 faq:
   - q: "L'e-mail marketing est-il adapte en Afrique de l'Ouest, ou le mobile domine ?"
     a: "Les deux vont ensemble. La majorite des e-mails sont lus sur telephone : il faut donc des messages courts, lisibles sur mobile et rapides a charger. L'e-mail complete bien WhatsApp ou les SMS, car il vous appartient et garde une trace structuree."

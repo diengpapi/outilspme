@@ -32,6 +32,11 @@ const { data } = entry;
 const { Content } = await render(entry);
 // Lot S-2 : CTA SENIT en fin d'article pour certains articles (table centralisee).
 const ctaService = ARTICLE_CTA[entry.id];
+// Lot D2D7 : divulgation decouplee de hasAffiliate. Elle s'affiche si l'article
+// contient un lien /go/ propre (affiliation directe) OU si showAffiliateDisclosure
+// vaut explicitement true (opt-in pour une page funnel-only).
+const hasDirectAffiliate = (entry.body ?? '').includes('/go/');
+const showDisclosure = hasDirectAffiliate || data.showAffiliateDisclosure === true;
 const info = CATEGORIES[data.category];
 const url = new URL(localizePath(`/${data.category}/${entry.id}/`, lang), SITE.url).href;
 
@@ -105,7 +110,7 @@ if (data.faq.length > 0) {
   description={data.description}
   lang={lang}
   type="article"
-  affiliate={data.hasAffiliate}
+  affiliate={showDisclosure}
   schemas={schemas}
   publishedTime={data.pubDate.toISOString()}
   modifiedTime={(data.updatedDate ?? data.pubDate).toISOString()}

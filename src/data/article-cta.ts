@@ -6,8 +6,10 @@
 // [slug].astro) lit cette table et rend <QuoteCTA> en fin de contenu.
 //
 // Regles :
-//   - Ne lister QUE des articles hasAffiliate:false (pas de concurrence avec
-//     les liens affilies).
+//   - Eligibilite (notion 3, Lot D2D7) : juger selon le DOMAINE du parcours
+//     affilie vs le domaine de la prestation du CTA (eviter la concurrence sur
+//     le meme domaine). hasAffiliate n'est plus le critere unique ; un article
+//     qui draine vers un domaine affilie DIFFERENT du CTA reste eligible.
 //   - La cle ('audit' | 'glpi' | 'connectivite') pilote le message via quote.cta.<cle>.
 //   - 'glpi' reste en reserve pour un futur article IT interne dedie (non
 //     utilise en S-2 : la paire support client externe a ete ecartee).

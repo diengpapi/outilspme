@@ -24,8 +24,14 @@ const articles = defineCollection({
     intent: z.string().optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    // Affiche la mention de divulgation d'affiliation sur la page.
+    // Semantique : l'article participe a un parcours d'affiliation (lien /go/ propre
+    // OU renvoi direct vers un contenu affilie). Ne pilote PLUS l'affichage de la
+    // divulgation (cf. showAffiliateDisclosure et la detection /go/ dans [slug].astro).
     hasAffiliate: z.boolean().default(true),
+    // Force l'affichage de la mention de divulgation sur une page funnel-only
+    // (sans lien /go/ propre). La divulgation s'affiche si l'article contient un
+    // lien /go/ OU si ce drapeau vaut true.
+    showAffiliateDisclosure: z.boolean().default(false),
     faq: z
       .array(z.object({ q: z.string(), a: z.string() }))
       .default([]),
