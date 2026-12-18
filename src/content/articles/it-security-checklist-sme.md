@@ -61,11 +61,9 @@ IT security is not just for large companies. For an SME, a few simple, regular h
 
 ## 7. Monitoring and response
 
-- [ ] **Monitor** critical services.
+- [ ] **Monitor** critical services (see <a href="/en/helpdesk/network-monitoring-software-sme/">network monitoring software for SMEs</a>).
 - [ ] **Response plan**: who to contact, which steps in case of incident.
 
 ## The 3 priority actions
 
 If you remember only three things: **two-factor authentication**, **tested backups**, **updates**. Those alone strongly reduce risk. The rest is built step by step.
-
-See also <a href="/en/securite/best-password-manager-sme/">password managers for SMEs</a> to put strong passwords into practice.
