@@ -209,13 +209,12 @@ export const SERVICES: ServiceOffer[] = [
   {
     key: 'voip',
     order: 3,
-    published: false,
+    published: true,
     slug: { fr: 'telephonie-ip-voip', en: 'ip-telephony-voip' },
     content: {
       fr: {
         title: 'Telephonie IP, VoIP & centres de contact',
-        tagline:
-          'Reduisez vos couts telecom et professionnalisez votre accueil telephonique (Asterisk/IPBX).',
+        tagline: 'Une téléphonie IP adaptée à vos besoins.',
         metaTitle: 'Telephonie IP, VoIP & centres de contact pour PME | SENIT Services',
         metaDescription:
           'Conseil et mise en place de telephonie IP/VoIP (Asterisk, IPBX), SVI, files d\'attente, centres de contact. A distance ou sur site au Senegal. Sur devis.',
@@ -287,7 +286,7 @@ export const SERVICES: ServiceOffer[] = [
   {
     key: 'formation',
     order: 4,
-    published: false,
+    published: true,
     slug: { fr: 'formation-informatique', en: 'it-training' },
     content: {
       fr: {
