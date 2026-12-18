@@ -10,16 +10,26 @@
 //     affilie vs le domaine de la prestation du CTA (eviter la concurrence sur
 //     le meme domaine). hasAffiliate n'est plus le critere unique ; un article
 //     qui draine vers un domaine affilie DIFFERENT du CTA reste eligible.
-//   - La cle ('audit' | 'glpi' | 'connectivite') pilote le message via quote.cta.<cle>.
+//   - La cle ('audit' | 'glpi' | 'connectivite' | 'formation') pilote le message
+//     via quote.cta.<cle>.
 //   - 'glpi' reste en reserve pour un futur article IT interne dedie (non
 //     utilise en S-2 : la paire support client externe a ete ecartee).
+//   - 'formation' (Lot S-3C) : articles formation propres (0 /go/, pas de funnel
+//     affilie), domaine distinct de l'affiliation -> eligibles.
 // ============================================================================
 
-export const ARTICLE_CTA: Record<string, 'audit' | 'glpi' | 'connectivite'> = {
+export const ARTICLE_CTA: Record<string, 'audit' | 'glpi' | 'connectivite' | 'formation'> = {
   'logiciel-supervision-reseau-pme': 'audit',
   'network-monitoring-software-sme': 'audit',
   'checklist-securite-informatique-pme': 'audit',
   'it-security-checklist-sme': 'audit',
   'choisir-operateur-connectivite-pme': 'connectivite',
   'choose-telecom-operator-connectivity': 'connectivite',
+  // Lot S-3C : CTA Formation (3 paires FR/EN).
+  'meilleure-plateforme-formation-it-en-ligne': 'formation',
+  'best-online-it-training-platforms': 'formation',
+  'apprendre-administration-reseau-en-ligne': 'formation',
+  'learn-network-administration-online': 'formation',
+  'certifications-it-afrique': 'formation',
+  'it-certifications-africa': 'formation',
 };
